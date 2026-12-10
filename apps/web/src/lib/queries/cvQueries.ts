@@ -1,5 +1,5 @@
 import { supabase } from '@/lib/supabase';
-import type { ExperienceItem, ProjectItem, EducationItem, CertificationItem } from '@/types/content';
+import type { ProjectItem } from '@/types/content';
 import { groupBy } from './_helpers';
 
 export interface CvMeta {
@@ -24,29 +24,6 @@ export interface CvAbout {
 
 export type TechStack = Record<string, string[]>;
 
-export async function fetchExperience(): Promise<ExperienceItem[]> {
-  const [{ data: rows, error: e1 }, { data: tagRows, error: e2 }] = await Promise.all([
-    supabase.from('experience').select('*').order('sort_order'),
-    supabase.from('experience_tags').select('experience_id, tag').order('id'),
-  ]);
-
-  if (e1 || e2) throw e1 ?? e2;
-
-  const tagMap = groupBy(tagRows ?? [], (r) => r.experience_id as number);
-
-  return (rows ?? []).map((r) => ({
-    id: r.id,
-    date: { es: r.date_es, en: r.date_en },
-    title: { es: r.title_es, en: r.title_en },
-    company: r.company,
-    companyLogo: r.company_logo ?? null,
-    startDate: r.start_date ?? '',
-    endDate: r.end_date ?? null,
-    description: { es: r.description_es, en: r.description_en },
-    tags: (tagMap.get(r.id) ?? []).map((t) => t.tag),
-  }));
-}
-
 export async function fetchProjects(): Promise<ProjectItem[]> {
   const [{ data: rows, error: e1 }, { data: tagRows, error: e2 }] = await Promise.all([
     supabase.from('projects').select('*').order('sort_order'),
@@ -62,41 +39,6 @@ export async function fetchProjects(): Promise<ProjectItem[]> {
     title: { es: r.title_es, en: r.title_en },
     description: { es: r.description_es, en: r.description_en },
     link: r.link,
-    tags: (tagMap.get(r.id) ?? []).map((t) => t.tag),
-  }));
-}
-
-export async function fetchEducation(): Promise<EducationItem[]> {
-  const [{ data: rows, error: e1 }, { data: tagRows, error: e2 }] = await Promise.all([
-    supabase.from('education').select('*').order('sort_order'),
-    supabase.from('education_tags').select('education_id, tag').order('id'),
-  ]);
-
-  if (e1 || e2) throw e1 ?? e2;
-
-  const tagMap = groupBy(tagRows ?? [], (r) => r.education_id as number);
-
-  return (rows ?? []).map((r) => ({
-    title: { es: r.title_es, en: r.title_en },
-    school: r.school,
-    date: r.date,
-    subtitle: r.subtitle_es ? { es: r.subtitle_es, en: r.subtitle_en } : undefined,
-    tags: (tagMap.get(r.id) ?? []).map((t) => t.tag),
-  }));
-}
-
-export async function fetchCertifications(): Promise<CertificationItem[]> {
-  const [{ data: rows, error: e1 }, { data: tagRows, error: e2 }] = await Promise.all([
-    supabase.from('certifications').select('*').order('sort_order'),
-    supabase.from('certification_tags').select('certification_id, tag').order('id'),
-  ]);
-
-  if (e1 || e2) throw e1 ?? e2;
-
-  const tagMap = groupBy(tagRows ?? [], (r) => r.certification_id as number);
-
-  return (rows ?? []).map((r) => ({
-    name: r.name,
     tags: (tagMap.get(r.id) ?? []).map((t) => t.tag),
   }));
 }

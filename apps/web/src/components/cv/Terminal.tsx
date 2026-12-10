@@ -8,7 +8,7 @@ import { getCareerExperienceYears } from '@/lib/experience';
 import { events } from '@/lib/gtag';
 
 const KNOWN_TERMINAL_COMMANDS = new Set([
-  'help', 'about', 'experience', 'education', 'projects', 'contact', 'neofetch', 'matrix', 'clear', 'gui',
+  'help', 'about', 'projects', 'contact', 'neofetch', 'matrix', 'clear', 'gui',
 ]);
 
 interface HistoryEntry {
@@ -59,7 +59,7 @@ export default function Terminal() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const matrixIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const { experience, projects, education, cvMeta, cvAbout } = useSupabaseData();
+  const { projects, cvMeta, cvAbout } = useSupabaseData();
 
   // Boot sequence
   useEffect(() => {
@@ -157,8 +157,6 @@ export default function Terminal() {
       case 'help':
         return `Available commands:
   about          - Personal summary
-  experience     - Professional experience
-  education      - Education & certifications
   projects       - All projects
   projects --tag <tech>  - Filter projects by technology
   contact        - Contact information
@@ -169,14 +167,6 @@ export default function Terminal() {
 
       case 'about':
         return cvAbout ? (lang === 'es' ? cvAbout.textEs : cvAbout.textEn) : '';
-
-      case 'experience':
-        return `--- ${lang === 'es' ? 'Experiencia Profesional' : 'Professional Experience'} ---\n` +
-          experience.map((e) => `${e.date[lang]}\n  ${e.title[lang]} @ ${e.company}`).join('\n\n');
-
-      case 'education':
-        return `--- ${lang === 'es' ? 'Educación' : 'Education'} ---\n` +
-          education.map((e) => `${e.date}\n  ${e.title[lang]} - ${e.school}`).join('\n\n');
 
       case 'projects': {
         const tagFlag = parts.indexOf('--tag');

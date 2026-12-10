@@ -28,8 +28,8 @@ export default function Gamification() {
         {/* Context */}
         <p className="text-gray-400 leading-relaxed mb-4">
           {lang === 'es'
-            ? 'Como docente en Soy Henry y la Universidad Argentina de la Empresa (UADE), he observado un contraste fascinante: mientras el mundo ha cambiado radicalmente desde 1900, nuestros métodos educativos permanecen prácticamente intactos. Clases magistrales, memorización, evaluaciones estandarizadas... el modelo sigue siendo el mismo.'
-            : 'As an instructor at Soy Henry and the Argentine University of Enterprise (UADE), I\'ve observed a fascinating contrast: while the world has changed radically since 1900, our educational methods remain virtually unchanged. Lectures, memorization, standardized exams... the model is the same.'}
+            ? 'En EducacionIT observamos un contraste fascinante: mientras el mundo ha cambiado radicalmente desde 1900, nuestros métodos educativos permanecen prácticamente intactos. Clases magistrales, memorización, evaluaciones estandarizadas... el modelo sigue siendo el mismo.'
+            : 'At EducacionIT we\'ve observed a fascinating contrast: while the world has changed radically since 1900, our educational methods remain virtually unchanged. Lectures, memorization, standardized exams... the model is the same.'}
         </p>
 
         {/* Vision */}

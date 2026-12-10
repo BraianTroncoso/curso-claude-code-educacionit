@@ -1,49 +1,20 @@
 -- =============================================================
 -- 005_fix_logos_and_ep_timeline.sql
--- 1. Update company_logo paths to self-hosted assets (/logos/)
--- 2. Ensure ep_history_timeline has bilingual content (idempotent)
--- Run in Supabase SQL editor AFTER 004_experience_employer_fields.sql
+-- Ensure ep_history_timeline has bilingual content (idempotent).
+-- (This migration originally also updated company_logo paths on a personal
+-- `experience` table; that table and its seed data were removed entirely
+-- from this skeleton, so only the ep_history_timeline portion remains.)
+-- Run in Supabase SQL editor AFTER 004_ep_history_timeline_bilingual_fields.sql
 -- =============================================================
 
--- ─── 1. Update company_logo to self-hosted paths ─────────────
--- Mercado Libre
-UPDATE experience
-SET company_logo = '/logos/mercadolibre.png'
-WHERE company = 'Mercado Libre';
-
--- Henry
-UPDATE experience
-SET company_logo = '/logos/henry.svg'
-WHERE company = 'Henry';
-
--- UADE
-UPDATE experience
-SET company_logo = '/logos/uade.png'
-WHERE company = 'UADE';
-
--- El Portugues
-UPDATE experience
-SET company_logo = '/logos/elportugues.png'
-WHERE company = 'El Portugues';
-
--- SOLDA-LIMP S.R.L.
-UPDATE experience
-SET company_logo = '/logos/soldalimp.svg'
-WHERE company = 'SOLDA-LIMP S.R.L.';
-
--- UBICAR ARGENTINA
-UPDATE experience
-SET company_logo = '/logos/ubicar.svg'
-WHERE company = 'UBICAR ARGENTINA';
-
--- ─── 2. Ensure ep_history_timeline columns exist ─────────────
+-- ─── Ensure ep_history_timeline columns exist ─────────────────
 ALTER TABLE ep_history_timeline
   ADD COLUMN IF NOT EXISTS title_es       TEXT,
   ADD COLUMN IF NOT EXISTS title_en       TEXT,
   ADD COLUMN IF NOT EXISTS description_es TEXT,
   ADD COLUMN IF NOT EXISTS description_en TEXT;
 
--- ─── 3. Upsert bilingual content (idempotent) ────────────────
+-- ─── Upsert bilingual content (idempotent) ───────────────────
 UPDATE ep_history_timeline SET
   title_es       = 'Los inicios',
   title_en       = 'The Beginnings',

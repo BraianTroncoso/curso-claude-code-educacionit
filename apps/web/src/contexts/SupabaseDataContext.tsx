@@ -11,10 +11,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
-  fetchExperience,
   fetchProjects,
-  fetchEducation,
-  fetchCertifications,
   fetchConsultingPacks,
   fetchCaseStudies,
   fetchCvMeta,
@@ -27,10 +24,7 @@ import {
 } from '@/lib/queries';
 import { events } from '@/lib/gtag';
 import type {
-  ExperienceItem,
   ProjectItem,
-  EducationItem,
-  CertificationItem,
   ConsultingPack,
   CaseStudy,
 } from '@/types/content';
@@ -45,10 +39,7 @@ import type {
 
 interface SupabaseData {
   // Dynamic CV data
-  experience: ExperienceItem[];
   projects: ProjectItem[];
-  education: EducationItem[];
-  certifications: CertificationItem[];
   consultingPacks: ConsultingPack[];
   caseStudies: CaseStudy[];
   // CV static config
@@ -67,10 +58,7 @@ interface SupabaseData {
 }
 
 const EMPTY: SupabaseData = {
-  experience: [],
   projects: [],
-  education: [],
-  certifications: [],
   consultingPacks: [],
   caseStudies: [],
   cvMeta: null,
@@ -95,10 +83,7 @@ export function SupabaseDataProvider({ children }: { children: React.ReactNode }
     async function load() {
       try {
         const [
-          experience,
           projects,
-          education,
-          certifications,
           consultingPacks,
           caseStudies,
           cvMeta,
@@ -109,10 +94,7 @@ export function SupabaseDataProvider({ children }: { children: React.ReactNode }
           blogCategories,
           videos,
         ] = await Promise.all([
-          fetchExperience(),
           fetchProjects(),
-          fetchEducation(),
-          fetchCertifications(),
           fetchConsultingPacks(),
           fetchCaseStudies(),
           fetchCvMeta(),
@@ -126,10 +108,7 @@ export function SupabaseDataProvider({ children }: { children: React.ReactNode }
 
         if (!cancelled) {
           setData({
-            experience,
             projects,
-            education,
-            certifications,
             consultingPacks,
             caseStudies,
             cvMeta,

@@ -327,7 +327,7 @@ SELECT setval('blog_post_tags_id_seq', 62);
 INSERT INTO videos (id, youtube_id, title_es, title_en, description_es, description_en, category, duration, date, channel, featured, sort_order) VALUES
   ('video-1', 'u8hgIp-0YIY',
    'Aprende Model Context Protocol (MCP) + demo real en Cursor', 'Learn Model Context Protocol (MCP) + real Cursor demo',
-   'Masterclass en vivo con EducacionIT, Tech Lead en Mercado Libre. Aprende cómo conectar modelos de IA con tus datos mediante Model Context Protocol y ve una demostración práctica en Cursor IDE.', 'Live masterclass with EducacionIT, Tech Lead at Mercado Libre. Learn how to connect AI models with your data using Model Context Protocol and watch a practical demo in Cursor IDE.',
+   'Masterclass en vivo con EducacionIT. Aprende cómo conectar modelos de IA con tus datos mediante Model Context Protocol y ve una demostración práctica en Cursor IDE.', 'Live masterclass with EducacionIT. Learn how to connect AI models with your data using Model Context Protocol and watch a practical demo in Cursor IDE.',
    'data-engineering', '31:28', '2026-01-29',
    'Henry', TRUE, 0),
   ('video-2', '_gNzUsDOH1w',
@@ -347,12 +347,12 @@ INSERT INTO videos (id, youtube_id, title_es, title_en, description_es, descript
    'Henry', TRUE, 3),
   ('video-5', 'H-5wJEDNkLk',
    'IA para Ventas: automatiza el research de leads y aumenta respuestas con IA y n8n', 'AI for Sales: automate lead research and increase responses with AI and n8n',
-   'Masterclass en vivo con EducacionIT, Tech Lead de Mercado Libre. Aprende cómo usar IA para automatizar el research de leads y mejorar la personalización en ventas. A través de un flujo en n8n, cada vez que entra un lead al CRM, la IA investiga la empresa, analiza información relevante y genera un icebreaker personalizado listo para enviar.', 'Live masterclass with EducacionIT, Tech Lead at Mercado Libre. Learn how to use AI to automate lead research and improve sales personalization. Through an n8n workflow, every time a lead enters the CRM, AI researches the company, analyzes relevant information and generates a personalized icebreaker ready to send.',
+   'Masterclass en vivo con EducacionIT. Aprende cómo usar IA para automatizar el research de leads y mejorar la personalización en ventas. A través de un flujo en n8n, cada vez que entra un lead al CRM, la IA investiga la empresa, analiza información relevante y genera un icebreaker personalizado listo para enviar.', 'Live masterclass with EducacionIT. Learn how to use AI to automate lead research and improve sales personalization. Through an n8n workflow, every time a lead enters the CRM, AI researches the company, analyzes relevant information and generates a personalized icebreaker ready to send.',
    'automation', '45:28', '2026-02-02',
    'Henry', TRUE, 4),
   ('video-6', 'zjmdge-1B0M',
    'IA para finanzas | Crea tu monitor de tendencias financieras con n8n, JinaAI Y OpenRouter', 'AI for Finance | Build your financial trends monitor with n8n, JinaAI and OpenRouter',
-   'Masterclass en vivo con EducacionIT, Tech Lead de Mercado Libre. Aprende a construir un sistema de monitoreo financiero automático con IA que analiza noticias 24/7, detecta señales relevantes y te envía alertas solo cuando realmente pasa algo importante. Una clase práctica para entender cómo aplicar IA y automatización en finanzas reales, trabajando con datos no estructurados y sistemas inteligentes.', 'Live masterclass with EducacionIT, Tech Lead at Mercado Libre. Learn to build an automatic financial monitoring system with AI that analyzes news 24/7, detects relevant signals and sends you alerts only when something important really happens. A practical class to understand how to apply AI and automation in real finance, working with unstructured data and intelligent systems.',
+   'Masterclass en vivo con EducacionIT. Aprende a construir un sistema de monitoreo financiero automático con IA que analiza noticias 24/7, detecta señales relevantes y te envía alertas solo cuando realmente pasa algo importante. Una clase práctica para entender cómo aplicar IA y automatización en finanzas reales, trabajando con datos no estructurados y sistemas inteligentes.', 'Live masterclass with EducacionIT. Learn to build an automatic financial monitoring system with AI that analyzes news 24/7, detects relevant signals and sends you alerts only when something important really happens. A practical class to understand how to apply AI and automation in real finance, working with unstructured data and intelligent systems.',
    'automation', '39:33', '2026-02-04',
    'Henry', TRUE, 5);
 

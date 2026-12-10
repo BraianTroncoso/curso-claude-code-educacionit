@@ -1,115 +1,22 @@
 -- =============================================================
--- 004_experience_employer_fields.sql
--- Adds company_logo, start_date, end_date to experience table.
--- Also syncs ep_history_timeline with bilingual title+description.
+-- 004_ep_history_timeline_bilingual_fields.sql
+-- Syncs ep_history_timeline with bilingual title+description.
+-- (This migration originally also added company_logo/start_date/end_date
+-- columns to a personal `experience` table and backfilled them; that table
+-- and its seed data were removed entirely from this skeleton, so only the
+-- ep_history_timeline portion — unrelated, El Portugués company history —
+-- remains below.)
 -- Run in Supabase SQL editor AFTER 003_migrate_ai_models_feb2026.sql
 -- =============================================================
 
--- ─── 1. experience — new columns ─────────────────────────────
-ALTER TABLE experience
-  ADD COLUMN IF NOT EXISTS company_logo TEXT,
-  ADD COLUMN IF NOT EXISTS start_date   DATE,
-  ADD COLUMN IF NOT EXISTS end_date     DATE;
-
--- ─── 2. Populate dates and logos ─────────────────────────────
--- Mercado Libre
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/mercadolibre.com',
-  start_date   = '2025-01-01',
-  end_date     = NULL
-WHERE id = 1;
-
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/mercadolibre.com',
-  start_date   = '2023-12-01',
-  end_date     = '2025-02-01'
-WHERE id = 2;
-
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/mercadolibre.com',
-  start_date   = '2022-05-01',
-  end_date     = '2023-12-01'
-WHERE id = 3;
-
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/mercadolibre.com',
-  start_date   = '2021-01-01',
-  end_date     = '2022-06-01'
-WHERE id = 4;
-
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/mercadolibre.com',
-  start_date   = '2020-08-01',
-  end_date     = '2021-01-01'
-WHERE id = 5;
-
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/mercadolibre.com',
-  start_date   = '2019-05-01',
-  end_date     = '2020-08-01'
-WHERE id = 6;
-
--- Henry
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/soyhenry.com',
-  start_date   = '2026-02-01',
-  end_date     = NULL
-WHERE id = 13;
-
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/soyhenry.com',
-  start_date   = '2025-10-01',
-  end_date     = NULL
-WHERE id = 14;
-
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/soyhenry.com',
-  start_date   = '2024-12-01',
-  end_date     = '2026-02-01'
-WHERE id = 7;
-
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/soyhenry.com',
-  start_date   = '2024-05-01',
-  end_date     = NULL
-WHERE id = 8;
-
--- UADE
-UPDATE experience SET
-  company_logo = 'https://logo.clearbit.com/uade.edu.ar',
-  start_date   = '2024-07-01',
-  end_date     = NULL
-WHERE id = 9;
-
--- El Portugues
-UPDATE experience SET
-  company_logo = 'https://elportuguessa.com.ar/wp-content/uploads/2024/07/logo-el-protugues-footer.png',
-  start_date   = '2011-02-01',
-  end_date     = '2019-02-01'
-WHERE id = 10;
-
--- SOLDA-LIMP S.R.L.
-UPDATE experience SET
-  company_logo = NULL,
-  start_date   = '2010-01-01',
-  end_date     = '2011-02-01'
-WHERE id = 11;
-
--- UBICAR ARGENTINA
-UPDATE experience SET
-  company_logo = NULL,
-  start_date   = '2009-02-01',
-  end_date     = '2009-12-01'
-WHERE id = 12;
-
--- ─── 3. ep_history_timeline — add bilingual title + description ──
+-- ─── ep_history_timeline — add bilingual title + description ──
 ALTER TABLE ep_history_timeline
   ADD COLUMN IF NOT EXISTS title_es       TEXT,
   ADD COLUMN IF NOT EXISTS title_en       TEXT,
   ADD COLUMN IF NOT EXISTS description_es TEXT,
   ADD COLUMN IF NOT EXISTS description_en TEXT;
 
--- ─── 4. Populate timeline content (match by year) ────────────
+-- ─── Populate timeline content (match by year) ────────────────
 UPDATE ep_history_timeline SET
   title_es       = 'Los inicios',
   title_en       = 'The Beginnings',

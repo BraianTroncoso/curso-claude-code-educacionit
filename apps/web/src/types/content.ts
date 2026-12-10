@@ -20,37 +20,12 @@ export interface AboutSection {
   text: Bilingual;
 }
 
-export interface ExperienceItem {
-  id: number;
-  date: Bilingual;
-  title: Bilingual;
-  company: string;
-  companyLogo: string | null;
-  startDate: string;      // ISO date string: YYYY-MM-DD
-  endDate: string | null; // null = current position
-  tags: string[];
-  description: Bilingual;
-}
-
 export interface ProjectItem {
   id: number;
   tags: string[];
   title: Bilingual;
   description: Bilingual;
   link: string;
-}
-
-export interface EducationItem {
-  title: Bilingual;
-  school: string;
-  subtitle?: Bilingual;
-  date: string;
-  tags: string[];
-}
-
-export interface CertificationItem {
-  name: string;
-  tags: string[];
 }
 
 export interface TechStack {

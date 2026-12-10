@@ -468,13 +468,6 @@ export const events = {
   projectView: (projectTitle: string) =>
     event('project_view', { project_title: projectTitle }),
 
-  experienceOpen: (company: string, role: string) =>
-    event('experience_modal_open', { company, role }),
-
-  // Enhanced-measurement-compatible download event for a generated CV.
-  downloadCV: () =>
-    keyEvent('file_download', { file_name: 'educacionit_educacionit_educacionit_cv.pdf', file_extension: 'pdf', content_type: 'cv', site_section: 'cv' }),
-
   socialClick: (platform: string) =>
     event('social_click', { platform, site_section: 'cv' }),
 
