@@ -20,7 +20,7 @@
   --signal-primary-hover: #8fa3ff;
   --signal-on-primary: #11161d;
   --signal-on-lime: #11161d;
-  --signal-dmeter-flash: #d6409f;
+  --signal-dmeter-flash: #f73d8f;
   --signal-blue-soft: color-mix(
     in srgb,
     var(--signal-blue) 8%,
@@ -94,7 +94,7 @@ html.light-mode {
   --signal-primary-hover: #0824c7;
   --signal-on-primary: #f4f5f1;
   --signal-on-lime: #f4f5f1;
-  --signal-dmeter-flash: #a21c7a;
+  --signal-dmeter-flash: #c21f6c;
   --signal-shadow: 0 12px 32px #1b252308;
   --mga-accent-text: #b35a3d;
   --bg: var(--signal-bg);

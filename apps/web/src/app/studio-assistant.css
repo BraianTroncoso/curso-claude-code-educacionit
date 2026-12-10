@@ -39,12 +39,8 @@
 .mga-chat__heading .mga-brand {
   gap: 8px;
 }
-.mga-chat__heading .mga-brand svg {
-  width: 24px;
-  height: 24px;
-}
-.mga-chat__heading .mga-brand__name {
-  font-size: 30px;
+.mga-chat__heading .mga-brand__mark {
+  height: 22px;
 }
 .mga-chat__heading > span:last-child {
   border-left: 1px solid var(--signal-line);

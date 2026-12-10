@@ -7,7 +7,6 @@ interface FeaturedProject {
   slug: string;
   name: string;
   kicker: string;
-  repo: string;
   href: string;
   icon: typeof Brain;
   descriptionEs: string;
@@ -19,7 +18,6 @@ const PROJECTS: FeaturedProject[] = [
     slug: "myjarbis",
     name: "myjarbis",
     kicker: "MCP / CLAUDE CODE",
-    repo: "BraianTroncoso/myjarbis",
     href: "https://github.com/BraianTroncoso/myjarbis",
     icon: Brain,
     descriptionEs:
@@ -31,7 +29,6 @@ const PROJECTS: FeaturedProject[] = [
     slug: "takeclass",
     name: "takeclass",
     kicker: "CLAUDE CODE SKILL",
-    repo: "BraianTroncoso/takeclass",
     href: "https://github.com/BraianTroncoso/takeclass",
     icon: Languages,
     descriptionEs:
@@ -43,7 +40,6 @@ const PROJECTS: FeaturedProject[] = [
     slug: "aura-agent",
     name: "aura-agent",
     kicker: "AGENTE / TELEGRAM",
-    repo: "BraianTroncoso/aura-agent",
     href: "https://github.com/BraianTroncoso/aura-agent",
     icon: Bot,
     descriptionEs:
@@ -55,7 +51,6 @@ const PROJECTS: FeaturedProject[] = [
     slug: "fracarg",
     name: "fracarg",
     kicker: "PHASER 3 / TYPESCRIPT",
-    repo: "BraianTroncoso/fracarg",
     href: "https://github.com/BraianTroncoso/fracarg",
     icon: Gamepad2,
     descriptionEs:
@@ -99,9 +94,9 @@ export default function ClientPortfolio() {
         </div>
         <p>
           {es
-            ? "Algunos proyectos propios de Braian Troncoso, el instructor de esta clase. Más en "
-            : "A few of Braian Troncoso's own projects — the instructor of this class. More at "}
-          <a href="https://dmeter.com.ar/" target="_blank" rel="noopener noreferrer">
+            ? "Algunos proyectos propios de Braian Troncoso (el instructor de esta clase). Más en "
+            : "A few of Braian Troncoso's own projects (he's the instructor of this class). More at "}
+          <a className="mga-dmeter-link" href="https://dmeter.com.ar/" target="_blank" rel="noopener noreferrer">
             dmeter.com.ar
           </a>
           .
@@ -124,23 +119,11 @@ export default function ClientPortfolio() {
               }
             >
               <div className={`mga-work-card__visual mga-work-card__visual--${project.slug}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="mga-work-card__preview"
-                  src={`https://opengraph.githubassets.com/1/${project.repo}`}
-                  alt=""
-                  loading="lazy"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = "none";
-                  }}
-                />
+                <Icon className="mga-work-card__watermark" aria-hidden="true" />
                 <div className="mga-work-card__visual-top">
-                  <span>
-                    <Icon size={18} aria-hidden="true" />
-                    {project.name.toUpperCase()}
-                  </span>
                   <span>{project.kicker}</span>
                 </div>
+                <span className="mga-work-card__name">{project.name}</span>
                 <div className="mga-work-card__floating">
                   {es ? "Proyecto open source" : "Open source project"}
                 </div>

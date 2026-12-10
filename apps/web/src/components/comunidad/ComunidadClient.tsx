@@ -56,11 +56,7 @@ export default function ComunidadClient({
                     style={{ width: 56, height: 56 }}
                   />
                 ) : (
-                  <MascotAvatar
-                    seed={persona.slug}
-                    size={56}
-                    variant={persona.slug === 'claude' ? 'claude' : 'auto'}
-                  />
+                  <MascotAvatar seed={persona.slug} size={56} />
                 )}
                 <div>
                   <h3 className="!mb-0">{persona.name}</h3>

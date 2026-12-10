@@ -87,9 +87,9 @@ export default function Footer() {
           </div>
         </div>
         <div className="mga-footer__signature" aria-hidden="true">
-          Make good
+          AI does the work.
           <br />
-          <em>things happen.</em>
+          <em>The judgment is ours.</em>
           <span>↗</span>
         </div>
         <div className="mga-footer__bottom">

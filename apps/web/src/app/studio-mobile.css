@@ -26,12 +26,8 @@
   .mga-nav .mga-brand {
     gap: 9px;
   }
-  .mga-nav .mga-brand__name {
-    font-size: 29px;
-  }
-  .mga-nav .mga-brand > svg {
-    width: 23px;
-    height: 24px;
+  .mga-nav .mga-brand__mark {
+    height: 20px;
   }
   .mga-nav__actions {
     gap: 3px;
