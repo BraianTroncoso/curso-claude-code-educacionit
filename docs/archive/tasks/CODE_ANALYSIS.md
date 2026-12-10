@@ -1,4 +1,4 @@
-# 🔍 ANÁLISIS INTEGRAL DE CÓDIGO - Mariano Gobea Alcoba Portfolio
+# 🔍 ANÁLISIS INTEGRAL DE CÓDIGO - EducacionIT Portfolio
 
 ## 📊 **RESUMEN EJECUTIVO**
 
@@ -238,7 +238,7 @@ assets/images/
 #### 📧 **Información Sensible Expuesta**
 ```javascript
 // data.js - Email y teléfono en código fuente
-"email": "gobeamariano@gmail.com",
+"email": "info@educacionit.com",
 "telephone": "+54-9-11-27475569"
 ```
 

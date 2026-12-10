@@ -98,4 +98,4 @@ La expectativa de que la escasez de RAM pueda durar años subraya la naturaleza 
 
 Los arquitectos de sistemas de IA y los ingenieros de datos deberán adaptarse a este nuevo paradigma, donde la disponibilidad y el costo de la memoria son factores limitantes primarios. La innovación en la eficiencia de los algoritmos y el hardware será fundamental para seguir avanzando en el campo de la inteligencia artificial.
 
-Para explorar soluciones avanzadas de infraestructura de datos y IA que aborden estos desafíos de escalabilidad y recursos, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para explorar soluciones avanzadas de infraestructura de datos y IA que aborden estos desafíos de escalabilidad y recursos, visite [https://www.educacionit.com](https://www.educacionit.com).

@@ -6,7 +6,7 @@ import { localizePath } from '@/lib/i18n-routes';
 import type { Language } from '@/contexts/LanguageContext';
 
 const IMG = '/images/ia-router';
-const REPO = 'https://github.com/Mgobeaalcoba/ia-suscription-router';
+const REPO = 'https://github.com/BraianTroncoso/ia-suscription-router';
 
 type Pair = { es: string; en: string };
 
@@ -35,8 +35,8 @@ const FAQ: { question: Pair; answer: Pair }[] = [
   {
     question: { es: '¿Lo instalo con Homebrew o con pip?', en: 'Should I install it with Homebrew or pip?' },
     answer: {
-      es: 'Si usás macOS con Homebrew, brew install Mgobeaalcoba/tap/ia-router es lo más simple. En Linux y en Windows (WSL), pipx install ia-router. Los dos instalan el mismo programa y se actualizan y desinstalan de forma independiente.',
-      en: 'If you use macOS with Homebrew, brew install Mgobeaalcoba/tap/ia-router is the simplest. On Linux and on Windows (WSL), pipx install ia-router. Both install the same program and are updated and uninstalled independently.',
+      es: 'Si usás macOS con Homebrew, brew install BraianTroncoso/tap/ia-router es lo más simple. En Linux y en Windows (WSL), pipx install ia-router. Los dos instalan el mismo programa y se actualizan y desinstalan de forma independiente.',
+      en: 'If you use macOS with Homebrew, brew install BraianTroncoso/tap/ia-router is the simplest. On Linux and on Windows (WSL), pipx install ia-router. Both install the same program and are updated and uninstalled independently.',
     },
   },
   {
@@ -275,7 +275,7 @@ export default function IaRouterPage({ lang }: { lang: Language }) {
         <aside>
           <span>{t('Instalación en una línea', 'One-line install')}</span>
           <h2>{t('Probalo en tu terminal', 'Try it in your terminal')}</h2>
-          <CopyCommand lang={lang} command="brew install Mgobeaalcoba/tap/ia-router" label="Homebrew" />
+          <CopyCommand lang={lang} command="brew install BraianTroncoso/tap/ia-router" label="Homebrew" />
           <CopyCommand lang={lang} command="pipx install ia-router" label="pip" />
           <p>
             <ShieldCheck size={15} aria-hidden="true" />
@@ -554,7 +554,7 @@ export default function IaRouterPage({ lang }: { lang: Language }) {
             <p className="signal-iar-opt">
               <b>macOS</b>
             </p>
-            <CopyCommand lang={lang} command="brew install Mgobeaalcoba/tap/ia-router" label="Homebrew" />
+            <CopyCommand lang={lang} command="brew install BraianTroncoso/tap/ia-router" label="Homebrew" />
             <p>
               {t('O con pipx: ', 'Or with pipx: ')}
               <code>brew install pipx &amp;&amp; pipx ensurepath</code> {t('y luego', 'and then')} <code>pipx install ia-router</code>.
@@ -648,8 +648,8 @@ export default function IaRouterPage({ lang }: { lang: Language }) {
               <span>pipx install ia-router</span>
             </li>
             <li>
-              <a href="https://github.com/Mgobeaalcoba/homebrew-tap" target="_blank" rel="noopener noreferrer" data-analytics="iar_link_homebrew">{t('Tap de Homebrew', 'Homebrew tap')}</a>
-              <span>brew install Mgobeaalcoba/tap/ia-router</span>
+              <a href="https://github.com/BraianTroncoso/homebrew-tap" target="_blank" rel="noopener noreferrer" data-analytics="iar_link_homebrew">{t('Tap de Homebrew', 'Homebrew tap')}</a>
+              <span>brew install BraianTroncoso/tap/ia-router</span>
             </li>
             <li>
               <a href={REPO} target="_blank" rel="noopener noreferrer" data-analytics="iar_link_source">{t('Código en GitHub', 'Code on GitHub')}</a>

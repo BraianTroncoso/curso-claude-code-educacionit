@@ -8,11 +8,11 @@ import MethodologyContent from './MethodologyContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
 
 const PAGE_URL =
-  'https://www.mgatc.com/blog/special/layoffs-genai/methodology/';
+  'https://www.educacionit.com/blog/special/layoffs-genai/methodology/';
 
 export const metadata: Metadata = {
   title:
-    'Methodology & Sources — Layoffs, Hiring & GenAI Report | MGA Tech',
+    'Methodology & Sources — Layoffs, Hiring & GenAI Report | EducacionIT',
   description:
     'Full traceability: claim → dataset → primary source. Methodology document for the data-driven report on AI impact on the labor market.',
   keywords: [
@@ -34,16 +34,16 @@ export const metadata: Metadata = {
     description:
       'Complete traceability between every claim in the report and the raw data that supports it.',
     url: PAGE_URL,
-    siteName: 'MGA Tech',
+    siteName: 'EducacionIT',
     locale: 'en_US',
     alternateLocale: 'es_AR',
     publishedTime: '2026-04-03T00:00:00Z',
-    authors: ['Mariano Gobea Alcoba'],
+    authors: ['EducacionIT'],
   },
   twitter: {
     card: 'summary',
-    site: '@MGobeaAlcoba',
-    creator: '@MGobeaAlcoba',
+    site: '@educacionit',
+    creator: '@educacionit',
     title: 'Methodology & Sources — Layoffs, Hiring & GenAI',
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
@@ -60,8 +60,8 @@ const schema = {
   dateModified: '2026-04-03T00:00:00Z',
   author: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
   inLanguage: ['es', 'en'],

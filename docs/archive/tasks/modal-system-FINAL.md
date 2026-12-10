@@ -437,7 +437,7 @@ Para CADA modal abierto:
 
 ### Ver todos los onclick handlers:
 ```bash
-cd /Users/mgobea/Documents/Mgobeaalcoba.github.io
+cd /Users/educacionit/Documents/www.educacionit.com
 grep -c "onclick=" consulting.html
 # Resultado: 63
 ```

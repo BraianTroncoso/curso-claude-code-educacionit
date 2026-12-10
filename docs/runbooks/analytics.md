@@ -130,7 +130,7 @@ No registrar como dimensión valores de alta cardinalidad como `page_location`, 
 
 1. Confirmar que Enhanced Measurement no duplique `page_view` (`send_page_view` ya está desactivado en código).
 2. Si Enhanced Measurement mide videos de YouTube, desactivar ese módulo: el reproductor propio ya emite los hitos y evita duplicados.
-3. Mantener Google Signals sólo para quienes eligen “Analítica + Signals” en MGA principal.
+3. Mantener Google Signals sólo para quienes eligen “Analítica + Signals” en EducacionIT principal.
 4. Configurar retención y acceso con mínimo privilegio; revisar usuarios de la propiedad cada trimestre.
 5. Crear filtros internos/desarrollo para `localhost` y tráfico del equipo, sin alterar datos históricos.
 6. Validar cada release en DebugView y Realtime antes de usar los datos para decisiones.

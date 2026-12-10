@@ -10,7 +10,7 @@ export const metadata: Metadata = buildLocalizedMetadata({
   title: "AI agents, automation and software",
   description:
     "AI agents, automation, software development and data for your business. An independent studio connecting strategy, design and implementation.",
-  openGraphTitle: "MGA Tech Consulting — Less busywork. More possibilities.",
+  openGraphTitle: "EducacionIT — Less busywork. More possibilities.",
   openGraphDescription:
     "AI agents, automation and custom software to help your business take its next step. Explore real projects and tell us your idea.",
 });

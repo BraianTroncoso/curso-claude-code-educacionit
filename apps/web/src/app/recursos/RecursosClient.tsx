@@ -211,7 +211,7 @@ export default function RecursosClient() {
 
   return <>
     <StudioPageIntro
-      eyebrow={lang === 'es' ? 'MGA / Herramientas abiertas' : 'MGA / Open tools'}
+      eyebrow={lang === 'es' ? 'EducacionIT / Herramientas abiertas' : 'EducacionIT / Open tools'}
       title={lang === 'es' ? <>Explorá, probá.<br /><em>Decidí con datos.</em></> : <>Explore. Experiment.<br /><em>Decide with data.</em></>}
       description={lang === 'es' ? 'Un espacio para poner números a una idea, comparar escenarios y entender cómo funcionan las cosas. Elegí una herramienta y empezá a explorar.' : 'A place to put numbers behind an idea, compare scenarios and understand how things work. Choose a tool and start exploring.'}
       aside={<div className="mga-page-count"><strong>{ALL_TAB_IDS.length}</strong><span>{lang === 'es' ? 'herramientas y laboratorios para usar' : 'tools and labs to use'}</span><a href="#herramientas" className="mga-text-link">{lang === 'es' ? 'Elegir una herramienta' : 'Choose a tool'}<Share2 size={15} /></a></div>}
@@ -243,7 +243,7 @@ export default function RecursosClient() {
           onKeyDownCapture={handleToolInteraction}
         >
           {activeTab === "argentina-en-datos" && <section className="signal-argentina-lab signal-argentina-lab--panel" id="argentina-en-datos" aria-labelledby="argentina-data-title">
-            <div className="signal-argentina-lab__head"><div><span className="signal-eyebrow">MGA / Data & Analytics</span><h2 id="argentina-data-title">{lang === 'es' ? 'Argentina, con datos.' : 'Argentina, through data.'}</h2></div><p>{lang === 'es' ? 'Tres dashboards independientes con datos del INDEC. Explorá, compará y descargá un informe de tu selección.' : 'Three independent INDEC dashboards in Spanish. Explore, compare and download a report for your selection.'}</p></div>
+            <div className="signal-argentina-lab__head"><div><span className="signal-eyebrow">EducacionIT / Data & Analytics</span><h2 id="argentina-data-title">{lang === 'es' ? 'Argentina, con datos.' : 'Argentina, through data.'}</h2></div><p>{lang === 'es' ? 'Tres dashboards independientes con datos del INDEC. Explorá, compará y descargá un informe de tu selección.' : 'Three independent INDEC dashboards in Spanish. Explore, compare and download a report for your selection.'}</p></div>
             <div className="signal-argentina-lab__cards">{DASHBOARDS.map(d => <Link key={d.slug} href={`/recursos/${d.slug}/`} className="signal-argentina-card" data-analytics={`recursos_indec_${d.slug.replaceAll('-', '_')}`}><span className="signal-argentina-card__meta"><b>LAB {d.number}</b>{d.tag}</span><h3>{d.title}</h3><p>{d.description}</p><span>{lang === 'es' ? 'Explorar dashboard' : 'Explore dashboard'}<i aria-hidden="true">↗</i></span></Link>)}</div>
           </section>}
           {activeTab === "calculator" && <TaxCalculator />}

@@ -87,4 +87,4 @@ Las startups en el ecosistema de IA enfrentan una presión sin precedentes por e
 
 Para empresas en crecimiento que necesiten optimizar sus pipelines de datos, mejorar la arquitectura de integración de sus herramientas de customer success o implementar estrategias robustas de observabilidad de datos, la consultoría experta es una inversión fundamental.
 
-Para obtener asesoría especializada en ingeniería de datos, arquitectura de IA y optimización de stacks tecnológicos, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com).
+Para obtener asesoría especializada en ingeniería de datos, arquitectura de IA y optimización de stacks tecnológicos, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com).

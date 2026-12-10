@@ -72,4 +72,4 @@ Para aquellos ingenieros que buscan robustez, la recomendación técnica es clar
 
 Si su organización requiere una auditoría técnica sobre la seguridad de sus pipelines de datos, la gestión de lenguajes de scripting en entornos de ejecución de alto riesgo o el diseño de arquitecturas de ingesta resilientes, contamos con el expertise necesario para asegurar su infraestructura.
 
-Lo invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para consultar nuestros servicios especializados de consultoría en ingeniería de datos y sistemas distribuidos.
+Lo invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para consultar nuestros servicios especializados de consultoría en ingeniería de datos y sistemas distribuidos.

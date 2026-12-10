@@ -1,4 +1,4 @@
-# ADR 0004: MGA Studio visual identity
+# ADR 0004: EducacionIT Studio visual identity
 
 Date: 2026-11-07. Status: implemented locally; publication pending.
 

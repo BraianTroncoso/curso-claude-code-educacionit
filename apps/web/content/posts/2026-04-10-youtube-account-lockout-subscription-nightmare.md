@@ -62,4 +62,4 @@ La complejidad de estos sistemas requiere una auditoría constante de los flujos
 
 La gestión de infraestructura, la escalabilidad de bases de datos y la orquestación de servicios bajo condiciones de alta incertidumbre son fundamentales para evitar que los errores de la IA impacten la solvencia y la legalidad de los servicios de suscripción.
 
-Para obtener asesoría experta en el diseño de infraestructuras de datos escalables y el manejo de sistemas complejos de gestión de suscripciones bajo arquitecturas modernas de microservicios, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría profesional.
+Para obtener asesoría experta en el diseño de infraestructuras de datos escalables y el manejo de sistemas complejos de gestión de suscripciones bajo arquitecturas modernas de microservicios, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría profesional.

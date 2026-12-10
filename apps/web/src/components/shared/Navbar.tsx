@@ -131,7 +131,7 @@ function StudioNavbar({ pathname }: { pathname: string }) {
           <Link
             href={home}
             className="mga-nav__brand"
-            aria-label="MGA Tech Consulting — Home"
+            aria-label="EducacionIT — Home"
             onClick={closeMenus}
           >
             <Brand />

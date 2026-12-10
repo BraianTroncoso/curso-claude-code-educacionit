@@ -40,20 +40,20 @@ export default function Hero() {
       >
         <div>
           <span className="mga-kicker">
-            MGA / {es ? "Detrás del estudio" : "Behind the studio"}
+            EducacionIT / {es ? "Detrás del estudio" : "Behind the studio"}
           </span>
           <h1 id="portfolio-title">
-            Mariano
+            EducacionIT
             <br />
-            <em>Gobea Alcoba.</em>
+            <em>Automatización &amp; IA.</em>
           </h1>
           <p className="mga-founder-hero__role">
-            Data &amp; Analytics Technical Leader
+            {es ? "Automatización, Datos & IA aplicada" : "Automation, Data & Applied AI"}
           </p>
           <p className="mga-founder-hero__lead">
             {es
-              ? "Construyo sistemas de datos, productos de IA y equipos que convierten complejidad técnica en decisiones de negocio."
-              : "I build data systems, AI products and teams that turn technical complexity into business decisions."}
+              ? "Construimos sistemas de datos, productos de IA y equipos que convierten complejidad técnica en decisiones de negocio."
+              : "We build data systems, AI products and teams that turn technical complexity into business decisions."}
           </p>
           <div className="mga-founder-hero__actions">
             <Link
@@ -88,7 +88,7 @@ export default function Hero() {
             aria-label={es ? "Perfiles profesionales" : "Professional profiles"}
           >
             <a
-              href="https://www.linkedin.com/in/mariano-gobea-alcoba/"
+              href="https://www.linkedin.com/company/educacionit/"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -96,14 +96,14 @@ export default function Hero() {
               LinkedIn
             </a>
             <a
-              href="https://github.com/Mgobeaalcoba"
+              href="https://github.com/BraianTroncoso"
               target="_blank"
               rel="noopener noreferrer"
             >
               <Github size={16} />
               GitHub
             </a>
-            <a href="mailto:mariano@mgatc.com">
+            <a href="mailto:info@educacionit.com">
               <Mail size={16} />
               Email
             </a>
@@ -127,19 +127,15 @@ export default function Hero() {
           <div>
             <Image
               src="/images/profile.png"
-              alt={
-                es
-                  ? "Mariano Gobea Alcoba, fundador de MGA"
-                  : "Mariano Gobea Alcoba, founder of MGA"
-              }
+              alt={es ? "Logo de EducacionIT" : "EducacionIT logo"}
               fill
               sizes="(max-width: 560px) 100vw, 35vw"
               priority
             />
           </div>
           <figcaption>
-            <span>Mariano Gobea Alcoba</span>
-            <span>{es ? "Fundador de MGA" : "Founder of MGA"}</span>
+            <span>EducacionIT</span>
+            <span>{es ? "Instituto de formación en tecnología" : "Technology training institute"}</span>
           </figcaption>
         </figure>
       </section>

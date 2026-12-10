@@ -77,4 +77,4 @@ Al alejarnos de la dependencia del determinante y del cálculo mecánico, recupe
 
 La optimización de sistemas a escala requiere que cada capa del stack tecnológico sea coherente con los principios fundamentales de la matemática que los sustenta. La ignorancia de estos fundamentos es, en última instancia, una deuda técnica que se paga con latencia, inestabilidad y falta de escalabilidad.
 
-Para implementar estas metodologías de alto rendimiento en sus propios sistemas y optimizar sus pipelines de datos y modelos de aprendizaje profundo, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría estratégica.
+Para implementar estas metodologías de alto rendimiento en sus propios sistemas y optimizar sus pipelines de datos y modelos de aprendizaje profundo, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría estratégica.

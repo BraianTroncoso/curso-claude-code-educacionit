@@ -76,4 +76,4 @@ La implementación exitosa de estos modelos permite reducir los costos operativo
 
 Si su organización busca implementar soluciones de inteligencia artificial a nivel de escala industrial, o requiere una auditoría técnica profunda sobre cómo integrar Qwen4-Max en su stack tecnológico actual para optimizar costos y rendimiento, le invito a analizar nuestras soluciones de consultoría.
 
-Para más información sobre nuestros servicios especializados en ingeniería de datos y despliegue de modelos de lenguaje, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para más información sobre nuestros servicios especializados en ingeniería de datos y despliegue de modelos de lenguaje, visite [https://www.educacionit.com](https://www.educacionit.com).

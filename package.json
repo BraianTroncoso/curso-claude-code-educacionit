@@ -1,13 +1,13 @@
 {
-  "name": "mgobeaalcoba-github-io",
+  "name": "educacionit-portfolio-skeleton",
   "version": "4.0.0",
-  "description": "Multi-site portfolio: Mariano Gobea Alcoba — Data & Analytics Technical Leader. Next.js 14+ static sites for personal portfolio, MGA Tech Consulting, and client projects.",
-  "author": "Mariano Gobea Alcoba",
+  "description": "Multi-site portfolio: EducacionIT — Data & Analytics Technical Leader. Next.js 14+ static sites for personal portfolio, EducacionIT, and client projects.",
+  "author": "EducacionIT",
   "license": "UNLICENSED",
-  "homepage": "https://mgobeaalcoba.github.io/",
+  "homepage": "https://www.educacionit.com/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Mgobeaalcoba/Mgobeaalcoba.github.io.git"
+    "url": "https://github.com/BraianTroncoso/curso-claude-code-educacionit.git"
   },
   "workspaces": [
     "apps/*"

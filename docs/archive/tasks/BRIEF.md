@@ -2,9 +2,9 @@
 
 ## 🎯 **INFORMACIÓN BÁSICA**
 - **Proyecto**: Portfolio interactivo enterprise-ready con arquitectura optimizada
-- **Desarrollador**: Mariano Gobea Alcoba
-- **URL Live**: https://mgobeaalcoba.github.io
-- **Repositorio**: https://github.com/Mgobeaalcoba/Mgobeaalcoba.github.io
+- **Desarrollador**: EducacionIT
+- **URL Live**: https://www.educacionit.com
+- **Repositorio**: https://github.com/BraianTroncoso/curso-claude-code-educacionit
 - **Tipo**: Portfolio profesional / Plataforma consulting / Demostración técnica
 - **Estado**: ⚡ **OPTIMIZADO - Version 2.2** (Completado y desplegado)
 

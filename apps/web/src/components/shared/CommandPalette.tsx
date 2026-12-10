@@ -114,8 +114,8 @@ export default function CommandPalette() {
     {
       id: 'nav-portfolio',
       category: 'navigation',
-      labelEs: 'Ir al perfil del fundador (Portfolio / CV)',
-      labelEn: "Go to the founder's profile (Portfolio / CV)",
+      labelEs: 'Ir a Portfolio / CV',
+      labelEn: 'Go to Portfolio / CV',
       icon: <User className="w-4 h-4 text-indigo-400" />,
       action: () => navigateTo('/portfolio/'),
     },
@@ -159,8 +159,8 @@ export default function CommandPalette() {
     {
       id: 'action-assistant',
       category: 'actions',
-      labelEs: 'Chatear con el Asistente IA de MGA',
-      labelEn: "Chat with the MGA AI Assistant",
+      labelEs: 'Chatear con el Asistente IA de EducacionIT',
+      labelEn: "Chat with the EducacionIT AI Assistant",
       icon: <Bot className="w-4 h-4 text-purple-400" />,
       action: () => {
         setIsOpen(false);
@@ -340,7 +340,7 @@ export default function CommandPalette() {
             <span>esc {t_local('Cerrar', 'Close')}</span>
           </div>
           <div>
-            <span>MGA Tech Consulting</span>
+            <span>EducacionIT</span>
           </div>
         </div>
       </div>

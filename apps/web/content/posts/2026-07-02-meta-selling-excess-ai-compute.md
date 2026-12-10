@@ -75,4 +75,4 @@ La migración de Meta hacia un modelo de "AI Cloud provider" subraya la madurez 
 
 Para los ingenieros de datos, esta nueva oferta representa una oportunidad de acceder a clústeres optimizados que superan las capacidades de las instancias de nube tradicionales, especialmente en lo que respecta a la latencia de red de alta fidelidad. Sin embargo, la adopción dependerá de la robustez de las APIs de gestión y de la capacidad de Meta para proporcionar garantías de seguridad que cumplan con los estándares de nivel empresarial (Enterprise-grade).
 
-Si su organización busca optimizar arquitecturas de IA a escala y desea explorar cómo integrar infraestructura de alto rendimiento en sus flujos de datos, visite [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría técnica especializada en ingeniería de datos y sistemas distribuidos.
+Si su organización busca optimizar arquitecturas de IA a escala y desea explorar cómo integrar infraestructura de alto rendimiento en sus flujos de datos, visite [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría técnica especializada en ingeniería de datos y sistemas distribuidos.

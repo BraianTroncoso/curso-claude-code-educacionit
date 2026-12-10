@@ -1,4 +1,4 @@
-/* MGA layout primitives. Palette roles are defined in studio-theme.css. */
+/* EducacionIT layout primitives. Palette roles are defined in studio-theme.css. */
 :root {
   --signal-display: "Geist", -apple-system, sans-serif;
   --signal-heading: var(--signal-display);

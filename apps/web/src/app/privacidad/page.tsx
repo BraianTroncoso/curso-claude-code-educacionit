@@ -5,7 +5,7 @@ import Footer from '@/components/shared/Footer';
 
 export const metadata: Metadata = {
   title: 'Privacidad y analítica',
-  description: 'Cómo MGA Tech Consulting utiliza cookies, Google Analytics y los datos enviados en formularios.',
+  description: 'Cómo EducacionIT utiliza cookies, Google Analytics y los datos enviados en formularios.',
 };
 
 export default function PrivacyPage() {
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <>
     <Navbar />
     <main id="main-content" className="signal-privacy">
-      <div className="signal-privacy__eyebrow">MGA / PRIVACIDAD</div>
+      <div className="signal-privacy__eyebrow">EducacionIT / PRIVACIDAD</div>
       <h1>Datos claros.<br /><span>Control en tus manos.</span></h1>
       <p className="signal-privacy__lead">
         Esta política explica qué información se mide, para qué se usa y cómo podés cambiar tu elección.
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
       </div>
 
       <p className="signal-privacy__contact">
-        Consultas sobre privacidad: <a href="mailto:hola@mgatc.com">hola@mgatc.com</a>
+        Consultas sobre privacidad: <a href="mailto:hola@educacionit.com">hola@educacionit.com</a>
       </p>
       <Link href="/" className="signal-privacy__back">← Volver al inicio</Link>
     </main>

@@ -184,4 +184,4 @@ El shellcode de 16 bytes que transforma la lluvia de Matrix en sonido es un test
 
 La capacidad de manipular el hardware directamente, incluso en cantidades tan pequeñas de código, sigue siendo una habilidad valiosa y fascinante en el mundo de la ingeniería de sistemas y la seguridad informática.
 
-Para explorar más a fondo cómo la experiencia en ingeniería de datos y IA puede optimizar soluciones tecnológicas complejas y personalizadas, visite [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría.
+Para explorar más a fondo cómo la experiencia en ingeniería de datos y IA puede optimizar soluciones tecnológicas complejas y personalizadas, visite [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría.

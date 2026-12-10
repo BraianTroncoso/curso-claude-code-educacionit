@@ -81,7 +81,7 @@ const translations: Record<string, Record<Language, string>> = {
 
   // Services & commerce. Service copy itself lives bilingual in lib/offers.ts;
   // these keys only cover reusable UI labels.
-  services_eyebrow: { es: 'MGA / Servicios a demanda', en: 'MGA / On-demand services' },
+  services_eyebrow: { es: 'EducacionIT / Servicios a demanda', en: 'EducacionIT / On-demand services' },
   services_grid_eyebrow: { es: 'Servicios a demanda', en: 'On-demand services' },
   services_grid_title: { es: 'Comprá claridad antes de comprar complejidad.', en: 'Buy clarity before you buy complexity.' },
   services_grid_sub: { es: 'Alcance y entrega definidos: precio directo o presupuesto a medida. Si avanzamos con una implementación, descontamos el diagnóstico correspondiente.', en: 'Scope and delivery defined upfront: direct pricing or custom quote. If we later move into an implementation, we credit the diagnostic fee.' },

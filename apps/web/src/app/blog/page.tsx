@@ -9,14 +9,14 @@ import { getAllPostsMeta, getCategories } from '@/lib/blog';
 export const metadata: Metadata = {
   title: 'Blog Técnico | Data Engineering en las Trincheras',
   description:
-    'Artículos técnicos sobre Data Engineering, Python, Automatización con IA y Business Intelligence. Experiencias reales desde MercadoLibre.',
+    'Artículos técnicos sobre Data Engineering, Python, Automatización con IA y Business Intelligence. Experiencias reales de implementación en empresas.',
   alternates: {
-    canonical: 'https://www.mgatc.com/blog/',
+    canonical: 'https://www.educacionit.com/blog/',
   },
   openGraph: {
-    title: 'Blog Técnico - Mariano Gobea Alcoba',
+    title: 'Blog Técnico - EducacionIT',
     description: 'Data Engineering en las Trincheras: artículos técnicos sobre IA, Python y datos.',
-    url: 'https://www.mgatc.com/blog/',
+    url: 'https://www.educacionit.com/blog/',
   },
 };
 

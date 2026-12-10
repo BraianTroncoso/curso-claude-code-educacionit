@@ -1,6 +1,6 @@
-# MGA web
+# EducacionIT web
 
-Sitio principal de MGA Tech Consulting: consulting, portfolio, blog y herramientas. Es un export estático de Next.js publicado en el dominio root.
+Sitio principal de EducacionIT: consulting, portfolio, blog y herramientas. Es un export estático de Next.js publicado en el dominio root.
 
 Ejecutar siempre desde el root del repositorio:
 
@@ -15,7 +15,7 @@ npm run build
 - Configuración local: copiar `.env.example` a `.env.local`
 - `npm run build` ejecuta `prebuild` (sincroniza datos hipotecarios, PyPI e INDEC) y `postbuild` (declara `lang="en"` en el HTML exportado de `/en/...`)
 
-## Identidad MGA Studio
+## Identidad EducacionIT Studio
 
 La identidad editorial abarca portada, blog, artículos e informes, recursos y dashboards, portfolio, AgentHub, servicios, casos y pantallas auxiliares. En escritorio, Explorar agrupa blog, herramientas, AgentHub y catálogo. En móvil hay una barra inferior con Inicio, Servicios, Proyectos, Explorar y Contacto; el encabezado conserva marca, idioma y tema. Explorar abre un panel compacto de destinos y búsqueda.
 

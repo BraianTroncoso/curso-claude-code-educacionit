@@ -7,7 +7,7 @@ Status: in review — ready to publish (2026-10-17).
 Launch the "agentification" offer and its public special report:
 
 1. `/servicios/agentificacion/` — service detail (ES/EN) with a contact channel instead of checkout (custom quote, no published price). CTA opens the shared contact modal (WhatsApp/email).
-2. `/blog/special/agentificacion/` — data-driven special report (2025–2026 research + MGATC pilot case) with a Research desk card and sitemap entry.
+2. `/blog/special/agentificacion/` — data-driven special report (2025–2026 research + EducacionIT pilot case) with a Research desk card and sitemap entry.
 
 ## Changes
 
@@ -21,14 +21,14 @@ Launch the "agentification" offer and its public special report:
 
 ## Data provenance
 
-Pilot figures are MGATC internal data verified 2026-10-17 (recorded in the mgatc-juan-manuel repo memory and `docs/research/agentificacion.md` here). Third-party figures cite their sources inside the report (sources block).
+Pilot figures are EducacionIT internal data verified 2026-10-17 (recorded in the educacionit-internal repo memory and `docs/research/agentificacion.md` here). Third-party figures cite their sources inside the report (sources block).
 
 ## Verification
 
 - `npx tsc --noEmit` clean; `npx next build` (with placeholder Supabase env vars locally — real values come from CI secrets) prerenders `/blog/special/agentificacion/`, `/servicios/agentificacion/` and `/en/servicios/agentificacion/`.
-- Publish: a push of `main` touching `apps/**` triggers the deploy workflow (pushed by Mariano).
+- Publish: a push of `main` touching `apps/**` triggers the deploy workflow (pushed by EducacionIT).
 
 ## Follow-ups
 
 - Decide the price model (pricing ideas shared 2026-10-17); the page intentionally shows no price.
-- The commercial deck (pptx) lives outside this repo (mgatc-juan-manuel workstream / Drive).
+- The commercial deck (pptx) lives outside this repo (educacionit-internal workstream / Drive).

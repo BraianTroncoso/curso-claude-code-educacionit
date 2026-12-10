@@ -242,8 +242,8 @@ function ServiceModal({ service, onClose }: { service: Service; onClose: () => v
             source={`consulting_service_${service.id}`}
             prefillMessage={
               lang === 'es'
-                ? `Hola equipo de MGA, me interesa el servicio: ${service.title.es}.`
-                : `Hi MGA team, I'm interested in the service: ${service.title.en}.`
+                ? `Hola equipo de EducacionIT, me interesa el servicio: ${service.title.es}.`
+                : `Hi EducacionIT team, I'm interested in the service: ${service.title.en}.`
             }
             className="mt-5 flex items-center justify-center gap-2 w-full py-3 bg-sky-500 hover:bg-sky-400 text-white rounded-xl font-semibold transition-all text-sm"
           >
@@ -315,8 +315,8 @@ function PackModal({ pack, onClose }: { pack: Pack; onClose: () => void }) {
             source={`consulting_pack_${pack.id}`}
             prefillMessage={
               lang === 'es'
-                ? `Hola equipo de MGA, me interesa el pack "${pack.name.es}" y quiero un diagnóstico.`
-                : `Hi MGA team, I'm interested in the "${pack.name.en}" pack and would like a diagnosis.`
+                ? `Hola equipo de EducacionIT, me interesa el pack "${pack.name.es}" y quiero un diagnóstico.`
+                : `Hi EducacionIT team, I'm interested in the "${pack.name.en}" pack and would like a diagnosis.`
             }
             className="mt-2 flex items-center justify-center gap-2 w-full py-3 bg-sky-500 hover:bg-sky-400 text-white rounded-xl font-medium transition-all text-sm"
           >
@@ -455,8 +455,8 @@ export default function Services() {
               source="consulting_custom_quote"
               prefillMessage={
                 lang === 'es'
-                  ? 'Hola equipo de MGA, quisiera una cotización personalizada para mi proyecto.'
-                  : 'Hi MGA team, I would like a custom quote for my project.'
+                  ? 'Hola equipo de EducacionIT, quisiera una cotización personalizada para mi proyecto.'
+                  : 'Hi EducacionIT team, I would like a custom quote for my project.'
               }
               className="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-white font-bold px-6 py-2 rounded-full text-sm transition-all"
             >

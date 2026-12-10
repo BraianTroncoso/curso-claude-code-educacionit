@@ -64,4 +64,4 @@ Con una mejor API de streams, los desarrolladores pueden construir:
 
 El potencial de las streams en JavaScript es enorme, pero para explotarlo a fondo necesitamos una API que sea poderosa y sencilla al mismo tiempo. Mejorar la API existente llevará a un desarrollo web más rápido, robusto y escalable.
 
-Si quieres profundizar en cómo implementar o migrar a esta nueva API mejorada de streams, o necesitas asesoría para optimizar tus arquitecturas de datos y flujos en JavaScript, visita https://www.mgatc.com donde ofrecemos consultoría experta en estas tecnologías.
+Si quieres profundizar en cómo implementar o migrar a esta nueva API mejorada de streams, o necesitas asesoría para optimizar tus arquitecturas de datos y flujos en JavaScript, visita https://www.educacionit.com donde ofrecemos consultoría experta en estas tecnologías.

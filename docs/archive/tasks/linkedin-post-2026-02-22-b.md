@@ -3,7 +3,7 @@
 > **Instrucciones de publicación:**
 > - Adjuntar captura del nuevo sitio en acción (hero con video de fondo o la calculadora de ganancias en mobile)
 > - Pegar el link al sitio en el **primer comentario**, no en el cuerpo del post
-> - Publicar desde perfil personal de Mariano Gobea Alcoba
+> - Publicar desde el perfil de EducacionIT
 
 ---
 

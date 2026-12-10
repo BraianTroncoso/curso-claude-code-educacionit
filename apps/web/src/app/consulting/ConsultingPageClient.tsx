@@ -263,19 +263,19 @@ export default function ConsultingPageClient() {
               <Link href="/portfolio/" className="mga-founder">
                 <Image
                   src="/images/profile.png"
-                  alt="Mariano Gobea Alcoba, fundador de MGA Tech Consulting"
+                  alt="Logo de EducacionIT"
                   width={88}
                   height={100}
                 />
                 <div>
-                  <strong>Mariano Gobea Alcoba</strong>
+                  <strong>EducacionIT</strong>
                   <span>
                     {es
-                      ? "Fundador · Data & Analytics · IA"
-                      : "Founder · Data & Analytics · AI"}
+                      ? "Instituto · Data & Analytics · IA"
+                      : "Institute · Data & Analytics · AI"}
                   </span>
                   <span>
-                    {es ? "Conocé mi recorrido" : "Explore my background"}
+                    {es ? "Conocé nuestro recorrido" : "Explore our background"}
                     <ArrowUpRight size={14} />
                   </span>
                 </div>
@@ -283,8 +283,8 @@ export default function ConsultingPageClient() {
               <div>
                 <p>
                   {es
-                    ? "MGA es una consultora independiente que conecta estrategia y ejecución. Trabajás directamente con quien entiende el problema y lleva adelante la solución."
-                    : "MGA is an independent consultancy connecting strategy and execution. You work directly with the person who understands the problem and builds the solution."}
+                    ? "EducacionIT es un instituto de formación independiente que conecta estrategia y ejecución. Trabajás directamente con el equipo que entiende el problema y lleva adelante la solución."
+                    : "EducacionIT is an independent training institute connecting strategy and execution. You work directly with the team that understands the problem and builds the solution."}
                 </p>
                 <p>
                   {es
@@ -459,8 +459,8 @@ export default function ConsultingPageClient() {
                   ? "Una idea, un proceso que frena o un producto por construir. Contanos dónde estás y pensemos el próximo paso."
                   : "An idea, a process holding you back or a product waiting to be built. Tell us where you are and let’s work out the next step."}
               </p>
-              <a href="mailto:hola@mgatc.com">
-                hola@mgatc.com
+              <a href="mailto:hola@educacionit.com">
+                hola@educacionit.com
                 <ArrowUpRight size={20} />
               </a>
             </div>

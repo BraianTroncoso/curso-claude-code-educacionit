@@ -51,5 +51,5 @@ Cuando te pidan diseñar o planificar algo:
    la implementación posterior.
 
 No toques archivos `AGENTS.md` — están protegidos y requieren aprobación
-explícita de Mariano. Si tu plan implica cambiar un `AGENTS.md`, dejalo
+explícita de EducacionIT. Si tu plan implica cambiar un `AGENTS.md`, dejalo
 señalado como un paso que necesita esa aprobación en vez de intentarlo vos.

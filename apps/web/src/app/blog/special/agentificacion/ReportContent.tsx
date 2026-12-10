@@ -110,7 +110,7 @@ const TIMELINE = [
   { date: bi('21/01/2026', '01/21/2026'), title: bi('Factory lanza "Agent Readiness"', 'Factory launches "Agent Readiness"'), body: bi('Un framework de 8 ejes y 5 niveles comercializa la etiqueta. GitLab, Harness y Cloudflare la usan con sentidos distintos: no existe una spec única.', 'An 8-axis, 5-level framework commercializes the label. GitLab, Harness and Cloudflare use it with different meanings: there is no single spec.'), color: C.orange },
   { date: bi('Abril 2026', 'April 2026'), title: bi('La evidencia se contradice (y el costo aparece)', 'The evidence contradicts itself (and cost shows up)'), body: bi('Un estudio pareado mide −28,6% de wall-clock con AGENTS.md; otro mide más de 20% de costo de inferencia en promedio. La resolución: contenido y métrica.', 'A paired study measures −28.6% wall-clock with AGENTS.md; another measures over 20% average inference cost. The resolution: content and measurement.'), color: C.yellow },
   { date: bi('02/08/2026', '08/02/2026'), title: bi('El EU AI Act se aplica de forma general', 'The EU AI Act applies generally'), body: bi('Sin clasificar a los agentes de código como alto riesgo per se, pero con obligaciones de transparencia y gobierno ya vigentes.', 'Without classifying coding agents as high-risk per se, but with transparency and governance obligations already in force.'), color: C.red },
-  { date: bi('17/10/2026', '10/17/2026'), title: bi('Corte del informe + piloto MGATC', 'Report cutoff + MGATC pilot'), body: bi('31 repositorios y directorios relevados y agentificados en una jornada, con verificación posterior y cero credenciales versionadas.', '31 repositories and directories assessed and agentified in one day, with post-verification and zero committed credentials.'), color: C.green },
+  { date: bi('17/10/2026', '10/17/2026'), title: bi('Corte del informe + piloto EducacionIT', 'Report cutoff + EducacionIT pilot'), body: bi('31 repositorios y directorios relevados y agentificados en una jornada, con verificación posterior y cero credenciales versionadas.', '31 repositories and directories assessed and agentified in one day, with post-verification and zero committed credentials.'), color: C.green },
 ];
 
 const AGENTS_TABLE = [
@@ -409,7 +409,7 @@ export default function ReportContent() {
         <hr className="border-white/10 my-12" />
 
         {/* S5 — Pilot case */}
-        <Section num={5} title={t('Caso piloto: el ecosistema completo de MGATC', 'Pilot case: the full MGATC ecosystem')} subtitle={t('Qué pasa cuando se aplica a un ecosistema real: 31 repositorios y directorios en una jornada', 'What happens when you apply it to a real ecosystem: 31 repositories and directories in one day')}>
+        <Section num={5} title={t('Caso piloto: el ecosistema completo de EducacionIT', 'Pilot case: the full EducacionIT ecosystem')} subtitle={t('Qué pasa cuando se aplica a un ecosistema real: 31 repositorios y directorios en una jornada', 'What happens when you apply it to a real ecosystem: 31 repositories and directories in one day')}>
           <Card title={t('El resultado en números', 'The result in numbers')} subtitle={t('Datos internos verificados al 17/10/2026: revisados 26 repos git + 5 directorios; kit en 21 repos + 2 directorios; hook en 14 + 5; 22 sincronizados con sus remotos', 'Internally verified data as of 10/17/2026: 26 git repos + 5 directories assessed; kit in 21 repos + 2 directories; hook in 14 + 5; 22 synced with their remotes')}>
             <div className="h-[320px]"><Bar data={charts.pilot} options={{ ...baseBarOpts((v) => String(v)), plugins: { legend: { display: false } } }} /></div>
             <Analysis>
@@ -521,8 +521,8 @@ export default function ReportContent() {
           </div>
           <p className="text-[11px] text-gray-600 mt-4 italic">
             {t(
-              'Nota metodológica: las cifras de terceros citan su fuente original y se marcan como autoreportadas cuando corresponde (Anthropic, Factory). Las cifras del caso piloto son datos internos de MGATC verificados al 17/10/2026. Este informe no constituye una certificación ni promete resultados: la evidencia 2025–2026 es reciente y parcialmente contradictoria, y así se reporta.',
-              'Methodological note: third-party figures cite their original source and are flagged as self-reported where applicable (Anthropic, Factory). Pilot figures are MGATC internal data verified as of 10/17/2026. This report is not a certification and promises no outcomes: 2025–2026 evidence is recent and partly contradictory, and is reported as such.'
+              'Nota metodológica: las cifras de terceros citan su fuente original y se marcan como autoreportadas cuando corresponde (Anthropic, Factory). Las cifras del caso piloto son datos internos de EducacionIT verificados al 17/10/2026. Este informe no constituye una certificación ni promete resultados: la evidencia 2025–2026 es reciente y parcialmente contradictoria, y así se reporta.',
+              'Methodological note: third-party figures cite their original source and are flagged as self-reported where applicable (Anthropic, Factory). Pilot figures are EducacionIT internal data verified as of 10/17/2026. This report is not a certification and promises no outcomes: 2025–2026 evidence is recent and partly contradictory, and is reported as such.'
             )}
           </p>
         </div>

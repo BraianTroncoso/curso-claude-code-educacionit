@@ -9,7 +9,7 @@ import InteractionTracker from '@/components/InteractionTracker';
 import PerformanceTracker from '@/components/PerformanceTracker';
 import ConsentBanner from '@/components/ConsentBanner';
 
-// GA property compartido con mgobeaalcoba.github.io — mismo panel, tráfico separado por page_location
+// GA property compartido con www.educacionit.com — mismo panel, tráfico separado por page_location
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-DG0SLT5RY3';
 
 const { description, keywords, siteName } = ContentRepository.getMeta();
@@ -43,8 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className="scroll-smooth">
       <head>
-        {/* Redirect legacy GitHub Pages domain → mgatc.com (fires before GA4) */}
-        <script dangerouslySetInnerHTML={{ __html: `(function(){if(window.location.hostname!=='mgobeaalcoba.github.io')return;var p=window.location.pathname,s=window.location.search,h=window.location.hash;window.location.replace('https://www.mgatc.com'+p+s+h);})();` }} />
+        {/* Redirect legacy GitHub Pages domain → educacionit.com (fires before GA4) */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){if(window.location.hostname!=='www.educacionit.com')return;var p=window.location.pathname,s=window.location.search,h=window.location.hash;window.location.replace('https://www.educacionit.com'+p+s+h);})();` }} />
         <script dangerouslySetInnerHTML={{ __html: `(function(){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};var c=null;try{c=localStorage.getItem('mga_consent_v1')}catch(e){};var a=c==='analytics'||c==='all'?'granted':'denied',d=c==='all'?'granted':'denied';window.gtag('consent','default',{analytics_storage:a,ad_storage:d,ad_user_data:d,ad_personalization:d,wait_for_update:500});window.gtag('set','ads_data_redaction',true);})();` }} />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}

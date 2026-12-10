@@ -7,10 +7,10 @@ import FloatingCTA from '@/components/shared/FloatingCTA';
 import ReportContent from './ReportContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
 
-const REPORT_URL = 'https://www.mgatc.com/blog/special/layoffs-genai/';
+const REPORT_URL = 'https://www.educacionit.com/blog/special/layoffs-genai/';
 
 export const metadata: Metadata = {
-  title: 'Layoffs, Hiring & GenAI: The Great Labor Readjustment | MGA Tech',
+  title: 'Layoffs, Hiring & GenAI: The Great Labor Readjustment | EducacionIT',
   description:
     '100% data-driven analysis on mass layoffs in IT and white-collar sectors, hiring trends and their correlation with Generative AI milestones. Interactive charts, verified sources and 1-10 year projections.',
   keywords: [
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     description:
       'Global analysis with verifiable data, interactive charts and 1, 2, 5 and 10-year projections on AI impact on employment.',
     url: REPORT_URL,
-    siteName: 'MGA Tech',
+    siteName: 'EducacionIT',
     locale: 'en_US',
     alternateLocale: 'es_AR',
     publishedTime: '2026-04-03T00:00:00Z',
-    authors: ['Mariano Gobea Alcoba'],
+    authors: ['EducacionIT'],
     images: [
       {
-        url: 'https://www.mgatc.com/images/logo.png',
+        url: 'https://www.educacionit.com/images/logo.png',
         width: 1200,
         height: 630,
         alt: 'Layoffs, Hiring & GenAI — Data-Driven Report',
@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@MGobeaAlcoba',
-    creator: '@MGobeaAlcoba',
+    site: '@educacionit',
+    creator: '@educacionit',
     title: 'Layoffs, Hiring & GenAI — The Great Labor Readjustment',
     description:
       '100% data-driven analysis on AI impact on jobs. Interactive charts and multi-year projections.',
@@ -74,13 +74,13 @@ const articleSchema = {
   dateModified: '2026-04-03T00:00:00Z',
   author: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   publisher: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': REPORT_URL },
   inLanguage: ['es', 'en'],

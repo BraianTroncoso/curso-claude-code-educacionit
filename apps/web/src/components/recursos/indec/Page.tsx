@@ -11,7 +11,7 @@ export function indecMetadata(index: number): Metadata {
   const d = DASHBOARDS[index];
   const url = `${SITE_URL}/recursos/${d.slug}/`;
   return {
-    title: `${d.title}: dashboard interactivo de Argentina | MGA`,
+    title: `${d.title}: dashboard interactivo de Argentina | EducacionIT`,
     description: `${d.question} ${d.description} Datos del INDEC, gráficos interactivos e informe de resultados.`,
     alternates: { canonical: url },
     openGraph: {
@@ -44,7 +44,7 @@ export default function IndecPage({
             label="Volver a recursos"
           />
           <div className="indec-hero__top">
-            <span className="signal-eyebrow">MGA / Argentina en datos</span>
+            <span className="signal-eyebrow">EducacionIT / Argentina en datos</span>
             <span className="indec-edition">
               LAB {d.number} <i /> INDEC
             </span>
@@ -84,7 +84,7 @@ export default function IndecPage({
           {children}
         </div>
         <footer className="indec-data-footer">
-          <span>MGA / Data & Analytics</span>
+          <span>EducacionIT / Data & Analytics</span>
           <p>
             Fuente primaria:{" "}
             <a

@@ -2,9 +2,9 @@
 
 Append entries; do not rewrite history.
 
-## 2026-11-07 · Codex · MGA Studio rebrand
+## 2026-11-07 · Codex · EducacionIT Studio rebrand
 
-Researched nine public references for AI/automation consulting, LATAM software development and aspirational design studios. Added source notes, a benchmark report and ADR 0004. Rebuilt the MGA homepage, shared identity/navigation/footer, service-catalog presentation and brand assets while keeping the existing palette. Added illustrative workflow examples and improved contact accessibility. The process page and homepage metadata now describe the actual paid diagnostic without unsupported impact promises.
+Researched nine public references for AI/automation consulting, LATAM software development and aspirational design studios. Added source notes, a benchmark report and ADR 0004. Rebuilt the EducacionIT homepage, shared identity/navigation/footer, service-catalog presentation and brand assets while keeping the existing palette. Added illustrative workflow examples and improved contact accessibility. The process page and homepage metadata now describe the actual paid diagnostic without unsupported impact promises.
 
 Validation and publication status are recorded in [STATE](STATE.md). Existing unrelated local changes were preserved. Publication was not performed during this session.
 

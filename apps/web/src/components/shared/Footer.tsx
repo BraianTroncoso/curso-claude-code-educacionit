@@ -14,17 +14,17 @@ export default function Footer() {
   const es = lang === "es";
   const home = localizePath("/", lang);
   const portfolio = pathname.startsWith("/portfolio");
-  const email = portfolio ? "mariano@mgatc.com" : "hola@mgatc.com";
+  const email = portfolio ? "info@educacionit.com" : "hola@educacionit.com";
   const linkedin = portfolio
-    ? "https://www.linkedin.com/in/mariano-gobea-alcoba/"
-    : "https://www.linkedin.com/company/mga-tech-consulting";
+    ? "https://www.linkedin.com/company/educacionit/"
+    : "https://www.linkedin.com/company/educacionit";
 
   return (
     <footer className="mga-footer">
       <div className="mga-container">
         <div className="mga-footer__top">
           <div>
-            <Link href={home} aria-label="MGA Tech Consulting — Home">
+            <Link href={home} aria-label="EducacionIT — Home">
               <Brand />
             </Link>
             <p>
@@ -45,7 +45,7 @@ export default function Footer() {
               {es ? "Cómo trabajamos" : "Our process"}
             </Link>
             <Link href="/portfolio/">
-              {es ? "Conocé al fundador" : "Meet the founder"}
+              {es ? "Sobre EducacionIT" : "About EducacionIT"}
             </Link>
           </div>
           <div>
@@ -73,7 +73,7 @@ export default function Footer() {
             </a>
             {portfolio && (
               <a
-                href="https://github.com/Mgobeaalcoba"
+                href="https://github.com/BraianTroncoso"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -90,7 +90,7 @@ export default function Footer() {
           <span>↗</span>
         </div>
         <div className="mga-footer__bottom">
-          <span>© {new Date().getFullYear()} MGA Tech Consulting</span>
+          <span>© {new Date().getFullYear()} EducacionIT</span>
           <span>
             {es
               ? "Tecnología con criterio humano."

@@ -5,7 +5,7 @@ import ScrollTracker from "@/components/shared/ScrollTracker";
 import RecursosClient from "./RecursosClient";
 import JsonLd from "@/components/shared/JsonLd";
 
-const PAGE_URL = "https://www.mgatc.com/recursos/";
+const PAGE_URL = "https://www.educacionit.com/recursos/";
 
 export const metadata: Metadata = {
   title: "Recursos Tech & Financieros | Arquitectura IA y Calculadoras",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: "Recursos Tech & Financieros - MGA",
+    title: "Recursos Tech & Financieros - EducacionIT",
     description:
       "Visualizador Ark, Calculadora ROI, Transparency BI y herramientas financieras.",
     url: PAGE_URL,

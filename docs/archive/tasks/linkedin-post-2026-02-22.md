@@ -3,7 +3,7 @@
 > **Instrucciones de publicación:**
 > - Adjuntar captura del nuevo hero del Portfolio (video de fondo + nombre)
 > - Pegar el link al sitio en el **primer comentario**, no en el cuerpo del post
-> - Publicar desde perfil personal de Mariano Gobea Alcoba
+> - Publicar desde el perfil de EducacionIT
 
 ---
 

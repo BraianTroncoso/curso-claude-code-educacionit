@@ -178,7 +178,7 @@ export default function ProjectDemos() {
         </div>
         <a
           className="mga-project-demo__caption"
-          href="https://www.mgatc.com/elportugues-site/"
+          href="https://www.educacionit.com/elportugues-site/"
           target="_blank"
           rel="noopener noreferrer"
         >

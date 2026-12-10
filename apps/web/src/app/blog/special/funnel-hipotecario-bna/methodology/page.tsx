@@ -8,11 +8,11 @@ import MethodologyContent from './MethodologyContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
 
 const PAGE_URL =
-  'https://www.mgatc.com/blog/special/funnel-hipotecario-bna/methodology/';
+  'https://www.educacionit.com/blog/special/funnel-hipotecario-bna/methodology/';
 
 export const metadata: Metadata = {
   title:
-    'Metodología y Fuentes — Funnel Hipotecario BNA Argentina 2025 | MGA Tech',
+    'Metodología y Fuentes — Funnel Hipotecario BNA Argentina 2025 | EducacionIT',
   description:
     'Trazabilidad completa: cada dato → fuente original. Documento de metodología del informe sobre acceso al crédito hipotecario del Banco Nación.',
   keywords: [
@@ -32,16 +32,16 @@ export const metadata: Metadata = {
     description:
       'Trazabilidad completa entre cada afirmación del informe y los datos crudos que la respaldan.',
     url: PAGE_URL,
-    siteName: 'MGA Tech',
+    siteName: 'EducacionIT',
     locale: 'es_AR',
     alternateLocale: 'en_US',
     publishedTime: '2026-04-13T00:00:00Z',
-    authors: ['Mariano Gobea Alcoba'],
+    authors: ['EducacionIT'],
   },
   twitter: {
     card: 'summary',
-    site: '@MGobeaAlcoba',
-    creator: '@MGobeaAlcoba',
+    site: '@educacionit',
+    creator: '@educacionit',
     title: 'Metodología — Funnel Hipotecario BNA 2025',
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
@@ -58,8 +58,8 @@ const schema = {
   dateModified: '2026-04-13T00:00:00Z',
   author: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
   inLanguage: ['es', 'en'],

@@ -6,7 +6,7 @@ import { Mail, Phone, MapPin, Linkedin, Github, MessageSquare, Send, Loader2 } f
 import { useLanguage } from '@/contexts/LanguageContext';
 import { events } from '@/lib/gtag';
 
-const WEBHOOK_URL = 'https://mgobeaalcoba.app.n8n.cloud/webhook/contacto-webhook';
+const WEBHOOK_URL = 'https://educacionit.app.n8n.cloud/webhook/contacto-webhook';
 
 export default function Contact() {
   const { t, lang } = useLanguage();
@@ -74,18 +74,18 @@ export default function Contact() {
         <div className="signal-chapter-heading">
           <span className="signal-eyebrow">06 / {lang === 'es' ? 'Contacto' : 'Contact'}</span>
           <h2>{lang === 'es' ? 'La próxima conversación puede empezar acá.' : 'The next conversation can start here.'}</h2>
-          <p>{lang === 'es' ? 'Liderazgo, arquitectura, datos o IA aplicada. Contame qué decisión o sistema necesitás destrabar.' : 'Leadership, architecture, data or applied AI. Tell me what decision or system you need to unblock.'}</p>
+          <p>{lang === 'es' ? 'Liderazgo, arquitectura, datos o IA aplicada. Contanos qué decisión o sistema necesitás destrabar.' : 'Leadership, architecture, data or applied AI. Tell us what decision or system you need to unblock.'}</p>
         </div>
 
         <div className="signal-contact-v2__grid">
           {/* Contact info */}
           <div className="signal-contact-v2__channels">
             {[
-              { icon: <Mail size={18} />, label: 'mariano@mgatc.com', href: 'mailto:mariano@mgatc.com' },
-              { icon: <Phone size={18} />, label: '+54 9 11 27475569', href: 'tel:+5491127475569' },
+              { icon: <Mail size={18} />, label: 'info@educacionit.com', href: 'mailto:info@educacionit.com' },
+              { icon: <Phone size={18} />, label: '+54 11 0000-0000', href: 'tel:+541100000000' },
               { icon: <MapPin size={18} />, label: 'Buenos Aires, Argentina', href: null },
-              { icon: <Linkedin size={18} />, label: 'linkedin.com/in/mariano-gobea-alcoba', href: 'https://www.linkedin.com/in/mariano-gobea-alcoba/' },
-              { icon: <Github size={18} />, label: 'github.com/Mgobeaalcoba', href: 'https://github.com/Mgobeaalcoba' },
+              { icon: <Linkedin size={18} />, label: 'linkedin.com/company/educacionit', href: 'https://www.linkedin.com/company/educacionit/' },
+              { icon: <Github size={18} />, label: 'github.com/BraianTroncoso', href: 'https://github.com/BraianTroncoso' },
             ].map(({ icon, label, href }, i) => (
               <motion.div
                 key={label}
@@ -116,7 +116,7 @@ export default function Contact() {
               transition={{ delay: 0.4 }}
             >
               <a
-                href="https://wa.me/5491127475569?text=Hola%20Mariano%2C%20te%20escribo%20desde%20mgatc.com"
+                href="https://wa.me/5491100000000?text=Hola%20EducacionIT%2C%20te%20escribo%20desde%20educacionit.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => events.whatsappClick('cv')}
@@ -139,7 +139,7 @@ export default function Contact() {
               <div className="flex flex-col items-center justify-center h-full gap-4 py-8">
                 <div className="text-4xl">✅</div>
                 <p className="text-gray-200 font-medium text-center">
-                  ¡Gracias! Te respondo en menos de 24hs.
+                  ¡Gracias! Te respondemos en menos de 24hs.
                 </p>
               </div>
             ) : (

@@ -111,4 +111,4 @@ if __name__ == "__main__":
 
 ### Conclusión
 
-Autoresearch@Home representa un paso importante hacia la colaboración abierta y la optimización colectiva en el campo de la IA. Al permitir que múltiples agentes compartan recursos y aprendan unos de otros, este proyecto tiene el potencial de acelerar significativamente el desarrollo de modelos de lenguaje avanzados. Si estás interesado en contribuir o quieres saber más sobre cómo integrar esta tecnología en tus proyectos, visita [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría y soporte técnico.
+Autoresearch@Home representa un paso importante hacia la colaboración abierta y la optimización colectiva en el campo de la IA. Al permitir que múltiples agentes compartan recursos y aprendan unos de otros, este proyecto tiene el potencial de acelerar significativamente el desarrollo de modelos de lenguaje avanzados. Si estás interesado en contribuir o quieres saber más sobre cómo integrar esta tecnología en tus proyectos, visita [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría y soporte técnico.

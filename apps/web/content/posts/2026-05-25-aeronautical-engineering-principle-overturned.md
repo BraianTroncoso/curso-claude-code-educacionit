@@ -116,4 +116,4 @@ El principio fundamental de la sustentación, aunque ha sido un pilar de la inge
 
 Esta reinterpretación no invalida los descubrimientos pasados, sino que los contextualiza, ofreciendo un marco más robusto y generalizable para el análisis aerodinámico. Las implicaciones para el diseño, la educación y la innovación son profundas. A medida que la industria aeronáutica continúa expandiendo sus fronteras, una comprensión matizada y fundamental de la física del vuelo será esencial para el desarrollo de aeronaves más eficientes, seguras y capaces.
 
-Para explorar cómo estos principios y metodologías avanzadas pueden aplicarse a sus desafíos específicos en el ámbito de la ingeniería y la ciencia de datos, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para conocer nuestros servicios de consultoría.
+Para explorar cómo estos principios y metodologías avanzadas pueden aplicarse a sus desafíos específicos en el ámbito de la ingeniería y la ciencia de datos, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para conocer nuestros servicios de consultoría.

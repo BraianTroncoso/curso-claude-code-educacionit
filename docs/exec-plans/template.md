@@ -17,7 +17,7 @@ Completá el BRIEF con el cliente antes de empezar cualquier implementación.
 | **Nombre legal** | {{CLIENT_LEGAL_NAME}} |
 | **Rubro / industria** | {{CLIENT_INDUSTRY}} |
 | **Sitio legacy** | {{CLIENT_LEGACY_URL}} |
-| **URL destino** | `mgobeaalcoba.github.io/{{CLIENT_SLUG}}.html` |
+| **URL destino** | `www.educacionit.com/{{CLIENT_SLUG}}.html` |
 | **Inspiración visual** | {{DESIGN_REFERENCE_URL}} |
 | **Fecha de entrega MVP** | {{DELIVERY_DATE}} |
 | **Contacto cliente** | {{CLIENT_CONTACT}} |
@@ -32,7 +32,7 @@ Completá el BRIEF con el cliente antes de empezar cualquier implementación.
 - **Cliente:** {{CLIENT_NAME}} ({{CLIENT_INDUSTRY}}).
 - **Meta:** MVP de alto impacto visual alojado en GitHub Pages, presentable como venta cerrada.
 - **Inspiración visual:** {{DESIGN_REFERENCE_URL}}. Estética "Deep Dark", moderna y tecnológica.
-- **URL destino:** `mgobeaalcoba.github.io/{{CLIENT_SLUG}}.html`
+- **URL destino:** `www.educacionit.com/{{CLIENT_SLUG}}.html`
 - **Problema que resuelve:** {{CLIENT_PAIN_POINT}}
 
 ---
@@ -253,8 +253,8 @@ Contenido obligatorio:
 1. Comparativa legacy vs propuesta nueva (bullets con X rojo y ✓ verde)
 2. Métricas de impacto (−80% tiempo de respuesta, ×3 conversión, $0 hosting, etc.)
 3. Grid de automations por departamento
-4. CTA → `https://mgobeaalcoba.github.io/consulting.html`
-5. Firma: "Creado por Mariano Gobea Alcoba como propuesta comercial. Todos los derechos reservados."
+4. CTA → `https://www.educacionit.com/consulting.html`
+5. Firma: "Creado por EducacionIT como propuesta comercial. Todos los derechos reservados."
 
 ---
 

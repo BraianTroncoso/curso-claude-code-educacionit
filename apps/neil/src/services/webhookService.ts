@@ -1,6 +1,6 @@
 const CONTACT_WEBHOOK = process.env.NEXT_PUBLIC_N8N_CONTACT_WEBHOOK ?? '';
 const QUOTE_WEBHOOK = process.env.NEXT_PUBLIC_N8N_QUOTE_WEBHOOK ?? '';
-const ALLOWED_WEBHOOK_ORIGIN = 'https://mgobeaalcoba.app.n8n.cloud';
+const ALLOWED_WEBHOOK_ORIGIN = 'https://educacionit.app.n8n.cloud';
 
 function allowedWebhookUrl(value: string): string | null {
   try {

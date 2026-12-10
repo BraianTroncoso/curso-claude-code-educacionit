@@ -87,4 +87,4 @@ La colaboración entre Gannett y Palantir es una demostración técnica de la ma
 
 El éxito de este tipo de implementaciones depende menos de la herramienta elegida y más de la disciplina en el modelado de datos, la calidad de la gobernanza y la capacidad de integrar el output analítico en los sistemas operativos de la empresa.
 
-Para implementar arquitecturas de datos a gran escala, modernizar sus pipelines de procesamiento o integrar soluciones de IA en sus procesos de negocio actuales, lo invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para conocer más sobre nuestros servicios de consultoría técnica y estrategia de datos.
+Para implementar arquitecturas de datos a gran escala, modernizar sus pipelines de procesamiento o integrar soluciones de IA en sus procesos de negocio actuales, lo invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para conocer más sobre nuestros servicios de consultoría técnica y estrategia de datos.

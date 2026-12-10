@@ -75,4 +75,4 @@ La maniobra de la EPA refleja un reconocimiento tácito de que el crecimiento de
 
 La mitigación de riesgos, la transparencia en la telemetría ambiental y la optimización de los algoritmos de IA son los pilares que permitirán la escalabilidad sostenible de los sistemas actuales. Ignorar estos componentes bajo la premisa de la flexibilización regulatoria es un error táctico de largo alcance.
 
-Para optimizar sus arquitecturas de datos, garantizar la escalabilidad de su infraestructura y navegar la compleja intersección entre la IA y las exigencias energéticas, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría técnica de alto nivel.
+Para optimizar sus arquitecturas de datos, garantizar la escalabilidad de su infraestructura y navegar la compleja intersección entre la IA y las exigencias energéticas, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría técnica de alto nivel.

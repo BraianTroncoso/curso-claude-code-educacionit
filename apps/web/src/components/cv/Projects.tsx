@@ -17,7 +17,7 @@ const INITIAL_SHOW = 6;
  * so a visitor can read the detail without leaving. The key is the project's `link`; the path is locale-free (localizePath adds /en).
  */
 const DETAIL_PAGES: Record<string, string> = {
-  'https://github.com/Mgobeaalcoba/ia-suscription-router': '/recursos/ia-router/',
+  'https://github.com/BraianTroncoso/ia-suscription-router': '/recursos/ia-router/',
 };
 
 const FILTERS = [

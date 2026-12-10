@@ -230,4 +230,4 @@ Rmux representa un avance significativo en el campo de la automatización de ter
 
 La promesa de identificadores estables, instantáneas estructuradas y esperas declarativas transforma la manera en que los ingenieros pueden interactuar y automatizar flujos de trabajo en la terminal, alejándose de las soluciones frágiles basadas en `grep` y `sleep` hacia un enfoque más seguro, confiable y mantenible.
 
-Para aquellos interesados en explorar soluciones avanzadas de ingeniería de datos, automatización de sistemas y desarrollo de inteligencia artificial, y que buscan consultoría experta, les invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com).
+Para aquellos interesados en explorar soluciones avanzadas de ingeniería de datos, automatización de sistemas y desarrollo de inteligencia artificial, y que buscan consultoría experta, les invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com).

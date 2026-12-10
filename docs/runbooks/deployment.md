@@ -16,7 +16,7 @@ The workflows install Node from `.nvmrc` and pin the `actions/*` majors to their
 
 A push to `main` triggers GitHub Actions, which publishes `gh-pages` in roughly a minute. The custom domain is served by Cloudflare, which runs **its own build** (`npm run deploy` → `_site`) and therefore trails `gh-pages` by a couple of minutes.
 
-When a brand new URL looks broken right after a deploy, check the GitHub Pages origin first (`https://mgobeaalcoba.github.io/...`). If it serves the page and the custom domain returns 404, the Cloudflare build has not finished yet; it is not a code problem.
+When a brand new URL looks broken right after a deploy, check the GitHub Pages origin first (`https://www.educacionit.com/...`). If it serves the page and the custom domain returns 404, the Cloudflare build has not finished yet; it is not a code problem.
 
 ## Daily PyPI dashboard data
 

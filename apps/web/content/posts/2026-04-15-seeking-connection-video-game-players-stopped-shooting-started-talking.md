@@ -174,4 +174,4 @@ El ejemplo de "Seeking connection" sugiere un movimiento hacia experiencias mult
 
 La tecnología subyacente para habilitar estos comportamientos (redes de baja latencia, sistemas de voz eficientes, pipelines de análisis de datos escalables) es compleja pero cada vez más accesible. La verdadera innovación reside en cómo los diseñadores de juegos utilizan estas herramientas para crear experiencias que resuenen a nivel humano, fomentando la empatía, la cooperación y la conexión social en el espacio digital.
 
-Para obtener más información sobre cómo implementar sistemas de análisis de datos y arquitecturas de software escalables para experiencias multijugador, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría.
+Para obtener más información sobre cómo implementar sistemas de análisis de datos y arquitecturas de software escalables para experiencias multijugador, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría.

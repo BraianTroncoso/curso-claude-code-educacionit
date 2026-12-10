@@ -145,4 +145,4 @@ Tras la implementación del sistema, la organización observa una reducción del
 
 FixFest es más que un evento; es un movimiento global que busca promover la reparabilidad y la sostenibilidad en la era digital. La data engineering y la IA pueden desempeñar un papel crucial en este movimiento, ofreciendo soluciones innovadoras para mejorar la eficiencia de los procesos de reparación y diseñar productos más sostenibles.
 
-Si estás interesado en contribuir a este movimiento o necesitas asesoramiento en la implementación de tecnologías de data engineering y IA, te invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría.
+Si estás interesado en contribuir a este movimiento o necesitas asesoramiento en la implementación de tecnologías de data engineering y IA, te invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría.

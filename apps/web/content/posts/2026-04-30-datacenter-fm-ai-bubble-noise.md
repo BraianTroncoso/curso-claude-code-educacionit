@@ -149,4 +149,4 @@ El uso intensivo de GPU para la generación de audio en tiempo real puede genera
 
 DataCenter.FM representa una aplicación innovadora que explora la intersección entre la inteligencia artificial y la experiencia auditiva ambiental. Técnicamente, su implementación probable involucra sofisticados modelos de generación de audio basados en IA, servidos a través de una arquitectura de streaming en tiempo real y reproducidos mediante Web Audio API en el frontend. Los desafíos radican en la latencia, la complejidad computacional, la escalabilidad y el diseño sonoro subjetivo. Sin embargo, el potencial para crear experiencias auditivas únicas y reactivas a la dinámica de la industria de la IA es considerable.
 
-Para explorar soluciones avanzadas en ingeniería de datos, inteligencia artificial y desarrollo de aplicaciones innovadoras, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com).
+Para explorar soluciones avanzadas en ingeniería de datos, inteligencia artificial y desarrollo de aplicaciones innovadoras, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com).

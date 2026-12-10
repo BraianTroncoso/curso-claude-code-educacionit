@@ -88,4 +88,4 @@ El uso de LLM para tareas de razonamiento crítico es, a menudo, una estrategia 
 
 La ingeniería de datos del futuro no consistirá simplemente en alimentar modelos con más tokens, sino en la construcción de ontologías más precisas y motores de inferencia que puedan operar bajo leyes lógicas verificables.
 
-Si su organización requiere optimizar sistemas complejos mediante arquitecturas de razonamiento avanzado y diseño de infraestructura de datos de alto rendimiento, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para consultar nuestros servicios de consultoría especializada.
+Si su organización requiere optimizar sistemas complejos mediante arquitecturas de razonamiento avanzado y diseño de infraestructura de datos de alto rendimiento, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para consultar nuestros servicios de consultoría especializada.

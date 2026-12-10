@@ -28,4 +28,4 @@ Cuando implementes o revises código:
    desde la raíz del repo).
 
 No toques archivos `AGENTS.md` — están protegidos y requieren aprobación
-explícita de Mariano.
+explícita de EducacionIT.

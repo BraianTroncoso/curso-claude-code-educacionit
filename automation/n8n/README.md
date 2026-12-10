@@ -1,8 +1,8 @@
 # Automations — Documentación
 
-Este directorio documenta los workflows de n8n que corren en producción para el sitio `mgobeaalcoba.github.io`.
+Este directorio documenta los workflows de n8n que corren en producción para el sitio `www.educacionit.com`.
 
-**Instancia:** [mgobeaalcoba.app.n8n.cloud](https://mgobeaalcoba.app.n8n.cloud)
+**Instancia:** [educacionit.app.n8n.cloud](https://educacionit.app.n8n.cloud)
 
 > Los archivos `.json` son versiones **sanitizadas** (sin credenciales ni API keys). Los valores sensibles están reemplazados por placeholders `{{ NOMBRE_VARIABLE }}`. Para importar a n8n, reemplazá cada placeholder con el valor real desde el panel de credenciales de n8n o Supabase.
 
@@ -73,7 +73,7 @@ Este directorio documenta los workflows de n8n que corren en producción para el
 | Nombre en n8n | Tipo | Descripción |
 |---|---|---|
 | `OpenRouter account` | OpenRouter API | Acceso a modelos LLM vía OpenRouter |
-| `Mgobeaalcoba Github` | GitHub OAuth2 | Push de archivos al repositorio |
+| `BraianTroncoso Github` | GitHub OAuth2 | Push de archivos al repositorio |
 
 ---
 
@@ -123,7 +123,7 @@ Recibe los envíos del formulario de contacto del sitio web, los registra en Goo
 🖊️ Construir Email HTML            🖊️ Construir Email Notificación Admin
     ↓                                   ↓
 📧 Enviar Email de Agradecimiento  📧 Enviar Notificación Admin
-   (→ email del usuario)              (→ mariano@mgatc.com)
+   (→ email del usuario)              (→ info@educacionit.com)
 ```
 
 ### Payload esperado del formulario
@@ -145,8 +145,8 @@ Recibe los envíos del formulario de contacto del sitio web, los registra en Goo
 
 | Nombre en n8n | Tipo | Descripción |
 |---|---|---|
-| `Sheets mariano@mgatc.com` | Google Sheets OAuth2 | Acceso a la spreadsheet de contactos |
-| `mariano@mgatc.com Gmail` | Gmail OAuth2 | Envío de emails de agradecimiento y notificación |
+| `Sheets info@educacionit.com` | Google Sheets OAuth2 | Acceso a la spreadsheet de contactos |
+| `info@educacionit.com Gmail` | Gmail OAuth2 | Envío de emails de agradecimiento y notificación |
 
 ### Placeholders a completar tras importar
 
@@ -187,7 +187,7 @@ Recibe las suscripciones al newsletter del sitio web. Registra el email del susc
         ↓
     ┌──────────────────────────────┐
     ↓                              ↓
-📧 Notificación al Lead       📧 Notificación a Mariano
+📧 Notificación al Lead       📧 Notificación a EducacionIT
    (→ email del suscriptor)      (→ admin)
 ```
 
@@ -201,8 +201,8 @@ Recibe las suscripciones al newsletter del sitio web. Registra el email del susc
 
 | Nombre en n8n | Tipo |
 |---|---|
-| `Sheets mariano@mgatc.com` | Google Sheets OAuth2 |
-| `mariano@mgatc.com Gmail` | Gmail OAuth2 |
+| `Sheets info@educacionit.com` | Google Sheets OAuth2 |
+| `info@educacionit.com Gmail` | Gmail OAuth2 |
 
 ### Placeholders a completar
 
@@ -237,7 +237,7 @@ Procesa los leads del formulario de "Automatización Gratis" de la página Consu
         ↓
     ┌──────────────────────────────┐
     ↓                              ↓
-📧 Mail al Usuario            📧 Notificación a Mariano
+📧 Mail al Usuario            📧 Notificación a EducacionIT
    (confirmación + recursos)     (tabla completa del lead)
 ```
 
@@ -255,8 +255,8 @@ Procesa los leads del formulario de "Automatización Gratis" de la página Consu
 
 | Nombre en n8n | Tipo |
 |---|---|
-| `Sheets mariano@mgatc.com` | Google Sheets OAuth2 |
-| `mariano@mgatc.com Gmail` | Gmail OAuth2 |
+| `Sheets info@educacionit.com` | Google Sheets OAuth2 |
+| `info@educacionit.com Gmail` | Gmail OAuth2 |
 
 ### Placeholders a completar
 
@@ -309,8 +309,8 @@ Genera y envía diariamente un newsletter HTML con las 3 noticias más disruptiv
 |---|---|
 | `n8n free OpenAI API credits` (o cuenta propia) | OpenAI API |
 | `SerpAPI account` | SerpAPI |
-| `Sheets mariano@mgatc.com` | Google Sheets OAuth2 |
-| `mariano@mgatc.com Gmail` | Gmail OAuth2 |
+| `Sheets info@educacionit.com` | Google Sheets OAuth2 |
+| `info@educacionit.com Gmail` | Gmail OAuth2 |
 
 ### Placeholders a completar
 

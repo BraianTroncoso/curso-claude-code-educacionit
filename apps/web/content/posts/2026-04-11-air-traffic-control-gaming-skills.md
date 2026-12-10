@@ -97,4 +97,4 @@ Para los ingenieros de datos involucrados en este proceso, el desafío es constr
 
 Si su organización requiere asistencia experta en el diseño de arquitecturas de datos, implementación de modelos predictivos para procesos críticos o consultoría técnica de alto nivel para optimizar flujos de trabajo basados en AI, lo invitamos a contactar con nuestro equipo.
 
-Para profundizar en cómo podemos transformar su infraestructura de datos y procesos operativos, visite https://www.mgatc.com.
+Para profundizar en cómo podemos transformar su infraestructura de datos y procesos operativos, visite https://www.educacionit.com.

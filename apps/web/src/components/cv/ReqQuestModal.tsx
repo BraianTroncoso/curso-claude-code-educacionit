@@ -5,7 +5,7 @@ import { Maximize2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import OverlayShell from '@/components/shared/OverlayShell';
 
-const GAME_URL = 'https://mgobeaalcoba.github.io/ing_req_game.html';
+const GAME_URL = 'https://www.educacionit.com/ing_req_game.html';
 
 export default function ReqQuestModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const { lang } = useLanguage();

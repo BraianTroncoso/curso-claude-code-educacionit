@@ -217,5 +217,5 @@ export async function generateCVPdf(lang: Lang = 'es'): Promise<void> {
     builder.yPos += builder.getLineHeight(FONT_SIZES.small) + 6;
   }
 
-  doc.save('CV-MarianoGobeaAlcoba.pdf');
+  doc.save('CV-EducacionIT.pdf');
 }

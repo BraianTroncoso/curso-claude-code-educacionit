@@ -1,6 +1,6 @@
 # Studio: site-wide coverage and themes
 
-The second rebrand pass completes the internal MGA page families and applies the owner's approved softer palettes. See [ADR 0005](../decisions/0005-studio-sitewide-themes.md) and the original [benchmark](reports/Rebranding%20de%20consultor%C3%ADa%20MGA.md).
+The second rebrand pass completes the internal EducacionIT page families and applies the owner's approved softer palettes. See [ADR 0005](../decisions/0005-studio-sitewide-themes.md) and the original [benchmark](reports/Rebranding%20de%20consultor%C3%ADa%20MGA.md).
 
 ## Palette
 
@@ -50,13 +50,13 @@ Paths above are relative to `apps/web/`. Add new color roles to the theme styles
 | Standalone mortgage, PyPI, ia-router and three INDEC dashboards | Shared typography, controls, cards and charts; data filters, reports and CSV functionality retained |
 | Henry, Racing and Unicorn case pages | Shared hierarchy and surfaces; actual client logos and project status retained. Racing presents documented consulting design and roadmap work. |
 | Process, privacy, 404 and offline | Shared typography, spacing, navigation and actionable recovery links |
-| Shared MGA assistant | Studio header, identity form, message rendering, composer, voice controls and keyboard focus; existing identity gate, contact actions and message integration retained |
+| Shared EducacionIT assistant | Studio header, identity form, message rendering, composer, voice controls and keyboard focus; existing identity gate, contact actions and message integration retained |
 
 The archive cards use independent bordered surfaces with 32px internal spacing on desktop and 24px on mobile. AgentHub's illustrative preview shows a compact question/context/answer flow; it is not a live calculation or an imitation dashboard. Founder photos keep their original colors in both the homepage thumbnail and portfolio.
 
 Mobile uses bottom navigation rather than a hamburger menu. Home, Services, Work and Contact are direct actions; Explore opens a compact sheet. Shared layout reserves bar/safe-area space. The assistant is reached from Explore on mobile; floating contact/assistant triggers are hidden to keep content clear. [ADR 0007](../decisions/0007-mobile-navigation-project-demos.md) records the decision.
 
-Neil and El Portugués applications, verification documents and the embedded game are separate assets. Their own brand/media presentation is preserved. The surrounding MGA pages are themed. Racing is now a public Next.js case; the former proposal path redirects directly to it. See [ADR 0006](../decisions/0006-public-racing-case.md).
+Neil and El Portugués applications, verification documents and the embedded game are separate assets. Their own brand/media presentation is preserved. The surrounding EducacionIT pages are themed. Racing is now a public Next.js case; the former proposal path redirects directly to it. See [ADR 0006](../decisions/0006-public-racing-case.md).
 
 ## Verification approach
 

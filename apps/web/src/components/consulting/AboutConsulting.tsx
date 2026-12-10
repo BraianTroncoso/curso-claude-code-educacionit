@@ -62,7 +62,7 @@ export default function AboutConsulting({ onOpenProposal }: AboutConsultingProps
             </div>
 
             <h2 className="text-2xl md:text-3xl font-bold text-gray-100 mb-2">
-              MGA Tech Consulting
+              EducacionIT
             </h2>
             <p className="text-sky-400 font-medium mb-4">
               {lang === 'es' ? 'Datos, IA & Automatización' : 'Data, AI & Automation'}

@@ -1,4 +1,4 @@
-const CACHE = 'mga-shell-v1';
+const CACHE = 'educacionit-shell-v1';
 const SHELL = ['/', '/portfolio/', '/blog/', '/recursos/', '/offline/', '/images/favicon-192.png'];
 
 self.addEventListener('install', (event) => {

@@ -59,4 +59,4 @@ El trabajo de Cloudflare para integrar inteligencia artificial en la reescritura
 
 Las empresas y desarrolladores que adopten estas innovaciones estarán mejor posicionados para enfrentar los desafíos y maximizar su productividad en la próxima generación de aplicaciones web.
 
-Para más información y consultoría especializada, visita https://www.mgatc.com y descubre cómo podemos ayudarte a implementar estas tecnologías en tus proyectos.
+Para más información y consultoría especializada, visita https://www.educacionit.com y descubre cómo podemos ayudarte a implementar estas tecnologías en tus proyectos.

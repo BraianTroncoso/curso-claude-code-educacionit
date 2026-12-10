@@ -91,4 +91,4 @@ La investigación presentada por la Universidad de Georgia sirve como un caso de
 
 Para empresas que buscan optimizar sus pipelines de visión artificial o mitigar errores de percepción en sus modelos de aprendizaje profundo, la arquitectura y el diseño del sistema de captura son tan críticos como la selección de la arquitectura del modelo.
 
-Para obtener soluciones personalizadas en la arquitectura de datos, optimización de modelos de IA y diseño de sistemas de visión artificial robustos, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría técnica de alto nivel.
+Para obtener soluciones personalizadas en la arquitectura de datos, optimización de modelos de IA y diseño de sistemas de visión artificial robustos, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría técnica de alto nivel.

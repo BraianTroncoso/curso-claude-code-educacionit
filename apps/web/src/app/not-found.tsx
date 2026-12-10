@@ -33,7 +33,7 @@ export default function NotFound() {
     <>
       <Navbar />
       <main id="main-content" className="mga-container mga-error-page">
-        <span className="mga-kicker">MGA / 404</span>
+        <span className="mga-kicker">EducacionIT / 404</span>
         <h1>
           {lang === "es"
             ? "Esta idea todavía no tiene página."

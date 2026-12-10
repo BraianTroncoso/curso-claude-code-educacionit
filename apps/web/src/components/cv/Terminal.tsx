@@ -32,16 +32,16 @@ const BOOT_LINES = [
   '[  OK  ] kernel: Linux version 6.8.0-arch-gaming (linux@archlinux)',
   '[  OK  ] kernel: CPU: Apple M3 Pro @ 3.2GHz',
   '[  OK  ] kernel: Memory: 36GB LPDDR5',
-  '[  OK  ] kernel: Loading MGA Personality Module...',
+  '[  OK  ] kernel: Loading EducacionIT Automation Module...',
   '[  OK  ] systemd: Started Network Stack (IPv6 + IPv4)',
-  `[  OK  ] systemd: Mounting /career (${getCareerExperienceYears()}+ years @ MercadoLibre)`,
+  `[  OK  ] systemd: Mounting /automation (${getCareerExperienceYears()}+ years of applied AI & automation experience)`,
   '[  OK  ] systemd: Mounting /skills (Python, SQL, Cloud, GenAI)',
-  '[  OK  ] mga-init: Starting Data Engineering Daemon...',
-  '[  OK  ] mga-init: Loading ML/AI Accelerators...',
-  '[  OK  ] mga-init: Calibrating Tech Leadership Interface...',
-  '[  OK  ] mga-shell: Ready.',
+  '[  OK  ] edu-init: Starting Data Engineering Daemon...',
+  '[  OK  ] edu-init: Loading ML/AI Accelerators...',
+  '[  OK  ] edu-init: Calibrating Automation Curriculum Interface...',
+  '[  OK  ] edu-shell: Ready.',
   '',
-  'Welcome to MGA Portfolio System',
+  'Welcome to EducacionIT Automation Lab',
   'Type "help" for available commands.',
 ];
 
@@ -200,13 +200,13 @@ export default function Terminal() {
 
       case 'neofetch': {
         const info = [
-          'Mariano Gobea Alcoba',
+          'EducacionIT',
           '─────────────────────────',
           `OS:       Buenos Aires, Argentina`,
-          `Role:     Data & Analytics Tech Lead`,
-          `Company:  MercadoLibre`,
+          `Focus:    Automatización, IA & Datos`,
+          `Type:     Technology training institute`,
           `Shell:    Python / SQL / n8n`,
-          `Uptime:   ${getCareerExperienceYears()}+ years at MeLi`,
+          `Uptime:   ${getCareerExperienceYears()}+ years of experience`,
           ``,
           `Skills:`,
           ` - Python, Java, Go, Cloud`,
@@ -250,7 +250,7 @@ export default function Terminal() {
 
     const newHistory: HistoryEntry[] = [
       ...history,
-      { type: 'input', text: `mga@portfolio:~$ ${input}` },
+      { type: 'input', text: `educacionit@portfolio:~$ ${input}` },
     ];
 
     if (input.trim().toLowerCase() !== 'clear') {
@@ -298,7 +298,7 @@ export default function Terminal() {
 
       <section className="signal-terminal-dock" aria-label={lang === 'es' ? 'Terminal interactiva opcional' : 'Optional interactive terminal'}>
         <button className="signal-terminal-dock__trigger" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
-          <span><TerminalSquare size={18} /><span><strong>mga@portfolio</strong><small>{lang === 'es' ? 'Experiencia opcional para perfiles técnicos' : 'Optional experience for technical profiles'}</small></span></span>
+          <span><TerminalSquare size={18} /><span><strong>educacionit@portfolio</strong><small>{lang === 'es' ? 'Experiencia opcional para perfiles técnicos' : 'Optional experience for technical profiles'}</small></span></span>
           <span>{expanded ? (lang === 'es' ? 'Cerrar' : 'Close') : (lang === 'es' ? 'Explorar terminal' : 'Explore terminal')}<ChevronDown size={16} className={expanded ? 'rotate-180' : ''} /></span>
         </button>
         {expanded && (
@@ -311,7 +311,7 @@ export default function Terminal() {
             <div className="w-3 h-3 rounded-full bg-red-500" />
             <div className="w-3 h-3 rounded-full bg-yellow-500" />
             <div className="w-3 h-3 rounded-full bg-green-500" />
-            <span className="signal-terminal-dock__title ml-2 text-xs terminal-font">mga@portfolio ~ zsh</span>
+            <span className="signal-terminal-dock__title ml-2 text-xs terminal-font">educacionit@portfolio ~ zsh</span>
           </div>
 
           {/* Terminal body */}
@@ -333,7 +333,7 @@ export default function Terminal() {
 
           {/* Input */}
           <form onSubmit={handleSubmit} className="signal-terminal-dock__command-line flex items-center px-4 py-3">
-            <span className="signal-terminal-dock__prompt text-xs terminal-font mr-2">mga@portfolio:~$</span>
+            <span className="signal-terminal-dock__prompt text-xs terminal-font mr-2">educacionit@portfolio:~$</span>
             <input
               ref={inputRef}
               type="text"

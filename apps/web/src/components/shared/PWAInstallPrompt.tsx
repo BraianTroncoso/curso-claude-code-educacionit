@@ -52,9 +52,9 @@ export default function PWAInstallPrompt() {
 
   if (!visible || !event) return null;
   return (
-    <aside className="signal-install-prompt" aria-label="Instalar MGA como aplicación">
+    <aside className="signal-install-prompt" aria-label="Instalar EducacionIT como aplicación">
       <span><Download size={18} /></span>
-      <div><strong>Instalar MGA</strong><small>Acceso rápido y contenido disponible offline.</small></div>
+      <div><strong>Instalar EducacionIT</strong><small>Acceso rápido y contenido disponible offline.</small></div>
       <button onClick={install}>Instalar</button>
       <button onClick={dismiss} aria-label="Cerrar"><X size={17} /></button>
     </aside>

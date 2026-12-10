@@ -6,7 +6,7 @@
 -- (including copy/paste artifacts, see notes), so a fresh environment
 -- built from 001..018 matches production.
 --
--- Run in Supabase SQL editor AFTER 017_credit_mariano_on_henry_ai_automation_masterclass.sql
+-- Run in Supabase SQL editor AFTER 017_credit_educacionit_on_henry_ai_automation_masterclass.sql
 -- On production this is a no-op: every statement is idempotent and the rows
 -- already exist.
 --
@@ -30,7 +30,7 @@ INSERT INTO videos (
 ) VALUES
   ('video-7', '49K4tdry2gw',
   '¿Cómo usar N8N? Guía completa para principiantes (Triggers, Interfaz y Flujos)', 'How to use N8N? Complete beginners guide (Triggers, Interface and Flows)',
-  'Masterclass en vivo con Mariano Gobea, Tech Lead en Mercado Libre. Aprende n8n desde cero: interfaz, nodos, triggers y cómo conectar aplicaciones para crear tu primer flujo automatizado con lógica real.', 'Live masterclass with Mariano Gobea, Tech Lead at Mercado Libre. Learn n8n from scratch: interface, nodes, triggers, and how to connect applications to create your first automated workflow with real logic.',
+  'Masterclass en vivo con un instructor de EducacionIT, con experiencia como Tech Lead en Mercado Libre. Aprende n8n desde cero: interfaz, nodos, triggers y cómo conectar aplicaciones para crear tu primer flujo automatizado con lógica real.', 'Live masterclass with an EducacionIT instructor, with experience as Tech Lead at Mercado Libre. Learn n8n from scratch: interface, nodes, triggers, and how to connect applications to create your first automated workflow with real logic.',
   'automation', '1:08:35', '2026-03-10', 'Henry', TRUE, 7),
 
   ('video-8', '24xGV4vqSZk',
@@ -38,7 +38,7 @@ INSERT INTO videos (
 ', 'What is an AI Agent and how to create one from scratch with n8n? (2026 Guide)',
   '​¿Sabés qué es un agente de IA y por qué todos están hablando de esto?
 
-​En esta masterclass gratuita con Mariano Gobea, Tech Lead de Mercado Libre, vas a aprender:
+​En esta masterclass gratuita con un instructor de EducacionIT, con experiencia como Tech Lead de Mercado Libre, vas a aprender:
 👉 Qué es un agente de inteligencia artificial
 👉 Cómo funciona en la vida real
 👉 Cómo crear el tuyo con n8n (paso a paso)
@@ -46,7 +46,7 @@ INSERT INTO videos (
 ​La IA ya está cambiando el mercado.
 La pregunta es: ¿vas a usarla o quedarte atrás?', 'Do you know what an AI agent is and why everyone''s talking about it?
 
-In this free masterclass with Mariano Gobea, Tech Lead at Mercado Libre, you''ll learn:
+In this free masterclass with an EducacionIT instructor, with experience as Tech Lead at Mercado Libre, you''ll learn:
 👉 What an artificial intelligence agent is
 👉 How it works in real-world scenarios
 👉 How to create your own with n8n (step by step)
@@ -58,16 +58,16 @@ The question is: are you going to use it or get left behind?',
 
   ('video-9', 'BDqt3pqFfjg',
   'Layoffs, Hiring & GenAI: El Gran Reajuste Laboral', 'Layoffs, Hiring & GenAI: The Great Labor Readjustment',
-  'Mariano Gobea lleva 7+ años liderando equipos de datos e IA en Mercado Libre y, simultáneamente enseña Data Science y automatización con IA. Esa doble perspectiva (dentro de la Big Tech latinoamericana y en el aula) le da un punto de ventaja único para investigar qué está pasando realmente.
+  'Este instructor de EducacionIT lleva 7+ años liderando equipos de datos e IA en Mercado Libre y, simultáneamente, enseña Data Science y automatización con IA. Esa doble perspectiva (dentro de la Big Tech latinoamericana y en el aula) le da un punto de ventaja único para investigar qué está pasando realmente.
 
 En esta conversación cruzamos sus hallazgos con los datos más rigurosos disponibles:
 
 • La magnitud real: Layoffs en tech 2020-2026: ¿Cuántos son a causa de la IA vs corrección post-COVID?
 • Perspectiva Latam: ¿Cómo se ve desde el mundo tech? ¿Qué sectores siguen contratando vs congelando?
 • El dato que nadie dice: ¿Por qué 1 de cada 4 trabajadores white collar desplazados en 2024 venía de servicios profesionales?
-• Lo que viene: ¿IA destruye o crea empleos?', 'Mariano Gobea has been leading data and AI teams at Mercado Libre for 7+ years while simultaneously teaching Data Science and AI automation. That dual perspective (inside Latin American Big Tech and in the classroom) gives him a unique vantage point to investigate what is really happening.
+• Lo que viene: ¿IA destruye o crea empleos?', 'This EducacionIT instructor has been leading data and AI teams at Mercado Libre for 7+ years while simultaneously teaching Data Science and AI automation. That dual perspective (inside Latin American Big Tech and in the classroom) gives them a unique vantage point to investigate what is really happening.
 
-In this conversation we cross his findings with the most rigorous data available:
+In this conversation we cross their findings with the most rigorous data available:
 
 • The real magnitude: Tech layoffs 2020-2026 — How many are caused by AI vs a post-COVID correction?
 • Latam perspective: How does it look from the tech world? Which sectors keep hiring vs freezing?
@@ -79,7 +79,7 @@ In this conversation we cross his findings with the most rigorous data available
   'Armé un Prode del Mundial con IA y n8n (y funciona de verdad) | Masterclass gratis', 'I built a World Cup Prode with AI and n8n (and it really works) | Free Masterclass',
   '¿Nunca usaste n8n ni automatizaste nada en tu vida? Perfecto. Esta masterclass es para ti.
 
-En este live, Mariano Gobea (Tech Lead de Mercado Libre) construye desde cero un Prode del Mundial completamente automatizado con n8n, Airtable, API-Football y GPT-4o — en tiempo real.
+En este live, un instructor de EducacionIT (con experiencia como Tech Lead de Mercado Libre) construye desde cero un Prode del Mundial completamente automatizado con n8n, Airtable, API-Football y GPT-4o — en tiempo real.
 
 Lo que vas a ver:
 → Cómo recibir datos de un formulario y guardarlos automáticamente
@@ -95,7 +95,7 @@ En 10 semanas, part-time, sin necesitar experiencia técnica previa.
 🚀 ¿Querés aprender AI Automation en serio?
 Conocé la carrera → https://www.soyhenry.com/carrera-ai-a...', 'Have you never used n8n or automated anything in your life? Perfect. This masterclass is for you.
 
-In this live, Mariano Gobea (Mercado Libre''s Tech Lead) builds a fully automated World Cup Prode from scratch with n8n, Airtable, API-Football and GPT-4o — in real time.
+In this live, an EducacionIT instructor (with experience as Mercado Libre's Tech Lead) builds a fully automated World Cup Prode from scratch with n8n, Airtable, API-Football and GPT-4o — in real time.
 
 What you will see:
 → How to receive data from a form and save it automatically

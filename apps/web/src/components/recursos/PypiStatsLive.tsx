@@ -7,7 +7,7 @@ import { yesterday, type Stats } from '@/lib/pypiStats';
 
 type WorldMap = { width: number; height: number; countries: Record<string, { d: string; cx: number; cy: number; a: number }> };
 // Scheduled GitHub builds refresh this artifact even when Cloudflare has not rebuilt the page.
-const DAILY_SNAPSHOT = 'https://raw.githubusercontent.com/Mgobeaalcoba/Mgobeaalcoba.github.io/gh-pages/data/pypi-stats.json';
+const DAILY_SNAPSHOT = 'https://raw.githubusercontent.com/BraianTroncoso/curso-claude-code-educacionit/gh-pages/data/pypi-stats.json';
 
 export default function PypiStatsLive({ initial, lang, worldMap }: { initial: Stats; lang: Language; worldMap: WorldMap }) {
   const [stats, setStats] = useState(initial);

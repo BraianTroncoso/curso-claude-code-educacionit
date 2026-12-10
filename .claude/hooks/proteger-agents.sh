@@ -6,5 +6,5 @@ if [[ "$FILE" == *"AGENTS.md"* ]]; then
     hookEventName:"PreToolUse",
     permissionDecision:"deny",
     permissionDecisionReason:
-    "AGENTS.md requiere aprobación humana explícita. Pedile aprobación a Mariano."}}'
+    "AGENTS.md requiere aprobación humana explícita. Pedí la aprobación del equipo de EducacionIT."}}'
 fi

@@ -560,7 +560,7 @@ Si tienes dudas durante la configuración de GA4:
 
 ---
 
-**Desarrollado por:** Claude AI + Mariano Gobea Alcoba  
+**Desarrollado por:** Claude AI + EducacionIT  
 **Fecha:** 04/02/2026  
 **Versión:** 1.0.0  
 **Status:** ✅ READY FOR PRODUCTION

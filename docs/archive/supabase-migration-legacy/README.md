@@ -1,5 +1,5 @@
 # Supabase Migration Plan
-## mgobeaalcoba.github.io — JSON → PostgreSQL
+## www.educacionit.com — JSON → PostgreSQL
 
 ---
 
@@ -383,7 +383,7 @@ VALUES (
   'Project Name',
   'Descripción en español.',
   'English description.',
-  'https://github.com/Mgobeaalcoba/repo',
+  'https://github.com/BraianTroncoso/repo',
   0
 );
 

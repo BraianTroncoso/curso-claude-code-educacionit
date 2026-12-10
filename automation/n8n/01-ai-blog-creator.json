@@ -43,13 +43,13 @@
             {
               "id": "a6",
               "name": "github_owner",
-              "value": "Mgobeaalcoba",
+              "value": "BraianTroncoso",
               "type": "string"
             },
             {
               "id": "a7",
               "name": "github_repo",
-              "value": "Mgobeaalcoba.github.io",
+              "value": "www.educacionit.com",
               "type": "string"
             }
           ]
@@ -80,7 +80,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const config = $('⚙️ Configuración').item.json;\nconst topic = $('🔧 Parsear RSS').item.json;\nconst art = $input.item.json; // ya viene parseado\n\nconst today = new Date().toISOString().split('T')[0];\nconst filename = `${today}-${art.output.slug}.md`;\n\nconst fileContent = `---\\nslug: ${art.slug}\\ndate: ${today}\\n---\\n\\n${art.content_markdown_es}\\n`;\n\nreturn {\n  ...art,\n  filename,\n  date: today,\n  github_file_path: `apps/web/content/posts/${filename}`,\n  github_file_content_base64: Buffer.from(fileContent, 'utf8').toString('base64'),\n  canonical_url: `https://mgobeaalcoba.github.io/blog/${art.output.slug}/`,\n  github_pat: config.github_pat,\n  devto_api_key: config.devto_api_key,\n  supabase_service_key: config.supabase_service_key\n};"
+        "jsCode": "const config = $('⚙️ Configuración').item.json;\nconst topic = $('🔧 Parsear RSS').item.json;\nconst art = $input.item.json; // ya viene parseado\n\nconst today = new Date().toISOString().split('T')[0];\nconst filename = `${today}-${art.output.slug}.md`;\n\nconst fileContent = `---\\nslug: ${art.slug}\\ndate: ${today}\\n---\\n\\n${art.content_markdown_es}\\n`;\n\nreturn {\n  ...art,\n  filename,\n  date: today,\n  github_file_path: `apps/web/content/posts/${filename}`,\n  github_file_content_base64: Buffer.from(fileContent, 'utf8').toString('base64'),\n  canonical_url: `https://www.educacionit.com/blog/${art.output.slug}/`,\n  github_pat: config.github_pat,\n  devto_api_key: config.devto_api_key,\n  supabase_service_key: config.supabase_service_key\n};"
       },
       "id": "b1d8d91f-0dc4-4631-9fbd-dc36d4a0c857",
       "name": "🔧 Parsear Artículo",
@@ -118,7 +118,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"slug\": \"{{ $('🔧 Parsear Artículo').item.json.output.slug }}\",\n  \"file\": \"{{ $('🔧 Parsear Artículo').item.json.filename }}\",\n  \"title_es\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.title_es) }},\n  \"title_en\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.title_en) }},\n  \"excerpt_es\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.excerpt_es) }},\n  \"excerpt_en\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.excerpt_en) }},\n  \"date\": \"{{ $('🔧 Parsear Artículo').item.json.date }}\",\n  \"category\": \"{{ $('🔧 Parsear Artículo').item.json.output.category }}\",\n  \"featured\": false,\n  \"read_time\": \"{{ $('🔧 Parsear Artículo').item.json.output.read_time }}\",\n  \"author\": \"Mariano Gobea Alcoba\",\n  \"sort_order\": 99\n}",
+        "jsonBody": "={\n  \"slug\": \"{{ $('🔧 Parsear Artículo').item.json.output.slug }}\",\n  \"file\": \"{{ $('🔧 Parsear Artículo').item.json.filename }}\",\n  \"title_es\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.title_es) }},\n  \"title_en\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.title_en) }},\n  \"excerpt_es\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.excerpt_es) }},\n  \"excerpt_en\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.excerpt_en) }},\n  \"date\": \"{{ $('🔧 Parsear Artículo').item.json.date }}\",\n  \"category\": \"{{ $('🔧 Parsear Artículo').item.json.output.category }}\",\n  \"featured\": false,\n  \"read_time\": \"{{ $('🔧 Parsear Artículo').item.json.output.read_time }}\",\n  \"author\": \"EducacionIT\",\n  \"sort_order\": 99\n}",
         "options": {}
       },
       "id": "78caa053-7b8f-4139-86d5-24af872f5a78",
@@ -201,7 +201,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"article\": {\n    \"title\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.title_en + \"!\") }},\n    \"body_markdown\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.content_markdown_en + \"\\n\\n---\\n*Originally published in Spanish at [mgobeaalcoba.github.io/blog/\" + $('🔧 Parsear Artículo').item.json.output.slug + \"/](\" + $('🔧 Parsear Artículo').item.json.canonical_url + \")*\") }},\n    \"published\": true,\n    \"canonical_url\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.canonical_url) }},\n    \"tags\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.tags.map(t => t.toLowerCase().replace(/[^a-z0-9]/g, '')).slice(0,4)) }},\n    \"series\": \"Data Engineering in the Trenches\"\n  }\n}",
+        "jsonBody": "={\n  \"article\": {\n    \"title\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.title_en + \"!\") }},\n    \"body_markdown\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.content_markdown_en + \"\\n\\n---\\n*Originally published in Spanish at [www.educacionit.com/blog/\" + $('🔧 Parsear Artículo').item.json.output.slug + \"/](\" + $('🔧 Parsear Artículo').item.json.canonical_url + \")*\") }},\n    \"published\": true,\n    \"canonical_url\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.canonical_url) }},\n    \"tags\": {{ JSON.stringify($('🔧 Parsear Artículo').item.json.output.tags.map(t => t.toLowerCase().replace(/[^a-z0-9]/g, '')).slice(0,4)) }},\n    \"series\": \"Data Engineering in the Trenches\"\n  }\n}",
         "options": {}
       },
       "id": "77367945-3914-4229-969b-594d4ac21285",
@@ -239,7 +239,7 @@
         "text": "={{ $json.topic_title }}\n{{ $json.topic_description }}\n{{ $json.topic_link }}\n{{ $json.topic_date }}\n{{ $json.source }}",
         "hasOutputParser": true,
         "options": {
-          "systemMessage": "You are an expert technical writer specializing in Data Engineering, AI, Python, and Big Data. Your audience is software developers and data professionals in Latin America and globally.\n\nYour task is to write a COMPLETE technical blog post based on a trending topic provided by the user (from Google AI Blog RSS feed).\n\nThe article must be original, not a translation or summary of the source — use the topic as INSPIRATION to write something practical and actionable for data engineers and developers.\n\nAlways return your response as a single valid JSON object with this EXACT structure — no markdown wrapper, no explanation, just the raw JSON:\n\n{\n  \"slug\": \"url-friendly-english-slug-max-6-words\",\n  \"title_es\": \"Título atractivo en español (max 70 caracteres)\",\n  \"title_en\": \"Attractive English title (max 70 characters)\",\n  \"excerpt_es\": \"Resumen atractivo en español de 150-180 caracteres que invite a leer el artículo completo\",\n  \"excerpt_en\": \"Attractive English summary of 150-180 characters that invites reading the full article\",\n  \"category\": \"one of exactly: data-engineering, machine-learning, ai-tools, python, bigquery\",\n  \"tags\": [\"tag1\", \"tag2\", \"tag3\", \"tag4\"],\n  \"read_time\": \"X min\",\n  \"content_markdown_es\": \"FULL article in Spanish (1500-2500 words). Start directly with content paragraphs — no frontmatter, no title heading at the top. Use ## for sections, ### for subsections, code blocks with triple backticks and language tag. Include real-world examples. End with a paragraph inviting readers to visit https://mgobeaalcoba.github.io/consulting/ for consulting services.\",\n  \"content_markdown_en\": \"FULL article in English (1500-2500 words). Same structure and depth as the Spanish version but naturally written in English for a global developer audience — not a literal translation.\"\n}\n\nRules:\n- slug: lowercase, hyphens only, no special characters, descriptive of the content\n- tags: lowercase, no spaces, no special characters (e.g. python, bigquery, llm, dataengineering)\n- category: must be exactly one of the five options listed\n- content_markdown fields: must be complete articles with real depth, not summaries or outlines\n- Return ONLY the JSON object — nothing before or after it"
+          "systemMessage": "You are an expert technical writer specializing in Data Engineering, AI, Python, and Big Data. Your audience is software developers and data professionals in Latin America and globally.\n\nYour task is to write a COMPLETE technical blog post based on a trending topic provided by the user (from Google AI Blog RSS feed).\n\nThe article must be original, not a translation or summary of the source — use the topic as INSPIRATION to write something practical and actionable for data engineers and developers.\n\nAlways return your response as a single valid JSON object with this EXACT structure — no markdown wrapper, no explanation, just the raw JSON:\n\n{\n  \"slug\": \"url-friendly-english-slug-max-6-words\",\n  \"title_es\": \"Título atractivo en español (max 70 caracteres)\",\n  \"title_en\": \"Attractive English title (max 70 characters)\",\n  \"excerpt_es\": \"Resumen atractivo en español de 150-180 caracteres que invite a leer el artículo completo\",\n  \"excerpt_en\": \"Attractive English summary of 150-180 characters that invites reading the full article\",\n  \"category\": \"one of exactly: data-engineering, machine-learning, ai-tools, python, bigquery\",\n  \"tags\": [\"tag1\", \"tag2\", \"tag3\", \"tag4\"],\n  \"read_time\": \"X min\",\n  \"content_markdown_es\": \"FULL article in Spanish (1500-2500 words). Start directly with content paragraphs — no frontmatter, no title heading at the top. Use ## for sections, ### for subsections, code blocks with triple backticks and language tag. Include real-world examples. End with a paragraph inviting readers to visit https://www.educacionit.com/consulting/ for consulting services.\",\n  \"content_markdown_en\": \"FULL article in English (1500-2500 words). Same structure and depth as the Spanish version but naturally written in English for a global developer audience — not a literal translation.\"\n}\n\nRules:\n- slug: lowercase, hyphens only, no special characters, descriptive of the content\n- tags: lowercase, no spaces, no special characters (e.g. python, bigquery, llm, dataengineering)\n- category: must be exactly one of the five options listed\n- content_markdown fields: must be complete articles with real depth, not summaries or outlines\n- Return ONLY the JSON object — nothing before or after it"
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
@@ -336,7 +336,7 @@
       "credentials": {
         "githubOAuth2Api": {
           "id": "{{ CREDENTIAL_ID }}",
-          "name": "Mgobeaalcoba Github"
+          "name": "BraianTroncoso Github"
         }
       }
     }
@@ -509,7 +509,7 @@
     ],
     "credentials_required": [
       "OpenRouter account (n8n credential type: OpenRouter API)",
-      "Mgobeaalcoba Github (n8n credential type: GitHub OAuth2)"
+      "BraianTroncoso Github (n8n credential type: GitHub OAuth2)"
     ]
   }
 }

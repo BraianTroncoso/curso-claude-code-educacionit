@@ -686,7 +686,7 @@ serviceCards['recruiting'].addEventListener('click', () => {
 Una página de consulting que:
 1. Mantiene su propuesta de valor principal (automatización gratis)
 2. Expande su oferta a desarrollo de talento humano
-3. Posiciona a Mariano como consultor 360° (tech + people)
+3. Posiciona a EducacionIT como consultor 360° (tech + people)
 4. Genera múltiples puntos de entrada según el perfil del visitante
 5. Crea oportunidades de cross-selling entre servicios
 6. Mantiene coherencia visual y UX excepcional

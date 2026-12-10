@@ -7,7 +7,7 @@ import HenryCaseStudy from '@/components/work/HenryCaseStudy';
 export const metadata: Metadata = {
   title: 'Henry · Rediseño de la carrera de AI Automation',
   description: 'Cómo rediseñamos la carrera de AI Automation de Henry: de herramientas a habilidades, con un módulo de producción, un contrato de uso de IA por módulo y proyecto final con defensa.',
-  alternates: { canonical: 'https://www.mgatc.com/trabajos/henry/' },
+  alternates: { canonical: 'https://www.educacionit.com/trabajos/henry/' },
 };
 
 export default function HenryWorkPage() {

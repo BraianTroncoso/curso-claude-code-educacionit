@@ -90,4 +90,4 @@ print(output)
 
 La capacidad de la inteligencia artificial para leer y describir el contenido mental desde la actividad cerebral está en desarrollo, con un impacto potencial enorme en múltiples sectores. Sin embargo, el progreso debe ir acompañado de un marco ético robusto para proteger la privacidad y los derechos de los individuos.
 
-Para proyectos avanzados o consultoría en IA aplicada en neurociencia y otras áreas, visita [https://www.mgatc.com](https://www.mgatc.com).
+Para proyectos avanzados o consultoría en IA aplicada en neurociencia y otras áreas, visita [https://www.educacionit.com](https://www.educacionit.com).

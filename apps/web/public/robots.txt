@@ -11,13 +11,13 @@ Allow: /sitemap.xml
 Allow: /llms.txt
 
 # Sitemap
-Sitemap: https://www.mgatc.com/sitemap.xml
+Sitemap: https://www.educacionit.com/sitemap.xml
 
 # LLMs / AI agents discovery file
-LLMs-txt: https://www.mgatc.com/llms.txt
+LLMs-txt: https://www.educacionit.com/llms.txt
 
 # Preferred domain
-Host: https://www.mgatc.com
+Host: https://www.educacionit.com
 
 # Search engines
 User-agent: Googlebot

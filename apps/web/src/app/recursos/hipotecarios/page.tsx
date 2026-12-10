@@ -7,7 +7,7 @@ import JsonLd from "@/components/shared/JsonLd";
 import MortgageUvaCalculator from "@/components/recursos/MortgageUvaCalculator";
 import StudioPageIntro from "@/components/shared/StudioPageIntro";
 
-const PAGE_URL = "https://www.mgatc.com/recursos/hipotecarios/";
+const PAGE_URL = "https://www.educacionit.com/recursos/hipotecarios/";
 
 export const metadata: Metadata = {
   title: "Comparador de Créditos Hipotecarios UVA | Cuota y Bancos",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: "Comparador Hipotecario UVA — MGA",
+    title: "Comparador Hipotecario UVA — EducacionIT",
     description:
       "Primera cuota, bancos compatibles y escenarios explícitos de cuota/ingreso.",
     url: PAGE_URL,
@@ -52,7 +52,7 @@ export default function MortgagePage() {
       <ScrollTracker />
       <Navbar />
       <StudioPageIntro
-        eyebrow="MGA / Herramientas financieras"
+        eyebrow="EducacionIT / Herramientas financieras"
         title={
           <>
             Tu próximo hogar.

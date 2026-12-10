@@ -91,4 +91,4 @@ La automatización de runbooks mediante IA no debe ser vista como una solución 
 
 La capacidad de reducir el MTTR (Mean Time To Resolution) depende directamente de nuestra habilidad para formalizar nuestra experiencia operativa en código interpretable por modelos de lenguaje. Aquellas organizaciones que logren cerrar el ciclo entre la detección de un evento y la ejecución de una hipótesis validada serán las que mantengan la estabilidad en entornos de alta complejidad.
 
-Para una asesoría técnica especializada en arquitectura de sistemas, implementación de infraestructura de observabilidad y optimización de flujos de trabajo mediante IA, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com). Nos especializamos en escalar operaciones de ingeniería de alta precisión.
+Para una asesoría técnica especializada en arquitectura de sistemas, implementación de infraestructura de observabilidad y optimización de flujos de trabajo mediante IA, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com). Nos especializamos en escalar operaciones de ingeniería de alta precisión.

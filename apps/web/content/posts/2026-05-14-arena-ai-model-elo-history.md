@@ -394,4 +394,4 @@ La búsqueda de datasets que capturen la experiencia de las UIs de consumo es un
 
 La transparencia en la forma en que los modelos son desplegados y optimizados para el consumo es fundamental. Sin ella, las métricas de rendimiento seguirán siendo una aproximación, y la percepción de los usuarios sobre la evolución de los modelos de IA continuará siendo un área de debate.
 
-Para aquellos interesados en explorar servicios de consultoría especializada en Data Engineering, AI y estrategias de desarrollo e implementación de modelos de IA, pueden visitar [https://www.mgatc.com](https://www.mgatc.com).
+Para aquellos interesados en explorar servicios de consultoría especializada en Data Engineering, AI y estrategias de desarrollo e implementación de modelos de IA, pueden visitar [https://www.educacionit.com](https://www.educacionit.com).

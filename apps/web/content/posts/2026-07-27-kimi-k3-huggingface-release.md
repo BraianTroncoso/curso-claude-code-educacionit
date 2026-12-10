@@ -77,4 +77,4 @@ La adopción de Kimi-K3 es una decisión estratégica para organizaciones que bu
 
 Para las empresas que buscan implementar estas soluciones de vanguardia en sus infraestructuras críticas, es necesario contar con un diseño de sistemas escalable que soporte la carga computacional y la complejidad de los datos.
 
-Si requiere asesoría especializada en la arquitectura de sistemas de inteligencia artificial, despliegue de modelos a gran escala o integración de LLMs en sus pipelines de datos, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para conocer más sobre nuestros servicios de consultoría técnica.
+Si requiere asesoría especializada en la arquitectura de sistemas de inteligencia artificial, despliegue de modelos a gran escala o integración de LLMs en sus pipelines de datos, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para conocer más sobre nuestros servicios de consultoría técnica.

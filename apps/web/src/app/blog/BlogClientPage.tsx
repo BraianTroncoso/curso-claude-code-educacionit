@@ -62,7 +62,7 @@ export default function BlogClientPage({ posts, categories }: { posts: PostMeta[
   return (
     <>
       <StudioPageIntro
-        eyebrow={lang === 'es' ? 'MGA / Ideas y artículos' : 'MGA / Ideas & articles'}
+        eyebrow={lang === 'es' ? 'EducacionIT / Ideas y artículos' : 'EducacionIT / Ideas & articles'}
         title={lang === 'es' ? <>Ideas para<br /><em>construir mejor.</em></> : <>Ideas for<br /><em>building better.</em></>}
         description={lang === 'es' ? 'Lo que aprendemos entre datos, código y decisiones de negocio. Artículos, investigaciones y conversaciones desde la práctica.' : 'What we learn between data, code and business decisions. Articles, research and conversations from the field.'}
         aside={<div className="mga-page-count"><strong>{posts.length}</strong><span>{lang === 'es' ? 'notas para explorar a tu ritmo' : 'notes to explore at your own pace'}</span><a className="mga-text-link" href="#posts">{lang === 'es' ? 'Explorar el archivo' : 'Explore the archive'}<ArrowDown size={16} /></a></div>}

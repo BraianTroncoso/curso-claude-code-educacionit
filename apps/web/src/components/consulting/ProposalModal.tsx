@@ -6,7 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { events } from '@/lib/gtag';
 import OverlayShell from '@/components/shared/OverlayShell';
 
-const WEBHOOK_URL = 'https://mgobeaalcoba.app.n8n.cloud/webhook/solicitud-automatizacion';
+const WEBHOOK_URL = 'https://educacionit.app.n8n.cloud/webhook/solicitud-automatizacion';
 
 interface ProposalModalProps {
   isOpen: boolean;
@@ -268,7 +268,7 @@ export default function ProposalModal({ isOpen, onClose }: ProposalModalProps) {
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   <a
-                    href="https://wa.me/5491127475569?text=Hola%20equipo%20de%20MGA!%20Acabo%20de%20enviar%20mi%20solicitud%20de%20automatizaci%C3%B3n%20gratis"
+                    href="https://wa.me/5491100000000?text=Hola%20equipo%20de%20MGA!%20Acabo%20de%20enviar%20mi%20solicitud%20de%20automatizaci%C3%B3n%20gratis"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-semibold py-3 rounded-xl transition-all text-sm"
@@ -277,7 +277,7 @@ export default function ProposalModal({ isOpen, onClose }: ProposalModalProps) {
                     WhatsApp
                   </a>
                   <a
-                    href="mailto:hola@mgatc.com"
+                    href="mailto:hola@educacionit.com"
                     className="flex items-center justify-center gap-2 glass border border-white/20 text-gray-300 hover:text-white font-semibold py-3 rounded-xl transition-all text-sm"
                   >
                     <Mail size={16} />

@@ -67,7 +67,7 @@ Cannot use import statement outside a module
 
 ```bash
 # Inicia servidor
-cd /Users/mgobea/Documents/Mgobeaalcoba.github.io
+cd /Users/educacionit/Documents/www.educacionit.com
 python3 -m http.server 8002
 
 # Abre en navegador
@@ -178,7 +178,7 @@ Windows: F12 o Ctrl + Shift + I
 
 1. **Abre las 3 páginas** con el script:
    ```bash
-   cd /Users/mgobea/Documents/Mgobeaalcoba.github.io
+   cd /Users/educacionit/Documents/www.educacionit.com
    ./test-pages.sh
    ```
 

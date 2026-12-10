@@ -68,4 +68,4 @@ La decisión de Bun de integrar Rust es una validación de que, incluso en el ni
 
 En entornos de alta disponibilidad, la elección de las herramientas subyacentes determina la longevidad de su stack tecnológico. Si requiere asesoría especializada en la arquitectura de sistemas de datos, la optimización de infraestructuras de alto rendimiento o la implementación de soluciones basadas en tecnologías emergentes, los expertos de nuestro equipo están capacitados para guiar su transformación digital.
 
-Para servicios de consultoría técnica de alto nivel, visite https://www.mgatc.com.
+Para servicios de consultoría técnica de alto nivel, visite https://www.educacionit.com.

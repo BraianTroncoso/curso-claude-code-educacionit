@@ -46,7 +46,7 @@ export default function ClientPortfolio() {
       <div className="mga-work__grid">
         <a
           className="mga-work-card"
-          href="https://www.mgatc.com/neil-site/"
+          href="https://www.educacionit.com/neil-site/"
           target="_blank"
           rel="noopener noreferrer"
           aria-label={

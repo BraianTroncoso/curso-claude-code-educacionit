@@ -14,8 +14,8 @@ type Testimonial = {
 const TESTIMONIALS: Testimonial[] = [
   {
     quote: {
-      es: 'MGA Tech Consulting transformó completamente nuestra forma de trabajar. Automatizó la conciliación bancaria y los informes mensuales que nos tomaban 2 días. Ahora tardamos 15 minutos.',
-      en: 'MGA Tech Consulting completely transformed the way we work. They automated bank reconciliation and monthly reports that used to take us 2 days. Now we do it in 15 minutes.',
+      es: 'EducacionIT transformó completamente nuestra forma de trabajar. Automatizó la conciliación bancaria y los informes mensuales que nos tomaban 2 días. Ahora tardamos 15 minutos.',
+      en: 'EducacionIT completely transformed the way we work. They automated bank reconciliation and monthly reports that used to take us 2 days. Now we do it in 15 minutes.',
     },
     author: 'Laura González',
     role: { es: 'Dueña, Consultora Contable', en: 'Owner, Accounting Consultancy' },

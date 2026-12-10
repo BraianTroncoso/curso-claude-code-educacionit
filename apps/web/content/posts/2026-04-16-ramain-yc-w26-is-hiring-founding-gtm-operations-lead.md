@@ -197,4 +197,4 @@ La construcción de operaciones GTM robustas y escalables en una startup de IA e
 
 Para empresas que buscan establecer o mejorar sus operaciones GTM mediante estrategias basadas en datos y soluciones de IA, es crucial contar con la experiencia adecuada.
 
-Para servicios de consultoría y estrategias personalizadas en Data Engineering y AI, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para servicios de consultoría y estrategias personalizadas en Data Engineering y AI, visite [https://www.educacionit.com](https://www.educacionit.com).

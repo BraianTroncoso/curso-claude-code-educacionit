@@ -1,4 +1,4 @@
-# Plan de medición GA4 — MGA Tech Consulting
+# Plan de medición GA4 — EducacionIT
 
 Actualizado: 15 de septiembre de 2026.
 
@@ -35,7 +35,7 @@ La taxonomía y el checklist operativo viven en [docs/runbooks/analytics.md](../
 
 ## Propiedad compartida
 
-Las aplicaciones MGA, Neil y El Portugués comparten propiedad, pero siempre emiten `site_section` y `client_name`. Los reportes deben segmentarse por esas dimensiones antes de comparar resultados.
+Las aplicaciones EducacionIT, Neil y El Portugués comparten propiedad, pero siempre emiten `site_section` y `client_name`. Los reportes deben segmentarse por esas dimensiones antes de comparar resultados.
 
 ## Criterio de conversión
 

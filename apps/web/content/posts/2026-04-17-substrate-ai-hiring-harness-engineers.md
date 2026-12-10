@@ -293,4 +293,4 @@ La capacidad de un Ingeniero de Harness para comprender tanto las complejidades 
 
 Para organizaciones que buscan construir o mejorar sus capacidades en IA, la inversión en talento con experiencia en la construcción de estas plataformas de soporte es una decisión estratégica.
 
-Si su organización busca servicios de consultoría experta en la construcción de infraestructura para IA, desarrollo de MLOps, y optimización de flujos de trabajo de machine learning, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com).
+Si su organización busca servicios de consultoría experta en la construcción de infraestructura para IA, desarrollo de MLOps, y optimización de flujos de trabajo de machine learning, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com).

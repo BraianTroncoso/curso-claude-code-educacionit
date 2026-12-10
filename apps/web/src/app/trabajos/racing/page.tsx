@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Racing Club · Estrategia Data & GenAI",
   description:
     "Diagnóstico, arquitectura de datos y hoja de ruta para gestión comercial, medición de sponsors y comercio unificado en Racing Club.",
-  alternates: { canonical: "https://www.mgatc.com/trabajos/racing/" },
+  alternates: { canonical: "https://www.educacionit.com/trabajos/racing/" },
 };
 
 export default function RacingWorkPage() {

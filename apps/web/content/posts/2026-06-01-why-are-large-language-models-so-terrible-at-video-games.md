@@ -175,4 +175,4 @@ La investigación futura probablemente se centrará en:
 
 En conclusión, la actual "terribilidad" de los LLMs en los videojuegos no es un reflejo de su potencial general, sino una indicación de que el paradigma para el que fueron diseñados no se alinea directamente con las demandas computacionales y de interacción de los entornos de juego. El camino a seguir implica la hibridación y la especialización, utilizando a los LLMs como componentes potentes dentro de arquitecturas de IA más amplias y sofisticadas.
 
-Para obtener más información sobre cómo la inteligencia artificial y la ingeniería de datos pueden transformar su negocio, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) y explorar nuestros servicios de consultoría.
+Para obtener más información sobre cómo la inteligencia artificial y la ingeniería de datos pueden transformar su negocio, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) y explorar nuestros servicios de consultoría.

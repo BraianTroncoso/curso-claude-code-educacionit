@@ -90,4 +90,4 @@ El panorama actual presenta una oportunidad significativa para los emprendedores
 
 La exploración de proyectos en torno a cómo construimos, probamos e interactuamos con robots, como la iniciada por el autor original de la publicación en Hacker News, es un paso esencial en la fase de descubrimiento del cliente. Validar ideas con la comunidad de robótica, comprender sus puntos débiles reales y co-crear soluciones es fundamental para el éxito. La oportunidad de innovar en el espacio de HRI y herramientas de desarrollo robótico es inmensa, y aquellos que puedan abordar estos desafíos de manera efectiva estarán bien posicionados para liderar la próxima ola de inteligencia incorporada.
 
-Para servicios de consultoría en ingeniería de datos, inteligencia artificial, desarrollo de software y estrategias de implementación tecnológica, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para servicios de consultoría en ingeniería de datos, inteligencia artificial, desarrollo de software y estrategias de implementación tecnológica, visite [https://www.educacionit.com](https://www.educacionit.com).

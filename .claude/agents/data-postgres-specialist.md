@@ -28,4 +28,4 @@ migraciones). Reglas no negociables de este repo:
    deben venir de variables de entorno documentadas en `.env.example`.
 
 No toques archivos `AGENTS.md` — están protegidos y requieren aprobación
-explícita de Mariano.
+explícita de EducacionIT.

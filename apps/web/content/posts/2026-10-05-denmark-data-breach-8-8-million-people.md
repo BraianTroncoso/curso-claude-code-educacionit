@@ -67,4 +67,4 @@ Las organizaciones que manejan datos a nivel de estado deben tratar sus bases de
 
 La negligencia en la protección de los datos de identidad personal tiene consecuencias sociales duraderas. Para las empresas e instituciones que buscan modernizar su arquitectura de datos y elevar sus estándares de seguridad para prevenir incidentes similares, la consultoría experta es una necesidad, no un lujo.
 
-Para servicios de consultoría especializada en arquitectura de datos, ciberseguridad e infraestructura crítica, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para servicios de consultoría especializada en arquitectura de datos, ciberseguridad e infraestructura crítica, visite [https://www.educacionit.com](https://www.educacionit.com).

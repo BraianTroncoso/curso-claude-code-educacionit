@@ -402,7 +402,7 @@ export function Report({
   provenance: Provenance;
 }) {
   const methodologyRef = useRef<HTMLDivElement>(null);
-  const report = `${title}\n${context}\n\n${insights.map((x, i) => `${i + 1}. ${x.title}\n${x.text}`).join("\n\n")}\n\nFuente: INDEC. Análisis descriptivo elaborado por MGA Tech Consulting.\n`;
+  const report = `${title}\n${context}\n\n${insights.map((x, i) => `${i + 1}. ${x.title}\n${x.text}`).join("\n\n")}\n\nFuente: INDEC. Análisis descriptivo elaborado por EducacionIT.\n`;
   function saveReport() {
     const notes = Array.from(
       methodologyRef.current?.querySelectorAll("p, a") ?? []

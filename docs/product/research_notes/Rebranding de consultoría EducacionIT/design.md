@@ -1,12 +1,12 @@
 # Estudios de producto como referencias UX/UI
 
-Consulta: 7 de noviembre de 2026. Referencias aspiracionales de diseño y desarrollo; no se presume que compitan por el mismo presupuesto o cliente que MGA. Se leyeron páginas oficiales con navegador web y se observaron capturas y árboles de accesibilidad de las tres homepages mediante el navegador integrado a 1280 × 720. Las páginas interiores se revisaron como texto, salvo indicación contraria. No se auditó cumplimiento, rendimiento ni conversión.
+Consulta: 7 de noviembre de 2026. Referencias aspiracionales de diseño y desarrollo; no se presume que compitan por el mismo presupuesto o cliente que EducacionIT. Se leyeron páginas oficiales con navegador web y se observaron capturas y árboles de accesibilidad de las tres homepages mediante el navegador integrado a 1280 × 720. Las páginas interiores se revisaron como texto, salvo indicación contraria. No se auditó cumplimiento, rendimiento ni conversión.
 
 ## Qué tomar de Work & Co
 
 ### Takeaway
 
-Una idea fuerte, espacio y una composición editorial permiten explicar una oferta técnica amplia. MGA puede tomar esa claridad y hacer más explícita su entrada a contacto.
+Una idea fuerte, espacio y una composición editorial permiten explicar una oferta técnica amplia. EducacionIT puede tomar esa claridad y hacer más explícita su entrada a contacto.
 
 ### Cited Findings
 
@@ -17,7 +17,7 @@ Una idea fuerte, espacio y una composición editorial permiten explicar una ofer
 
 ### Inferences
 
-- Para MGA: adoptar jerarquía y edición del contenido, con una frase principal y enlaces descriptivos a casos reales.
+- Para EducacionIT: adoptar jerarquía y edición del contenido, con una frase principal y enlaces descriptivos a casos reales.
 - Usar una navegación visible con Servicios, Proyectos, Cómo trabajamos y Recursos, además de un CTA comercial. El acceso de Work & Co mediante la marca puede ser menos reconocible que etiquetas explícitas para visitantes de una consultora boutique.
 - Mostrar alcance y entregables verificables antes de prometer porcentajes de ahorro. Los resultados de otra agencia no son benchmarks de desempeño transferibles.
 
@@ -29,7 +29,7 @@ Una idea fuerte, espacio y una composición editorial permiten explicar una ofer
 
 ### Takeaway
 
-La identidad visual se expresa con tipografía y espacio, mientras los servicios y trabajos ayudan a concretar una oferta amplia. MGA puede usar este criterio conservando su paleta.
+La identidad visual se expresa con tipografía y espacio, mientras los servicios y trabajos ayudan a concretar una oferta amplia. EducacionIT puede usar este criterio conservando su paleta.
 
 ### Cited Findings
 
@@ -39,9 +39,9 @@ La identidad visual se expresa con tipografía y espacio, mientras los servicios
 
 ### Inferences
 
-- Para MGA: construir un sistema reconocible con escala tipográfica, márgenes y ritmo entre secciones, sin necesitar que cada bloque sea una tarjeta.
+- Para EducacionIT: construir un sistema reconocible con escala tipográfica, márgenes y ritmo entre secciones, sin necesitar que cada bloque sea una tarjeta.
 - Presentar cada proyecto con problema, lo desarrollado y enlace al trabajo o explicación; usar imágenes reales cuando existan. Para automatizaciones internas, un diagrama claramente identificado puede explicar el sistema sin inventar una interfaz de cliente.
-- Mantener visible el contenido esencial desde el primer render y limitar revelados decorativos. Incluir reducción de movimiento en la implementación de MGA es una recomendación propia, no un comportamiento verificado en Clay.
+- Mantener visible el contenido esencial desde el primer render y limitar revelados decorativos. Incluir reducción de movimiento en la implementación de EducacionIT es una recomendación propia, no un comportamiento verificado en Clay.
 
 ### Gaps
 
@@ -62,7 +62,7 @@ Es la referencia más cercana para combinar credibilidad técnica, IA y desarrol
 
 ### Inferences
 
-- Para MGA: un sitio oscuro puede verse sobrio y confiable si reduce ornamento, controla el ancho de texto y reserva el color para acciones y señales.
+- Para EducacionIT: un sitio oscuro puede verse sobrio y confiable si reduce ornamento, controla el ancho de texto y reserva el color para acciones y señales.
 - Dar prioridad a problemas y resultados por sobre herramientas: automatizar operaciones, construir agentes, desarrollar productos y conectar datos.
 - Repetir un CTA consistente después de servicios y casos. Explicar qué ocurre al contactar; conservar las herramientas y el blog como rutas secundarias de autoridad y utilidad.
 - Motion opcional, controles de pausa, foco visible y navegación semántica deben formar parte del producto nuevo desde su implementación.

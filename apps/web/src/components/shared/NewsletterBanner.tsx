@@ -5,7 +5,7 @@ import { Mail, X, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { events } from '@/lib/gtag';
 
-const WEBHOOK_URL = 'https://mgobeaalcoba.app.n8n.cloud/webhook/recibir-email';
+const WEBHOOK_URL = 'https://educacionit.app.n8n.cloud/webhook/recibir-email';
 
 export default function NewsletterBanner() {
   const { t } = useLanguage();

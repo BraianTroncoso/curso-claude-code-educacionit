@@ -209,4 +209,4 @@ La aplicación de estas estrategias debe ser adaptada al contexto específico de
 
 La clave es un enfoque iterativo y la voluntad de adaptar las estrategias a medida que evolucionan las amenazas y las capacidades del LLM.
 
-Para obtener servicios de consultoría experta en la implementación de estas estrategias de contención y en la integración segura de IA en sus productos, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com).
+Para obtener servicios de consultoría experta en la implementación de estas estrategias de contención y en la integración segura de IA en sus productos, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com).

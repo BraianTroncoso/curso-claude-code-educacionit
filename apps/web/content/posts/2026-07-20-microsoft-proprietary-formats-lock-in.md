@@ -58,4 +58,4 @@ La estrategia de Microsoft con sus formatos de archivo propietarios no es un acc
 
 Para implementar arquitecturas de datos robustas y libres de dependencias tecnológicas arbitrarias, es necesario un diseño deliberado que anteponga la portabilidad a la conveniencia del ecosistema cautivo.
 
-Si su organización busca optimizar sus infraestructuras de datos, mitigar los riesgos de lock-in tecnológico o migrar hacia arquitecturas abiertas, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para conocer más sobre nuestros servicios de consultoría técnica avanzada.
+Si su organización busca optimizar sus infraestructuras de datos, mitigar los riesgos de lock-in tecnológico o migrar hacia arquitecturas abiertas, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para conocer más sobre nuestros servicios de consultoría técnica avanzada.

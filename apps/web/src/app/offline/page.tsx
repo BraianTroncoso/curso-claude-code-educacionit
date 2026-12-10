@@ -10,7 +10,7 @@ export default function OfflinePage() {
       <main id="main-content" className="mga-container mga-error-page">
         <span className="mga-kicker">
           <WifiOff size={16} />
-          MGA / Sin conexión
+          EducacionIT / Sin conexión
         </span>
         <h1>Retomamos cuando vuelva la conexión.</h1>
         <p>

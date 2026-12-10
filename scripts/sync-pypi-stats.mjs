@@ -17,7 +17,7 @@ const ROOT = path.resolve(SCRIPT_DIR, '..');
 const CONFIG_PATH = path.join(ROOT, 'apps/web/content/pypi-packages.json');
 const OUTPUT_PATH = path.join(ROOT, 'apps/web/public/data/pypi-stats.json');
 
-const PUBLISHED_SNAPSHOT = 'https://raw.githubusercontent.com/Mgobeaalcoba/Mgobeaalcoba.github.io/gh-pages/data/pypi-stats.json';
+const PUBLISHED_SNAPSHOT = 'https://raw.githubusercontent.com/BraianTroncoso/curso-claude-code-educacionit/gh-pages/data/pypi-stats.json';
 const ALLOWED = ['https://pypistats.org/api/packages/', 'https://pypi.org/pypi/', 'https://api.github.com/repos/', PUBLISHED_SNAPSHOT];
 // ClickPy (ClickHouse's public playground over PyPI's download data): read-only SQL, no key. It runs about a day ahead of pypistats.org and adds
 // country, package version, file type and installer. It counts every download, mirrors included; the installers below are the mirrors.
@@ -33,7 +33,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function getJson(url, tries = 3, extraHeaders = {}) {
   if (!ALLOWED.some((prefix) => url.startsWith(prefix))) throw new Error('SOURCE_NOT_ALLOWED');
-  const headers = { Accept: 'application/json', 'User-Agent': 'mgatc.com-pypi-stats (https://www.mgatc.com/recursos/pypi-stats/)', ...extraHeaders };
+  const headers = { Accept: 'application/json', 'User-Agent': 'educacionit.com-pypi-stats (https://www.educacionit.com/recursos/pypi-stats/)', ...extraHeaders };
   if (url.startsWith('https://api.github.com/') && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   for (let attempt = 1; attempt <= tries; attempt += 1) {
     const response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(20_000) });

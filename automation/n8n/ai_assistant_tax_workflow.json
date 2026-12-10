@@ -84,7 +84,7 @@
         "path": "mga-ai-agent",
         "responseMode": "responseNode",
         "options": {
-          "allowedOrigins": "https://www.mgatc.com,https://mgatc.pages.dev,http://localhost:3000,http://localhost:3001,https://mgatc.com"
+          "allowedOrigins": "https://www.educacionit.com,https://educacionit.pages.dev,http://localhost:3000,http://localhost:3001,https://www.educacionit.com"
         }
       },
       "id": "ed1c921c-da89-452e-8411-0797d3a29ea6",
@@ -215,7 +215,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ \n  JSON.stringify({ \n    messages: (function() { \n      const data = $input.first().json; \n      const history = data.body.messages; \n      const calc = data.tax_calc; \n      const systemMsg = history.find(m => m.role === 'system'); \n      const otherMsgs = history.filter(m => m.role !== 'system'); \n      let taxContext = \"\";\n      if (calc) {\n          taxContext = `\\n\\nCALCULATION RESULT (Usa esto para responder de forma amigable):\\nSueldo Bruto Mensual: $${Math.round(calc.bruto).toLocaleString()}\\nNeto Estimado (con Ganancias y Aportes): $${Math.round(calc.netoMensual).toLocaleString()}\\nRetención mensual Ganancias: $${Math.round(calc.impuestoMensual).toLocaleString()}\\nDeducciones aplicadas: ${calc.hijos} hijos, ${calc.conyuge ? 'Cónyuge' : 'Sin cónyuge'}.\\nExplica que es un cálculo de Ganancias 2026 y ofrece contactar a Mariano para optimización financiera [ACTION:CONTACT].`;\n      } else {\n          taxContext = \"\\n\\nINSTRUCCIÓN: El usuario quiere calcular su sueldo pero no proporcionó el monto bruto. Pídele amablemente el sueldo bruto mensual y si tiene hijos o cónyuge para ser exacto.\";\n      }\n      return [ \n        { role: 'system', content: (systemMsg?.content || '') + taxContext }, \n        ...otherMsgs \n      ]; \n    })(), \n    model: 'zai-org/GLM-4.7-Flash:novita', \n    stream: false \n  }) \n}}",
+        "jsonBody": "={{ \n  JSON.stringify({ \n    messages: (function() { \n      const data = $input.first().json; \n      const history = data.body.messages; \n      const calc = data.tax_calc; \n      const systemMsg = history.find(m => m.role === 'system'); \n      const otherMsgs = history.filter(m => m.role !== 'system'); \n      let taxContext = \"\";\n      if (calc) {\n          taxContext = `\\n\\nCALCULATION RESULT (Usa esto para responder de forma amigable):\\nSueldo Bruto Mensual: $${Math.round(calc.bruto).toLocaleString()}\\nNeto Estimado (con Ganancias y Aportes): $${Math.round(calc.netoMensual).toLocaleString()}\\nRetención mensual Ganancias: $${Math.round(calc.impuestoMensual).toLocaleString()}\\nDeducciones aplicadas: ${calc.hijos} hijos, ${calc.conyuge ? 'Cónyuge' : 'Sin cónyuge'}.\\nExplica que es un cálculo de Ganancias 2026 y ofrece contactar a EducacionIT para optimización financiera [ACTION:CONTACT].`;\n      } else {\n          taxContext = \"\\n\\nINSTRUCCIÓN: El usuario quiere calcular su sueldo pero no proporcionó el monto bruto. Pídele amablemente el sueldo bruto mensual y si tiene hijos o cónyuge para ser exacto.\";\n      }\n      return [ \n        { role: 'system', content: (systemMsg?.content || '') + taxContext }, \n        ...otherMsgs \n      ]; \n    })(), \n    model: 'zai-org/GLM-4.7-Flash:novita', \n    stream: false \n  }) \n}}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",

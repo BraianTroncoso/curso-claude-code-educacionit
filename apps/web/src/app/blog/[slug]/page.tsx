@@ -10,7 +10,7 @@ import ArticleMobileActions from "@/components/blog/ArticleMobileActions";
 import ArticleServiceCTA from "@/components/commerce/ArticleServiceCTA";
 import ContentEngagementTracker from "@/components/shared/ContentEngagementTracker";
 
-const SITE_URL = "https://www.mgatc.com";
+const SITE_URL = "https://www.educacionit.com";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -91,12 +91,12 @@ export default async function BlogPostPage({ params }: PageProps) {
     inLanguage: "es",
     author: {
       "@type": "Person",
-      name: "Mariano Gobea Alcoba",
+      name: "EducacionIT",
       url: SITE_URL,
     },
     publisher: {
       "@type": "Person",
-      name: "Mariano Gobea Alcoba",
+      name: "EducacionIT",
       url: SITE_URL,
       image: {
         "@type": "ImageObject",
@@ -117,7 +117,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     articleSection: post.category,
     isPartOf: {
       "@type": "Blog",
-      name: "Blog Técnico — Mariano Gobea Alcoba",
+      name: "Blog Técnico — EducacionIT",
       url: `${SITE_URL}/blog/`,
     },
   };

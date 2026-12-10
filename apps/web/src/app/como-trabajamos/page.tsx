@@ -10,7 +10,7 @@ export const metadata: Metadata = buildLocalizedMetadata({
   locale: "es",
   title: "Cómo trabajamos: proceso de consultoría en automatización e IA",
   description:
-    "Entender, diseñar, construir y acompañar: el proceso de MGA para proyectos de agentes de IA, automatización, software y datos, con alcance y entregas acordados.",
+    "Entender, diseñar, construir y acompañar: el proceso de EducacionIT para proyectos de agentes de IA, automatización, software y datos, con alcance y entregas acordados.",
 });
 
 const STEPS = STUDIO_STEPS.map((step, index) => ({
@@ -22,7 +22,7 @@ const STEPS = STUDIO_STEPS.map((step, index) => ({
 const schema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "Cómo trabaja MGA Tech Consulting",
+  name: "Cómo trabaja EducacionIT",
   description:
     "Proceso en 4 etapas para proyectos de automatización, IA y datos.",
   inLanguage: "es",
@@ -41,7 +41,7 @@ export default function HowWeWorkPage() {
       <Navbar />
       <JsonLd data={schema} />
       <main id="main-content" className="signal-privacy">
-        <div className="signal-privacy__eyebrow">MGA / PROCESO</div>
+        <div className="signal-privacy__eyebrow">EducacionIT / PROCESO</div>
         <h1>
           Cómo trabajamos.
           <br />
@@ -63,7 +63,7 @@ export default function HowWeWorkPage() {
         </div>
         <p className="signal-privacy__lead">
           ¿Querés empezar? Escribinos a{" "}
-          <a href="mailto:hola@mgatc.com">hola@mgatc.com</a> o mirá los{" "}
+          <a href="mailto:hola@educacionit.com">hola@educacionit.com</a> o mirá los{" "}
           <a href="/servicios/">servicios con precio y alcance definidos</a>. El
           diagnóstico es un servicio pago; el valor aplicable se descuenta si
           avanzamos con la implementación.

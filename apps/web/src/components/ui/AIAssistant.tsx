@@ -352,7 +352,7 @@ export function AIAssistant() {
                   </span>
                 </div>
                 <h2 id="mga-chat-title" className="sr-only">
-                  {lang === "en" ? "MGA assistant" : "Asistente de MGA"}
+                  {lang === "en" ? "EducacionIT assistant" : "Asistente de EducacionIT"}
                 </h2>
                 <button
                   className="mga-chat__icon-button"
@@ -497,7 +497,7 @@ export function AIAssistant() {
                             ? lang === "en"
                               ? "You"
                               : "Vos"
-                            : "MGA"}
+                            : "EducacionIT"}
                         </span>
                         <div className="mga-chat__message-body">
                           {message.role === "user" ? (
@@ -585,7 +585,7 @@ export function AIAssistant() {
                 </div>
               ) : (
                 <div className="mga-chat__footer-note">
-                  MGA /{" "}
+                  EducacionIT /{" "}
                   {lang === "en"
                     ? "Applied technology studio"
                     : "Estudio de tecnología aplicada"}
@@ -605,17 +605,17 @@ export function AIAssistant() {
         aria-label={
           isOpen
             ? lang === "en"
-              ? "Close MGA assistant"
-              : "Cerrar asistente MGA"
+              ? "Close EducacionIT assistant"
+              : "Cerrar asistente EducacionIT"
             : lang === "en"
-              ? "Open MGA assistant"
-              : "Abrir asistente MGA"
+              ? "Open EducacionIT assistant"
+              : "Abrir asistente EducacionIT"
         }
       >
         <span className="signal-assistant-trigger__icon">
           {isOpen ? <X size={17} /> : <MessageSquareText size={17} />}
         </span>
-        <span>{lang === "en" ? "Ask MGA" : "Preguntá a MGA"}</span>
+        <span>{lang === "en" ? "Ask EducacionIT" : "Preguntá a EducacionIT"}</span>
       </button>
     </>
   );

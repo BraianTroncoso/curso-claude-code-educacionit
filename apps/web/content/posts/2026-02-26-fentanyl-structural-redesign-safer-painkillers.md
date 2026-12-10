@@ -51,4 +51,4 @@ El rediseño estructural del fentanilo abre la puerta a una nueva generación de
 
 Para desarrolladores y profesionales interesados en participar o implementar estas tecnologías, entender los fundamentos y herramientas es crucial. La innovación en salud es una frontera donde la tecnología y la ciencia convergen.
 
-Visita https://mgobeaalcoba.github.io/consulting/ para servicios de consultoría especializados en ciencia de datos y machine learning aplicados a la salud y biotecnología.
+Visita https://www.educacionit.com/consulting/ para servicios de consultoría especializados en ciencia de datos y machine learning aplicados a la salud y biotecnología.

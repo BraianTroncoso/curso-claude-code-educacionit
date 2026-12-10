@@ -8,7 +8,7 @@
 ## 🎯 ENDPOINT CONFIGURADO
 
 ```
-URL: https://mgobeaalcoba.app.n8n.cloud/webhook-test/solicitud-automatizacion
+URL: https://educacionit.app.n8n.cloud/webhook-test/solicitud-automatizacion
 Method: POST
 Content-Type: application/json
 Timeout: 15 segundos
@@ -140,7 +140,7 @@ Elija cómo prefiere que nos contactemos:
    └─ Nuevo → Continuar
    ↓
 5. Gmail (Enviar notificación a ti)
-   - To: gobeamariano@gmail.com
+   - To: info@educacionit.com
    - Subject: "🎁 Nueva solicitud: {{ $json.company }}"
    - Body: Detalles del lead
    ↓
@@ -261,8 +261,8 @@ if ($json.website && $json.website !== '') {
 ### WhatsApp:
 
 ```
-https://wa.me/5491127475569?text=
-Hola Mariano, soy Juan Pérez de Mi Empresa SA.
+https://wa.me/5491100000000?text=
+Hola EducacionIT, soy Juan Pérez de Mi Empresa SA.
 Acabo de solicitar automatización gratis desde tu web.
 Nos dedicamos a Retail y nuestro desafío es:
 "Facturación manual toma 15 horas".
@@ -272,9 +272,9 @@ Me gustaría conversar sobre la propuesta.
 ### Email:
 
 ```
-mailto:gobeamariano@gmail.com?
+mailto:info@educacionit.com?
 subject=Contacto desde la web - Propuesta para Mi Empresa SA
-&body=Hola Mariano,
+&body=Hola EducacionIT,
 
 Mi nombre es Juan Pérez y te escribo desde Mi Empresa SA (rubro: Retail).
 

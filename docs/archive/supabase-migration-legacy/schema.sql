@@ -1,6 +1,6 @@
 -- =============================================================================
 -- Supabase Migration Schema
--- mgobeaalcoba.github.io — PostgreSQL via Supabase
+-- www.educacionit.com — PostgreSQL via Supabase
 --
 -- Run this entire script in the Supabase SQL Editor (Dashboard > SQL Editor)
 -- BEFORE importing any CSVs.

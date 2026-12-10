@@ -2,14 +2,14 @@
 
 **Informe:** Layoffs, Contratación & GenAI — El Gran Reajuste Laboral
 **Trazabilidad completa:** afirmación → dataset → fuente original
-**Autor:** Mariano Daniel Gobea Alcoba • [mgatc.com](https://www.mgatc.com)
+**Autor:** EducacionIT • [educacionit.com](https://www.educacionit.com)
 **Fecha:** Abril 2026
 
 ---
 
 ## 1. Propósito y alcance de este documento
 
-Este documento acompaña al informe interactivo ["Layoffs, Contratación & GenAI: El Gran Reajuste Laboral"](https://www.mgatc.com/blog/special/layoffs-genai/) y responde a la necesidad de trazabilidad completa entre cada afirmación del reporte y los datos crudos que la sustentan.
+Este documento acompaña al informe interactivo ["Layoffs, Contratación & GenAI: El Gran Reajuste Laboral"](https://www.educacionit.com/blog/special/layoffs-genai/) y responde a la necesidad de trazabilidad completa entre cada afirmación del reporte y los datos crudos que la sustentan.
 
 Para cada claim relevante del informe se documenta:
 

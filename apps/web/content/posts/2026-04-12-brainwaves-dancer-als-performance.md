@@ -74,4 +74,4 @@ El caso de estudio mencionado no es solo una proeza artística, sino un hito de 
 
 Para los ingenieros involucrados en el desarrollo de estas plataformas, la clave reside en la robustez del preprocesamiento y la flexibilidad del middleware de control. La tecnología BCI, al democratizarse mediante hardware de bajo costo y arquitecturas de software de código abierto, permite que el espectro de la expresión humana se expanda más allá de las capacidades físicas convencionales, integrando directamente la cognición en el proceso creativo.
 
-Para soluciones avanzadas en ingeniería de sistemas de datos, procesamiento de señales e integración de inteligencia artificial en entornos críticos, los invitamos a explorar nuestra experiencia técnica y servicios de consultoría especializada visitando [https://www.mgatc.com](https://www.mgatc.com).
+Para soluciones avanzadas en ingeniería de sistemas de datos, procesamiento de señales e integración de inteligencia artificial en entornos críticos, los invitamos a explorar nuestra experiencia técnica y servicios de consultoría especializada visitando [https://www.educacionit.com](https://www.educacionit.com).

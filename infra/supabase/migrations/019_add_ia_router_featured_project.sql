@@ -2,7 +2,7 @@
 -- 019_add_ia_router_featured_project.sql
 -- Adds ia-router as the first featured project of "03 / Trabajo" in /portfolio
 -- (the card renders as "01 / Destacado"; the n8n-AI Automation card becomes the second one).
--- Source: https://github.com/Mgobeaalcoba/ia-suscription-router (PyPI: ia-router, Homebrew tap Mgobeaalcoba/tap)
+-- Source: https://github.com/BraianTroncoso/ia-suscription-router (PyPI: ia-router, Homebrew tap BraianTroncoso/tap)
 -- Run in Supabase SQL editor AFTER 018_document_manually_loaded_videos_7_to_10.sql
 --
 -- Notes:
@@ -17,7 +17,7 @@
 
 DO $$
 DECLARE
-  repo_link CONSTANT text := 'https://github.com/Mgobeaalcoba/ia-suscription-router';
+  repo_link CONSTANT text := 'https://github.com/BraianTroncoso/ia-suscription-router';
   new_id integer;
 BEGIN
   IF EXISTS (SELECT 1 FROM projects WHERE link = repo_link) THEN

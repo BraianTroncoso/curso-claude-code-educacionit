@@ -14,7 +14,7 @@ export interface WebhookResponse {
 
 const CONTACT_WEBHOOK_URL = process.env.NEXT_PUBLIC_N8N_CONTACT_WEBHOOK ?? '';
 const QUOTE_WEBHOOK_URL = process.env.NEXT_PUBLIC_N8N_QUOTE_WEBHOOK ?? '';
-const ALLOWED_WEBHOOK_ORIGIN = 'https://mgobeaalcoba.app.n8n.cloud';
+const ALLOWED_WEBHOOK_ORIGIN = 'https://educacionit.app.n8n.cloud';
 
 const allowedWebhookUrl = (value: string): string | null => {
   try {

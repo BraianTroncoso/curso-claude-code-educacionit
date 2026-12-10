@@ -261,4 +261,4 @@ Desde la perspectiva de un Staff Engineer en Data Engineering y AI, un editor co
 
 SideX no es simplemente un cambio de tecnología, sino un replanteamiento de la filosofía del editor de código, buscando un equilibrio entre la potencia y la eficiencia. Si bien los desafíos son sustanciales, el potencial de un VS Code significativamente más ligero y performante es un objetivo digno de explorar. Su éxito dependerá de la capacidad de su equipo para forjar una estrategia sólida que aborde la compatibilidad de extensiones y la sostenibilidad a largo plazo frente a los continuos cambios de VS Code. La comunidad de desarrolladores y, en particular, aquellos en el ámbito de Data Engineering y AI, observarán con gran interés el progreso de esta iniciativa.
 
-Para obtener servicios de consultoría especializados en Data Engineering y AI, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com).
+Para obtener servicios de consultoría especializados en Data Engineering y AI, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com).

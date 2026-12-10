@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate comprehensive project presentation for MGA Tech Consulting."""
+"""Generate comprehensive project presentation for EducacionIT."""
 
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
@@ -109,7 +109,7 @@ def add_header_bar(slide, slide_num):
     add_textbox(slide, Inches(11.8), Inches(6.9), Inches(1.3), Inches(0.4),
                 f"{slide_num}", font_size=11, color=GRAY_MID, alignment=PP_ALIGN.RIGHT, font=FONT_CODE)
     add_textbox(slide, Inches(0.4), Inches(6.9), Inches(3), Inches(0.4),
-                "www.mgatc.com", font_size=10, color=GRAY_MID, font=FONT_CODE)
+                "www.educacionit.com", font_size=10, color=GRAY_MID, font=FONT_CODE)
 
 
 # ========================================
@@ -124,17 +124,17 @@ add_rect(slide, Inches(0), Inches(0), Inches(0.08), Inches(7.5), SKY)
 add_rect(slide, Inches(13.25), Inches(0), Inches(0.08), Inches(7.5), SKY)
 
 add_textbox(slide, Inches(1.5), Inches(1.2), Inches(10), Inches(0.8),
-            "MGA TECH CONSULTING", font_size=42, color=SKY, bold=True, alignment=PP_ALIGN.CENTER)
+            "EDUCACIONIT", font_size=42, color=SKY, bold=True, alignment=PP_ALIGN.CENTER)
 add_textbox(slide, Inches(1.5), Inches(2.2), Inches(10), Inches(0.6),
             "Presencia Digital Integral — Portfolio, Consultoría & Productos", font_size=22, color=WHITE, alignment=PP_ALIGN.CENTER)
 
 add_rect(slide, Inches(4.5), Inches(3.1), Inches(4.3), Inches(0.03), SKY)
 
 add_textbox(slide, Inches(1.5), Inches(3.5), Inches(10), Inches(0.5),
-            "Mariano Gobea Alcoba  |  Data & Analytics Technical Leader  |  Buenos Aires, Argentina",
+            "EducacionIT  |  Data & Analytics Technical Leader  |  Buenos Aires, Argentina",
             font_size=16, color=GRAY_LIGHT, alignment=PP_ALIGN.CENTER)
 add_textbox(slide, Inches(1.5), Inches(4.1), Inches(10), Inches(0.5),
-            "www.mgatc.com  •  hola@mgatc.com  •  2026",
+            "www.educacionit.com  •  hola@educacionit.com  •  2026",
             font_size=14, color=GRAY_MID, alignment=PP_ALIGN.CENTER)
 
 add_rect(slide, Inches(3.5), Inches(4.9), Inches(6.3), Inches(1.8), BG_CARD)
@@ -161,7 +161,7 @@ add_rect(slide, Inches(1), Inches(1.5), Inches(2), Inches(0.04), SKY)
 
 agenda_items = [
     ("01", "Visión General del Proyecto", "Monorepo, arquitectura y stack tecnológico"),
-    ("02", "Sitio Principal — MGA Tech Consulting", "Servicios B2B, pricing, conversión y lead gen"),
+    ("02", "Sitio Principal — EducacionIT", "Servicios B2B, pricing, conversión y lead gen"),
     ("03", "Portfolio Interactivo & Blog Técnico", "CV digital, 80+ posts, herramientas financieras"),
     ("04", "Sitios de Clientes", "Neil Climatizadores & El Portugués S.A."),
     ("05", "Automatizaciones & Infraestructura", "n8n, Supabase, CI/CD, hosting, analytics"),
@@ -193,13 +193,13 @@ add_textbox(slide, Inches(1), Inches(0.6), Inches(11), Inches(0.8),
 add_rect(slide, Inches(1), Inches(1.5), Inches(2), Inches(0.04), SKY)
 
 add_textbox(slide, Inches(1), Inches(1.8), Inches(11), Inches(0.6),
-            "Monorepo que contiene la presencia digital completa de Mariano Gobea Alcoba y MGA Tech Consulting",
+            "Monorepo que contiene la presencia digital completa de EducacionIT y sus sitios de clientes",
             font_size=16, color=GRAY_LIGHT)
 
 cards = [
-    ("🏢  Sitio Principal", "www.mgatc.com\nConsultoría + Portfolio + Blog + Recursos", SKY),
-    ("🏭  Neil Climatizadores", "www.mgatc.com/neil-site/\nClimatización vehicular — 6 idiomas", PURPLE),
-    ("📦  El Portugués S.A.", "www.mgatc.com/elportugues-site/\nLogística y distribución — ISO 9001", TEAL),
+    ("🏢  Sitio Principal", "www.educacionit.com\nConsultoría + Portfolio + Blog + Recursos", SKY),
+    ("🏭  Neil Climatizadores", "www.educacionit.com/neil-site/\nClimatización vehicular — 6 idiomas", PURPLE),
+    ("📦  El Portugués S.A.", "www.educacionit.com/elportugues-site/\nLogística y distribución — ISO 9001", TEAL),
 ]
 
 for i, (title, desc, accent) in enumerate(cards):
@@ -237,7 +237,7 @@ add_header_bar(slide, 4)
 add_section_number(slide, 3)
 
 add_textbox(slide, Inches(1), Inches(0.6), Inches(11), Inches(0.8),
-            "MGA Tech Consulting — Consultoría B2B", font_size=36, color=WHITE, bold=True)
+            "EducacionIT — Consultoría B2B", font_size=36, color=WHITE, bold=True)
 add_rect(slide, Inches(1), Inches(1.5), Inches(2), Inches(0.04), SKY)
 
 add_textbox(slide, Inches(1), Inches(1.8), Inches(11), Inches(0.5),
@@ -404,7 +404,7 @@ add_textbox(slide, Inches(5.5), Inches(2.6), Inches(7), Inches(0.4),
 commercial = [
     "SEO de largo alcance: capturan búsquedas informativas de alto volumen (calculadora ganancias 2026, dólar blue hoy, inflación argentina)",
     "Tráfico recurrente: el dólar y los indicadores económicos se consultan diariamente, generando visitas repetidas al dominio",
-    "Autoridad de marca: posicionan a Mariano como referente que entiende tanto la tecnología como el contexto económico local",
+    "Autoridad de marca: posicionan a EducacionIT como referente que entiende tanto la tecnología como el contexto económico local",
     "Puerta de entrada: usuarios que llegan por las herramientas descubren los servicios de consultoría en la navegación",
     "Datos para lead scoring: el uso de las herramientas permite inferir perfil del visitante (profesional, empresario, inversor)",
     "Contenido compartible: herramientas que se comparten en redes y grupos de WhatsApp, generando backlinks orgánicos",
@@ -430,7 +430,7 @@ add_card(slide, Inches(1), Inches(2), Inches(5.5), Inches(5), BG_CARD, PURPLE)
 add_textbox(slide, Inches(1.2), Inches(2.15), Inches(5), Inches(0.4),
             "Neil Climatizadores", font_size=22, color=PURPLE, bold=True)
 add_textbox(slide, Inches(1.2), Inches(2.6), Inches(5), Inches(0.3),
-            "www.mgatc.com/neil-site/  •  Climatización vehicular", font_size=13, color=GRAY_MID)
+            "www.educacionit.com/neil-site/  •  Climatización vehicular", font_size=13, color=GRAY_MID)
 add_rect(slide, Inches(1.2), Inches(3), Inches(5), Inches(0.02), PURPLE)
 
 neil_items = [
@@ -450,7 +450,7 @@ add_card(slide, Inches(7), Inches(2), Inches(5.5), Inches(5), BG_CARD, TEAL)
 add_textbox(slide, Inches(7.2), Inches(2.15), Inches(5), Inches(0.4),
             "El Portugués S.A.", font_size=22, color=TEAL, bold=True)
 add_textbox(slide, Inches(7.2), Inches(2.6), Inches(5), Inches(0.3),
-            "www.mgatc.com/elportugues-site/  •  Logística y distribución", font_size=13, color=GRAY_MID)
+            "www.educacionit.com/elportugues-site/  •  Logística y distribución", font_size=13, color=GRAY_MID)
 add_rect(slide, Inches(7.2), Inches(3), Inches(5), Inches(0.02), TEAL)
 
 portugues_items = [
@@ -478,7 +478,7 @@ add_textbox(slide, Inches(1), Inches(0.6), Inches(11), Inches(0.8),
 add_rect(slide, Inches(1), Inches(1.5), Inches(2), Inches(0.04), AMBER)
 
 add_textbox(slide, Inches(1), Inches(1.8), Inches(11), Inches(0.5),
-            "6 workflows productivos auto-hospedados en mgobeaalcoba.app.n8n.cloud",
+            "6 workflows productivos auto-hospedados en educacionit.app.n8n.cloud",
             font_size=16, color=GRAY_LIGHT)
 
 workflows = [
@@ -520,9 +520,9 @@ add_textbox(slide, Inches(1), Inches(2), Inches(5), Inches(0.4),
 
 hosting_items = [
     "Cloudflare Pages — hosting principal, CDN global",
-    "Cloudflare Registrar — dominio mgatc.com",
+    "Cloudflare Registrar — dominio educacionit.com",
     "Cloudflare DNS — MX, CNAME, TXT, DMARC configurados",
-    "Cloudflare Email Routing + Brevo SMTP — mariano@mgatc.com",
+    "Cloudflare Email Routing + Brevo SMTP — info@educacionit.com",
     "Security headers: X-Frame-Options, CSP, HSTS via _headers",
     "GitHub Pages — legacy redirect (gh-pages branch)",
 ]
@@ -582,7 +582,7 @@ seo_items = [
     "robots.txt con directivas por crawler (Google, Bing, AI bots)",
     "llms.txt para discoverabilidad por agentes de IA (GPTBot, Claude-Web)",
     "JSON-LD Schema.org: Person, WebSite, ProfessionalService",
-    "Canonical URLs → https://www.mgatc.com",
+    "Canonical URLs → https://www.educacionit.com",
     "Google Search Console verificado por DNS TXT",
     "Geo-meta tags para Buenos Aires, Argentina",
     "OpenGraph + Twitter Card metadata optimizados",
@@ -598,7 +598,7 @@ add_textbox(slide, Inches(7), Inches(2), Inches(5.5), Inches(0.4),
 
 analytics_items = [
     "Google Analytics 4 — property G-DG0SLT5RY3 (compartida 3 sitios)",
-    "Cross-domain tracking: mgatc.com, mgobeaalcoba.github.io, mgatc.pages.dev",
+    "Cross-domain tracking: educacionit.com, www.educacionit.com, educacionit.pages.dev",
     "Cloudflare Web Analytics — cookieless, inmune a ad-blockers",
     "Key events: cv_download, sign_up, generate_lead, contact_click",
     "Eventos adicionales: contact_channel_select, whatsapp_click",
@@ -733,8 +733,8 @@ add_textbox(slide, Inches(7), Inches(2), Inches(5.5), Inches(0.4),
             "Herramientas de Conversión", font_size=20, color=SKY, bold=True)
 
 conversion = [
-    "WhatsApp directo (wa.me/5491127475569) — canal preferido en Argentina",
-    "Email profesional mariano@mgatc.com — routing Cloudflare + Brevo SMTP",
+    "WhatsApp directo (wa.me/5491100000000) — canal preferido en Argentina",
+    "Email profesional info@educacionit.com — routing Cloudflare + Brevo SMTP",
     "Proposal Modal — generación de propuesta PDF con jsPDF",
     "Service modals — detalle de cada servicio con CTA contextual",
     "ScrollTracker — mide engagement por sección para optimizar",
@@ -851,7 +851,7 @@ add_textbox(slide, Inches(7), Inches(2), Inches(5.5), Inches(0.4),
 estrategicas = [
     "Landing pages por servicio (/automatizacion, /ia, /bi) para SEO y ads",
     "Programa de referidos formal ('referí y ganá 1 sesión gratis')",
-    "Posts 'insignia' escritos 100% por Mariano (experiencia real)",
+    "Posts 'insignia' escritos 100% por EducacionIT (experiencia real)",
     "Registro en directorios: Clutch, Google My Business, LinkedIn Services",
     "Video pitch de 60-90 seg embebido en hero",
 ]
@@ -983,7 +983,7 @@ phases = [
     ("FASE 2 — Corto Plazo", "Mes 1-2", [
         "Crear landing pages individuales por servicio (SEO + ads)",
         "Activar programa de referidos formal",
-        "Escribir 3-5 posts 'insignia' con experiencia real de Mariano",
+        "Escribir 3-5 posts 'insignia' con experiencia real de EducacionIT",
         "Registrar en directorios (Clutch, Google My Business, LinkedIn Services)",
         "Grabar video pitch de 60-90 seg",
     ], AMBER),
@@ -1027,7 +1027,7 @@ add_rect(slide, Inches(0), Inches(0), Inches(0.08), Inches(7.5), SKY)
 add_rect(slide, Inches(13.25), Inches(0), Inches(0.08), Inches(7.5), SKY)
 
 add_textbox(slide, Inches(1.5), Inches(1.5), Inches(10), Inches(0.8),
-            "MGA TECH CONSULTING", font_size=42, color=SKY, bold=True, alignment=PP_ALIGN.CENTER)
+            "EDUCACIONIT", font_size=42, color=SKY, bold=True, alignment=PP_ALIGN.CENTER)
 add_rect(slide, Inches(4.5), Inches(2.5), Inches(4.3), Inches(0.03), SKY)
 
 add_textbox(slide, Inches(1.5), Inches(2.9), Inches(10), Inches(0.5),
@@ -1045,7 +1045,7 @@ add_bullet_list(slide, Inches(2.5), Inches(3.6), Inches(8.3), Inches(2.5),
                 summary_items, font_size=15, color=GRAY_LIGHT, spacing=Pt(6))
 
 add_textbox(slide, Inches(1.5), Inches(6.3), Inches(10), Inches(0.5),
-            "www.mgatc.com  •  hola@mgatc.com  •  Buenos Aires, Argentina",
+            "www.educacionit.com  •  hola@educacionit.com  •  Buenos Aires, Argentina",
             font_size=16, color=GRAY_MID, bold=True, alignment=PP_ALIGN.CENTER)
 
 # ========================================
@@ -1053,6 +1053,6 @@ add_textbox(slide, Inches(1.5), Inches(6.3), Inches(10), Inches(0.5),
 # ========================================
 script_dir = os.path.dirname(os.path.abspath(__file__))
 repo_root = os.path.dirname(os.path.dirname(script_dir))
-pptx_path = os.path.join(repo_root, "docs", "assets", "presentations", "MGA_Tech_Consulting_Presentacion.pptx")
+pptx_path = os.path.join(repo_root, "docs", "assets", "presentations", "EducacionIT_Consulting_Presentacion.pptx")
 prs.save(pptx_path)
 print(f"Saved to {pptx_path}")

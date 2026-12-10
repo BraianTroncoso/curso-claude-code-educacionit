@@ -1,6 +1,6 @@
-# MGA web platform
+# EducacionIT web platform
 
-Monorepo para la presencia digital de MGA Tech Consulting y dos sitios de clientes. Las tres aplicaciones son exports estáticos de Next.js y comparten toolchain, lockfile y controles de calidad.
+Monorepo para la presencia digital de EducacionIT y dos sitios de clientes. Las tres aplicaciones son exports estáticos de Next.js y comparten toolchain, lockfile y controles de calidad.
 
 ## Inicio rápido
 

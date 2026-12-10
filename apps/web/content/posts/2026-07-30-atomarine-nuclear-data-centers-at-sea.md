@@ -96,4 +96,4 @@ La visión de Atomarine de desplazar la carga de cómputo masiva fuera de los ce
 
 Para organizaciones que buscan optimizar su infraestructura de datos a gran escala y evaluar la viabilidad de despliegues en infraestructura crítica, la complejidad técnica de estos sistemas requiere un enfoque riguroso y una consultoría experta en ingeniería de sistemas de alta disponibilidad.
 
-Para servicios de consultoría especializada en arquitectura de centros de datos, optimización de infraestructura de IA y sistemas de energía crítica, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para servicios de consultoría especializada en arquitectura de centros de datos, optimización de infraestructura de IA y sistemas de energía crítica, visite [https://www.educacionit.com](https://www.educacionit.com).

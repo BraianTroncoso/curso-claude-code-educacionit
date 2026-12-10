@@ -95,4 +95,4 @@ La rigurosidad en la gestión de flujos, la eficiencia en el almacenamiento geoe
 
 Para empresas que buscan implementar soluciones de ingeniería de datos a escala, arquitecturas de tiempo real y optimización de infraestructuras críticas, los servicios de consultoría técnica de alto nivel son indispensables para garantizar la resiliencia y el performance.
 
-Si desea profundizar en la implementación de estas arquitecturas o requiere asistencia técnica experta para sus proyectos de datos, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para conocer más sobre nuestros servicios de consultoría.
+Si desea profundizar en la implementación de estas arquitecturas o requiere asistencia técnica experta para sus proyectos de datos, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para conocer más sobre nuestros servicios de consultoría.

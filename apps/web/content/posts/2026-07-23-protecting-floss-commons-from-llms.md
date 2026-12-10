@@ -58,4 +58,4 @@ Si no establecemos estos mecanismos de control, corremos el riesgo de desincenti
 
 La automatización no debe suponer la mercantilización unilateral del conocimiento compartido. Como profesionales del sector, es nuestra responsabilidad técnica y ética implementar herramientas que aseguren que la inteligencia artificial se desarrolle como un complemento del esfuerzo humano, y no como un parásito que agota las fuentes de innovación que lo hicieron posible.
 
-Para consultoría estratégica en arquitectura de datos, gobernanza de modelos y optimización de infraestructuras críticas, visite [https://www.mgatc.com](https://www.mgatc.com) para obtener asesoramiento experto adaptado a los desafíos de la era de la inteligencia artificial.
+Para consultoría estratégica en arquitectura de datos, gobernanza de modelos y optimización de infraestructuras críticas, visite [https://www.educacionit.com](https://www.educacionit.com) para obtener asesoramiento experto adaptado a los desafíos de la era de la inteligencia artificial.

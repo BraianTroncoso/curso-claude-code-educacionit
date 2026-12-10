@@ -187,4 +187,4 @@ generator = retrain_model(generator, new_data)
 
 La optimización de contenido para agentes es un proceso multifacético que involucra preprocesamiento de texto, generación de texto, personalización de respuestas y evaluación continua. Implementar estas técnicas puede mejorar significativamente la eficiencia y efectividad de los agentes automatizados, mejorando la experiencia del usuario y la satisfacción general.
 
-Si necesitas ayuda para implementar estas soluciones o deseas más información, no dudes en visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría.
+Si necesitas ayuda para implementar estas soluciones o deseas más información, no dudes en visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría.

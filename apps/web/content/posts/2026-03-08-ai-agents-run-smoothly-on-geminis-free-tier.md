@@ -204,4 +204,4 @@ El pipeline de investigación, que incluye la recopilación de noticias y conten
 
 ### Conclusión
 
-La automatización con agentes AI ha permitido que mi agencia tecnológica funcione eficientemente con un costo mínimo. Al aprovechar el tier gratuito de Gemini 2.5 Flash y una arquitectura bien diseñada, he podido manejar tareas complejas de contenido, ventas, seguridad y operaciones. Si estás interesado en implementar una solución similar o necesitas asesoramiento en automatización y AI, no dudes en visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría.
+La automatización con agentes AI ha permitido que mi agencia tecnológica funcione eficientemente con un costo mínimo. Al aprovechar el tier gratuito de Gemini 2.5 Flash y una arquitectura bien diseñada, he podido manejar tareas complejas de contenido, ventas, seguridad y operaciones. Si estás interesado en implementar una solución similar o necesitas asesoramiento en automatización y AI, no dudes en visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría.

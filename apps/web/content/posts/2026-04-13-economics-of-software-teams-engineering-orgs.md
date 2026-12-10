@@ -88,4 +88,4 @@ La ceguera operativa en las organizaciones de software no es un problema de falt
 
 La ingeniería debe ser vista como una unidad de negocio donde el código es el activo y el costo de mantenimiento es el pasivo. Gestionar esta relación exige disciplina técnica, pero sobre todo, una mentalidad financiera enfocada en la eficiencia del capital.
 
-Para las organizaciones que buscan transformar su capacidad operativa y alinear sus equipos de ingeniería con el valor de negocio mediante una consultoría estratégica, los invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com). Especialistas en arquitectura de sistemas, escalabilidad y eficiencia operativa están a su disposición para auditar y optimizar su infraestructura técnica y financiera.
+Para las organizaciones que buscan transformar su capacidad operativa y alinear sus equipos de ingeniería con el valor de negocio mediante una consultoría estratégica, los invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com). Especialistas en arquitectura de sistemas, escalabilidad y eficiencia operativa están a su disposición para auditar y optimizar su infraestructura técnica y financiera.

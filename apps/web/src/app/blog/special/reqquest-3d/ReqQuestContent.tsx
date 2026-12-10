@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import ReqQuestModal from '@/components/cv/ReqQuestModal';
 
-const GAME_URL = 'https://mgobeaalcoba.github.io/ing_req_game.html';
+const GAME_URL = 'https://www.educacionit.com/ing_req_game.html';
 
 function Section({ icon: Icon, title, subtitle, children }: { icon: React.ElementType; title: string; subtitle: string; children: React.ReactNode }) {
   const ref = useRef(null);

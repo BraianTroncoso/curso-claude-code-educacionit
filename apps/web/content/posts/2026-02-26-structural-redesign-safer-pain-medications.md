@@ -44,4 +44,4 @@ Aunque prometedor, el rediseño debe superar múltiples etapas regulatorias y cl
 ## Conclusión
 El avance en el rediseño del fentanilo es un ejemplo claro de cómo la integración entre química, ingeniería de datos y ciencia de datos puede transformar la farmacología, generando medicamentos más seguros y eficaces.
 
-Para más asesoría en análisis avanzado de datos y proyectos de ingeniería de datos en farmacología y salud, visita https://mgobeaalcoba.github.io/consulting/.
+Para más asesoría en análisis avanzado de datos y proyectos de ingeniería de datos en farmacología y salud, visita https://www.educacionit.com/consulting/.

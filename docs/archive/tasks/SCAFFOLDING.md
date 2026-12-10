@@ -1,4 +1,4 @@
-# SCAFFOLDING - Mariano Gobea Alcoba's Interactive CV & Consulting Platform
+# SCAFFOLDING - EducacionIT's Interactive CV & Consulting Platform
 
 ## 📋 Project Summary
 
@@ -29,7 +29,7 @@ Una plataforma integral de CV interactivo y consultoría profesional desarrollad
 ## 🏗️ Project Structure (Actual - Febrero 2026)
 
 ```
-Mgobeaalcoba.github.io/
+www.educacionit.com/
 │
 ├── 📄 PÁGINAS HTML
 │   ├── index.html                 # Página principal CV (Portfolio) + Widget Dashboard

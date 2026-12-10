@@ -4,7 +4,7 @@
 - **Cliente:** El Portugués S.A. (Empresa de Logística y Distribución).
 - **Meta:** MVP de alto impacto visual alojado en GitHub Pages.
 - **Inspiración Visual:** [travelx.io](https://www.travelx.io/). Estética "Deep Dark", moderna y tecnológica.
-- **URL Destino:** `mgobeaalcoba.github.io/elportugues.html`
+- **URL Destino:** `www.educacionit.com/elportugues.html`
 
 ## 2. Tech Stack (Static-Only)
 - **Framework:** Next.js 14+ (App Router) con configuración de salida estática (`output: 'export'`).

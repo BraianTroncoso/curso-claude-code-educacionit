@@ -38,7 +38,7 @@ export default function PypiStatsPage({ lang }: { lang: Language }) {
         <ContextBackLink href={localizePath('/recursos/', lang)} label={t('Volver a recursos', 'Back to resources')} />
         <span className="signal-eyebrow">{t('Recursos · datos abiertos', 'Resources · open data')}</span>
         <h1>
-          {t('Paquetes de PyPI de MGA, ', 'MGA PyPI packages, ')}
+          {t('Paquetes de PyPI de EducacionIT, ', 'EducacionIT PyPI packages, ')}
           <em>{t('en números.', 'in numbers.')}</em>
         </h1>
         <p>

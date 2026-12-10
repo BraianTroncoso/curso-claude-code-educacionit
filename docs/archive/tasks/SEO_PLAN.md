@@ -1,4 +1,4 @@
-# Plan de Optimización SEO - Portfolio Mariano Gobea
+# Plan de Optimización SEO - Portfolio EducacionIT
 
 ## 📊 Estado Actual (Línea Base)
 
@@ -238,5 +238,5 @@
 ---
 
 **Última actualización:** Enero 2024  
-**Responsable:** Mariano Gobea  
+**Responsable:** EducacionIT  
 **Estado:** En progreso - Fase 1 

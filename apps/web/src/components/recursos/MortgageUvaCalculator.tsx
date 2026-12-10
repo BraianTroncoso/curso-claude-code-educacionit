@@ -928,7 +928,7 @@ export default function MortgageUvaCalculator() {
     <div className="mortgage-tool" onPointerDownCapture={trackDedicatedStart} onKeyDownCapture={trackDedicatedStart}>
       <header className="mortgage-tool__header">
         <div>
-          <span className="mortgage-kicker"><Home size={14} /> MGA / Hipotecarios UVA</span>
+          <span className="mortgage-kicker"><Home size={14} /> EducacionIT / Hipotecarios UVA</span>
           <h2>{t('Compará bancos con tus números.', 'Compare banks using your numbers.')}</h2>
           <p>{t(
             'Calculá la primera cuota, filtrá líneas compatibles y explorá escenarios futuros sin confundir una estimación con un pronóstico.',

@@ -7,10 +7,10 @@ import FloatingCTA from '@/components/shared/FloatingCTA';
 import ReportContent from './ReportContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
 
-const REPORT_URL = 'https://www.mgatc.com/blog/special/agentificacion/';
+const REPORT_URL = 'https://www.educacionit.com/blog/special/agentificacion/';
 
 export const metadata: Metadata = {
-  title: 'Agentificación: Cómo Preparar tu Código para Agentes de IA | MGA Tech',
+  title: 'Agentificación: Cómo Preparar tu Código para Agentes de IA | EducacionIT',
   description:
     'Investigación 2025–2026 sobre contexto, verificación y seguridad de agentes de IA, con el caso piloto real: 31 repositorios y directorios agentificados en una jornada. Gráficos interactivos, fuentes verificables y método de trabajo.',
   keywords: [
@@ -37,14 +37,14 @@ export const metadata: Metadata = {
     description:
       'Qué dice la evidencia 2025–2026 sobre contexto, verificación y seguridad de agentes, y el caso piloto: un ecosistema completo de 31 repositorios y directorios agentificado en una jornada.',
     url: REPORT_URL,
-    siteName: 'MGA Tech',
+    siteName: 'EducacionIT',
     locale: 'es_AR',
     alternateLocale: 'en_US',
     publishedTime: '2026-10-17T00:00:00Z',
-    authors: ['Mariano Gobea Alcoba'],
+    authors: ['EducacionIT'],
     images: [
       {
-        url: 'https://www.mgatc.com/images/logo.png',
+        url: 'https://www.educacionit.com/images/logo.png',
         width: 1200,
         height: 630,
         alt: 'Agentificación — Informe especial data-driven',
@@ -53,8 +53,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@MGobeaAlcoba',
-    creator: '@MGobeaAlcoba',
+    site: '@educacionit',
+    creator: '@educacionit',
     title: 'Agentificación — Cómo Preparar tu Código para Agentes de IA',
     description:
       'Investigación con fuentes 2025–2026, gráficos interactivos y un caso piloto real: 31 repositorios agentificados en una jornada.',
@@ -77,13 +77,13 @@ const articleSchema = {
   dateModified: '2026-10-17T00:00:00Z',
   author: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   publisher: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': REPORT_URL },
   inLanguage: ['es', 'en'],

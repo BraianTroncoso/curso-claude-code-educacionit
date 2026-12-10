@@ -82,4 +82,4 @@ El router está disponible bajo la licencia Elastic License 2.0. Esta decisión 
 
 El futuro del desarrollo de software no reside en el uso ciego del modelo más grande, sino en la orquestación inteligente de flotas de modelos. La construcción de proxies de enrutamiento es una evolución necesaria para los equipos de ingeniería de datos y software que buscan escalar sus capacidades de IA. La capacidad de discernir cuándo se requiere el "razonamiento profundo" frente a la "ejecución rápida" permite una optimización del costo total de propiedad (TCO) que impacta directamente en la viabilidad económica de implementar agentes de IA en la empresa.
 
-Para implementar soluciones de ingeniería de datos y orquestación de modelos de IA a escala, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría especializada.
+Para implementar soluciones de ingeniería de datos y orquestación de modelos de IA a escala, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría especializada.

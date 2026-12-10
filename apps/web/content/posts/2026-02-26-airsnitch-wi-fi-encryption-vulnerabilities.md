@@ -63,4 +63,4 @@ El ataque AirSnitch representa una seria amenaza para la seguridad Wi-Fi actual 
 
 Para empresas y profesionales que desean reforzar la seguridad de sus redes, la asesoría con expertos en ciberseguridad y redes es fundamental.
 
-Visita https://www.mgatc.com para servicios de consultoría especializada en seguridad y redes Wi-Fi.
+Visita https://www.educacionit.com para servicios de consultoría especializada en seguridad y redes Wi-Fi.

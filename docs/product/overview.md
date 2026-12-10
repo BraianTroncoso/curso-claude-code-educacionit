@@ -1,6 +1,6 @@
 # Product map
 
-- **MGA web**: consulting funnel, professional portfolio, technical blog and interactive resources.
+- **EducacionIT web**: consulting funnel, professional portfolio, technical blog and interactive resources.
 - **Neil**: multilingual product and commercial site for vehicle climate systems.
 - **El Portugués**: institutional logistics and distribution site.
 

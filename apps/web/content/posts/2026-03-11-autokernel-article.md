@@ -181,4 +181,4 @@ print("Best Kernel:", best_kernel)
 
 AutoKernel es una herramienta poderosa que simplifica y automatiza el proceso de optimización de kernels GPU. Al combinar técnicas de autoresearch y aprendizaje automático, AutoKernel es capaz de generar y optimizar kernels de manera eficiente, permitiendo a los desarrolladores concentrarse en otros aspectos de sus aplicaciones sin sacrificar el rendimiento.
 
-Si estás interesado en optimizar tus aplicaciones de GPU y quieres aprovechar las capacidades de AutoKernel, te invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría y soporte técnico.
+Si estás interesado en optimizar tus aplicaciones de GPU y quieres aprovechar las capacidades de AutoKernel, te invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría y soporte técnico.

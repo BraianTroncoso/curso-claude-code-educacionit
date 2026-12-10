@@ -1,19 +1,18 @@
 /* TEAM */
-MGA Tech Consulting
-Founder profile: https://www.mgatc.com/portfolio/
-Contact: hola [at] mgatc.com
-LinkedIn: https://www.linkedin.com/company/mga-tech-consulting
+EducacionIT
+Team profile: https://www.educacionit.com/portfolio/
+Contact: hola [at] educacionit.com
+LinkedIn: https://www.linkedin.com/company/educacionit
 Location: Buenos Aires, Argentina
 
 /* SITE */
-Primary site: https://www.mgatc.com
-Legacy redirect: https://mgobeaalcoba.github.io → www.mgatc.com
-Repository: https://github.com/Mgobeaalcoba/Mgobeaalcoba.github.io
-Professional email: hola@mgatc.com
+Primary site: https://www.educacionit.com
+Repository: https://github.com/BraianTroncoso/curso-claude-code-educacionit
+Professional email: hola@educacionit.com
 
 /* WHAT IS THIS */
-Monorepo containing the full digital presence of MGA Tech Consulting:
-- MGA Tech Consulting (consulting services + portfolio CV)
+Monorepo containing the full digital presence of EducacionIT:
+- EducacionIT (consulting services + portfolio CV)
 - Neil Climatizadores client site
 - El Portugués S.A. client site
 
@@ -59,13 +58,11 @@ Webhook Integration: n8n webhooks for all contact forms
 05 - Daily Content Digest: tech news summary via email
 
 /* CLIENT SITES */
-Neil Climatizadores: https://www.mgatc.com/neil-site/
-  Legacy: https://mgobeaalcoba.github.io/neil-site/ (redirects to mgatc.com)
-El Portugués S.A.: https://www.mgatc.com/elportugues-site/
-  Legacy: https://mgobeaalcoba.github.io/elportugues-site/ (redirects to mgatc.com)
+Neil Climatizadores: https://www.educacionit.com/neil-site/
+El Portugués S.A.: https://www.educacionit.com/elportugues-site/
 
 /* SITE STRUCTURE */
-/                   → MGA Tech Consulting (home)
+/                   → EducacionIT (home)
 /portfolio/         → Interactive CV & Portfolio
 /blog/              → "Data Engineering en las Trincheras" technical blog
 /recursos/          → Argentine financial tools (Ganancias, Dólar, Indicadores)
@@ -84,7 +81,7 @@ Automation: n8n
 Initial Release: 2024
 Migration to Next.js: 2026-01
 Migration to Cloudflare Pages: 2026-02
-Custom Domain: mgatc.com (acquired 2026-02)
+Custom Domain: educacionit.com (acquired 2026-02)
 Sites in monorepo: 3
 Pages (main site): 4 (Consulting, Portfolio, Blog, Recursos)
 Blog posts: 23+
@@ -103,10 +100,10 @@ Doctype: HTML5
 /* CONTACT FOR BUSINESS */
 Services: Process Automation, Business Intelligence, AI Implementation,
           Tech Mentoring, Team Courses, Tech Recruiting, Digital Transformation
-Consulting: https://www.mgatc.com
-Email: hola@mgatc.com
-WhatsApp: https://wa.me/5491127475569
-PayPal: https://paypal.me/marianogobea
+Consulting: https://www.educacionit.com
+Email: hola@educacionit.com
+WhatsApp: https://wa.me/5491100000000
+PayPal: https://paypal.me/educacionit
 Response Time: Within 24 hours
 
 

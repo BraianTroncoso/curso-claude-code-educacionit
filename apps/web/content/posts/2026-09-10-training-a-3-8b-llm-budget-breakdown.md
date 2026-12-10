@@ -77,4 +77,4 @@ Este caso de estudio demuestra que la barrera de entrada para el entrenamiento d
 
 La capacidad de entrenar un modelo 3.8B por menos de mil dólares cambia el paradigma de la IA personalizada. Ya no se trata de cuánto cómputo puedes comprar, sino de cuán eficiente es tu stack de software para procesar cada bit de información.
 
-Para proyectos que requieran optimización de infraestructura, diseño de arquitecturas de IA escalables o consultoría experta en la implementación de LLMs de alta eficiencia, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com). Contamos con la experiencia necesaria para llevar sus modelos de prototipos teóricos a implementaciones de producción costo-efectivas.
+Para proyectos que requieran optimización de infraestructura, diseño de arquitecturas de IA escalables o consultoría experta en la implementación de LLMs de alta eficiencia, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com). Contamos con la experiencia necesaria para llevar sus modelos de prototipos teóricos a implementaciones de producción costo-efectivas.

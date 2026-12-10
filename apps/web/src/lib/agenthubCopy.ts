@@ -3,21 +3,21 @@ import type { Language } from '@/contexts/LanguageContext';
 type Copy = Record<Language, string>;
 
 /** Public identifiers of the live demo: the agent only answers from the authorised domains. */
-export const AGENTHUB_URL = (process.env.NEXT_PUBLIC_AGENTHUB_URL?.trim() || 'https://agents.mgatc.com').replace(/\/$/, '');
+export const AGENTHUB_URL = (process.env.NEXT_PUBLIC_AGENTHUB_URL?.trim() || 'https://agents.educacionit.com').replace(/\/$/, '');
 export const AGENTHUB_AGENT_ID =
   process.env.NEXT_PUBLIC_AGENTHUB_AGENT_ID?.trim() || '61362cde-2ae1-403d-97a5-52011a7b7545';
 
-export const AGENTHUB_SIGNUP_URL = `${AGENTHUB_URL}/registro?utm_source=mgatc_web&utm_medium=cta&utm_campaign=aaas_demo`;
+export const AGENTHUB_SIGNUP_URL = `${AGENTHUB_URL}/registro?utm_source=educacionit_web&utm_medium=cta&utm_campaign=aaas_demo`;
 
 export const AGENTHUB_HERO = {
-  eyebrow: { es: 'MGA AgentHub', en: 'MGA AgentHub' } as Copy,
+  eyebrow: { es: 'EducacionIT AgentHub', en: 'EducacionIT AgentHub' } as Copy,
   title: { es: 'Mirá cómo se arma un agente de IA,', en: 'See how an AI agent is built,' } as Copy,
   emphasis: { es: 'y probalo en vivo.', en: 'and try it live.' } as Copy,
   subtitle: {
-    es: 'Te contamos paso a paso cómo configuramos el Asistente de MGA, el mismo que atiende en este sitio, con su conocimiento, su herramienta de cálculo y su base de datos. Al final de cada paso podés probar lo que se configuró.',
-    en: 'We walk you through how we configured the MGA Assistant, the same one that answers on this site, with its knowledge, its calculation tool and its database. After each step you can try what was configured.',
+    es: 'Te contamos paso a paso cómo configuramos el Asistente de EducacionIT, el mismo que atiende en este sitio, con su conocimiento, su herramienta de cálculo y su base de datos. Al final de cada paso podés probar lo que se configuró.',
+    en: 'We walk you through how we configured the EducacionIT Assistant, the same one that answers on this site, with its knowledge, its calculation tool and its database. After each step you can try what was configured.',
   } as Copy,
-  cta: { es: 'Probar el asistente de MGA', en: 'Try the MGA assistant' } as Copy,
+  cta: { es: 'Probar el asistente de EducacionIT', en: 'Try the EducacionIT assistant' } as Copy,
   ctaSub: { es: 'En vivo · sin registrarte', en: 'Live · no sign-up' } as Copy,
   tryCurrent: { es: 'Ver el asistente actual', en: 'See the current assistant' } as Copy,
   signup: { es: 'Crear una cuenta de prueba', en: 'Create a trial account' } as Copy,
@@ -73,12 +73,12 @@ export const AGENTHUB_STEPS: AgentStep[] = [
       en: 'An agent starts with a name, a role and a voice. We took the rules of the assistant we already had in n8n and moved them into the agent instructions, so they no longer depend on the browser.',
     },
     config: [
-      { label: { es: 'Nombre', en: 'Name' }, value: { es: 'Asistente de MGA', en: 'MGA Assistant' } },
-      { label: { es: 'Rol', en: 'Role' }, value: { es: 'Asistente técnico y comercial de MGA Tech Consulting', en: 'Technical and commercial assistant of MGA Tech Consulting' } },
+      { label: { es: 'Nombre', en: 'Name' }, value: { es: 'Asistente de EducacionIT', en: 'EducacionIT Assistant' } },
+      { label: { es: 'Rol', en: 'Role' }, value: { es: 'Asistente técnico y comercial de EducacionIT', en: 'Technical and commercial assistant of EducacionIT' } },
       { label: { es: 'Tono', en: 'Tone' }, value: { es: 'Profesional, técnico, claro y amable', en: 'Professional, technical, clear and friendly' } },
       { label: { es: 'Idioma', en: 'Language' }, value: { es: 'El de la persona que escribe', en: 'The one the person writes in' } },
     ],
-    prompt: { es: '¿Qué servicios ofrece MGA?', en: 'What services does MGA offer?' },
+    prompt: { es: '¿Qué servicios ofrece EducacionIT?', en: 'What services does EducacionIT offer?' },
   },
   {
     tab: { es: 'Reglas', en: 'Rules' },
@@ -116,7 +116,7 @@ export const AGENTHUB_STEPS: AgentStep[] = [
       en: 'Income tax math cannot be made up by a model. We turned it into a tool the agent calls with the data the person gave, and that is read-only.',
     },
     config: [
-      { label: { es: 'Servidor MCP', en: 'MCP server' }, value: { es: 'mga (interno)', en: 'mga (internal)' } },
+      { label: { es: 'Servidor MCP', en: 'MCP server' }, value: { es: 'educacionit (interno)', en: 'educacionit (internal)' } },
       { label: { es: 'Herramienta', en: 'Tool' }, value: { es: 'calcular_ganancias · solo lectura', en: 'calcular_ganancias · read-only' } },
       { label: { es: 'Quién calcula', en: 'Who computes' }, value: { es: 'La herramienta, con las escalas de enero-junio 2026', en: 'The tool, with the January-June 2026 brackets' } },
     ],
@@ -142,8 +142,8 @@ export const AGENTHUB_STEPS: AgentStep[] = [
     tab: { es: 'Apariencia', en: 'Look' },
     title: { es: 'Le damos la cara de la marca', en: 'We give it the brand look' },
     story: {
-      es: 'Elegimos los colores de MGA, un saludo corto y cuatro respuestas rápidas para empezar. Lo ubicamos abajo a la izquierda para que conviva con el asistente actual.',
-      en: 'We picked the MGA colors, a short greeting and four quick replies to get started. We placed it at the bottom left so it lives next to the current assistant.',
+      es: 'Elegimos los colores de EducacionIT, un saludo corto y cuatro respuestas rápidas para empezar. Lo ubicamos abajo a la izquierda para que conviva con el asistente actual.',
+      en: 'We picked the EducacionIT colors, a short greeting and four quick replies to get started. We placed it at the bottom left so it lives next to the current assistant.',
     },
     config: [
       { label: { es: 'Colores', en: 'Colors' }, value: { es: 'Cian #22d3ee sobre fondo oscuro #070b12', en: 'Cyan #22d3ee on dark #070b12' } },
@@ -165,10 +165,10 @@ export const AGENTHUB_STEPS: AgentStep[] = [
       en: 'We authorized the domains where it may answer and copied a one-line script. From any other site, the agent does not answer.',
     },
     config: [
-      { label: { es: 'Dominios', en: 'Domains' }, value: { es: 'www.mgatc.com, mgatc.com y las vistas previas', en: 'www.mgatc.com, mgatc.com and the previews' } },
+      { label: { es: 'Dominios', en: 'Domains' }, value: { es: 'www.educacionit.com, educacionit.com y las vistas previas', en: 'www.educacionit.com, educacionit.com and the previews' } },
       { label: { es: 'Peso del widget', en: 'Widget size' }, value: { es: '11,6 KB, aislado en Shadow DOM', en: '11.6 KB, isolated in Shadow DOM' } },
     ],
-    code: '<script src="https://agents.mgatc.com/widget/agent.js"\n        data-agent="<ID-DEL-AGENTE>" async></script>',
+    code: '<script src="https://agents.educacionit.com/widget/agent.js"\n        data-agent="<ID-DEL-AGENTE>" async></script>',
     prompt: { es: 'Hola, ¿qué podés hacer por mí?', en: 'Hi, what can you do for me?' },
   },
   {
@@ -204,7 +204,7 @@ export const AGENTHUB_MORE_TABS = [
 export const AGENTHUB_BUILD = {
   title: { es: 'Del flujo de n8n a componentes de la plataforma', en: 'From the n8n flow to platform components' } as Copy,
   from: { es: 'En n8n', en: 'In n8n' } as Copy,
-  to: { es: 'En MGA AgentHub', en: 'In MGA AgentHub' } as Copy,
+  to: { es: 'En EducacionIT AgentHub', en: 'In EducacionIT AgentHub' } as Copy,
   rows: [
     { from: { es: 'Prompt de sistema armado por el sitio', en: 'System prompt built by the site' }, to: { es: 'Identidad, tono e instrucciones del agente', en: 'Agent identity, tone and instructions' } },
     { from: { es: 'Rechazo de temas ajenos dentro del prompt', en: 'Off-topic refusal inside the prompt' }, to: { es: 'Reglas: temas prohibidos y mensaje de rechazo', en: 'Rules: forbidden topics and refusal message' } },

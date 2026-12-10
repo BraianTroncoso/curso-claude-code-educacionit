@@ -4,7 +4,7 @@ import { getIarFaq } from '@/components/recursos/IaRouterPage';
 import { absoluteUrl, buildLocalizedMetadata } from '@/lib/localizedMetadata';
 
 const PATH = '/recursos/ia-router/';
-const IMAGE = 'https://www.mgatc.com/images/ia-router/ia-router-header.png';
+const IMAGE = 'https://www.educacionit.com/images/ia-router/ia-router-header.png';
 
 const COPY = {
   es: {
@@ -72,9 +72,9 @@ export function iaRouterSchemas(lang: Language) {
       url,
       inLanguage: lang,
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
-      codeRepository: 'https://github.com/Mgobeaalcoba/ia-suscription-router',
+      codeRepository: 'https://github.com/BraianTroncoso/ia-suscription-router',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      author: { '@type': 'Organization', name: 'MGA Tech Consulting', url: 'https://www.mgatc.com' },
+      author: { '@type': 'Organization', name: 'EducacionIT', url: 'https://www.educacionit.com' },
       description: c.schemaDescription,
       image: IMAGE,
     },

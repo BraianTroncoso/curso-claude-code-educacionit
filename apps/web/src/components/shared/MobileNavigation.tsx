@@ -147,7 +147,7 @@ export default function MobileNavigation({
             <div className="mga-mobile-sheet__heading">
               <div>
                 <span className="mga-kicker">
-                  MGA / {es ? "Para explorar" : "Explore"}
+                  EducacionIT / {es ? "Para explorar" : "Explore"}
                 </span>
                 <h2 id="mga-mobile-explore-title">
                   {es ? "Ideas, herramientas y más." : "Ideas, tools and more."}

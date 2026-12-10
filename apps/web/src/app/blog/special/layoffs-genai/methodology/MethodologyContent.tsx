@@ -105,7 +105,7 @@ export default function MethodologyContent() {
           </p>
           <div className="flex flex-wrap justify-center gap-3 text-xs">
             <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-400">
-              {t('Autor: Mariano Gobea Alcoba', 'Author: Mariano Gobea Alcoba')}
+              {t('Autor: EducacionIT', 'Author: EducacionIT')}
             </span>
             <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-400">
               {t('Abril 2026', 'April 2026')}

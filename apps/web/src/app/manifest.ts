@@ -4,8 +4,8 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MGA Tech Consulting",
-    short_name: "MGA",
+    name: "EducacionIT",
+    short_name: "EducacionIT",
     description:
       "Agentes de IA, automatizaciones, software y datos. Ideas claras. Sistemas que funcionan.",
     start_url: "/",

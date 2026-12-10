@@ -49,4 +49,4 @@ Nano Banana 2 representa una tendencia clara hacia modelos de IA que no solo son
 
 La evolución hacia modelos más pequeños y rápidos no solo democratiza la generación visual, sino que abre puertas a innovaciones en tiempo real en aplicaciones móviles, dispositivos IoT y entornos con recursos limitados.
 
-Si deseas llevar estas tecnologías a tu proyecto o empresa y necesitas asesoría especializada en inteligencia artificial y soluciones de generación visual, visita https://www.mgatc.com y conecta con expertos que te apoyarán en tu camino tecnológico.
+Si deseas llevar estas tecnologías a tu proyecto o empresa y necesitas asesoría especializada en inteligencia artificial y soluciones de generación visual, visita https://www.educacionit.com y conecta con expertos que te apoyarán en tu camino tecnológico.

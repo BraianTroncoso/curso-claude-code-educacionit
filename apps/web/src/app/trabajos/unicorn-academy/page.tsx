@@ -7,7 +7,7 @@ import UnicornCaseStudy from '@/components/work/UnicornCaseStudy';
 export const metadata: Metadata = {
   title: 'Unicorn Academy · Trabajo en curso',
   description: 'Colaboración académica en curso con Unicorn Academy. El caso completo se publica al finalizar el trabajo.',
-  alternates: { canonical: 'https://www.mgatc.com/trabajos/unicorn-academy/' },
+  alternates: { canonical: 'https://www.educacionit.com/trabajos/unicorn-academy/' },
   robots: { index: false, follow: true },
 };
 

@@ -8,10 +8,10 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 export const metadata: Metadata = buildLocalizedMetadata({
   path: "/",
   locale: "es",
-  title: "MGA Tech Consulting | Agentes de IA, automatización y software",
+  title: "EducacionIT | Agentes de IA, automatización y software",
   description:
     "Agentes de IA, automatizaciones, desarrollo de software y datos para tu negocio. Un estudio independiente que conecta estrategia, diseño e implementación.",
-  openGraphTitle: "MGA Tech Consulting — Menos tareas. Más posibilidades.",
+  openGraphTitle: "EducacionIT — Menos tareas. Más posibilidades.",
   openGraphDescription:
     "Agentes de IA, automatizaciones y software a medida para que tu negocio dé el próximo paso. Explorá proyectos reales y contanos tu idea.",
 });

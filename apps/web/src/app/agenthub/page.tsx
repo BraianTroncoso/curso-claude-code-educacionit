@@ -8,20 +8,20 @@ import { buildLocalizedMetadata } from '@/lib/localizedMetadata';
 export const metadata: Metadata = buildLocalizedMetadata({
   path: '/agenthub/',
   locale: 'es',
-  title: 'MGA AgentHub | Agentes de IA conectados a tus datos',
-  description: 'Plataforma para crear, conectar e incrustar agentes de IA con costos de inferencia controlados. Probá en vivo el asistente de MGA reconstruido sobre la plataforma.',
+  title: 'EducacionIT AgentHub | Agentes de IA conectados a tus datos',
+  description: 'Plataforma para crear, conectar e incrustar agentes de IA con costos de inferencia controlados. Probá en vivo el asistente de EducacionIT reconstruido sobre la plataforma.',
   openGraphDescription: 'Probá en vivo un agente de IA con conocimiento, herramientas y reglas, y mirá cómo está armado.',
 });
 
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'MGA AgentHub',
+  name: 'EducacionIT AgentHub',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   description: 'Plataforma Agent-as-a-Service para crear, conectar a datos e incrustar agentes de IA en un sitio web.',
-  url: 'https://www.mgatc.com/agenthub/',
-  publisher: { '@type': 'Organization', name: 'MGA Tech Consulting', url: 'https://www.mgatc.com' },
+  url: 'https://www.educacionit.com/agenthub/',
+  publisher: { '@type': 'Organization', name: 'EducacionIT', url: 'https://www.educacionit.com' },
 };
 
 export default function AgentHubPage() {

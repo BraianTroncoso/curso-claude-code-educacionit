@@ -87,4 +87,4 @@ La estrategia "Decision-1" y el despliegue del modelo Qwen 9B marcan un hito en 
 
 Las empresas que deseen adoptar este nivel de especialización deben considerar una revisión integral de su infraestructura actual. La optimización de modelos para producción requiere un conocimiento profundo tanto de la capa de hardware como de los principios fundamentales de los Large Language Models.
 
-Para obtener asesoría experta en el diseño de infraestructuras de IA escalables, optimización de modelos de lenguaje y despliegues de baja latencia, visite [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría técnica de alto nivel.
+Para obtener asesoría experta en el diseño de infraestructuras de IA escalables, optimización de modelos de lenguaje y despliegues de baja latencia, visite [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría técnica de alto nivel.

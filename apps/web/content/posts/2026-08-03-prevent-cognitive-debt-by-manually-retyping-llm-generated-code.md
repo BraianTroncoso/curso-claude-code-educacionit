@@ -83,4 +83,4 @@ La reescritura manual no es una regresión tecnológica; es un mecanismo de cont
 
 La adopción de herramientas de IA debe ser balanceada con una disciplina rigurosa. Solo mediante el escrutinio consciente y la reconstrucción manual podemos asegurar que la arquitectura de nuestros sistemas permanezca bajo nuestro control intelectual y no supeditada a las alucinaciones o ineficiencias de los modelos generativos.
 
-Si su organización requiere asesoramiento experto para implementar flujos de trabajo de ingeniería de datos resilientes y optimizar sus procesos de desarrollo bajo estándares de alta calidad, le invitamos a contactarnos. Para servicios de consultoría, visite [https://www.mgatc.com](https://www.mgatc.com).
+Si su organización requiere asesoramiento experto para implementar flujos de trabajo de ingeniería de datos resilientes y optimizar sus procesos de desarrollo bajo estándares de alta calidad, le invitamos a contactarnos. Para servicios de consultoría, visite [https://www.educacionit.com](https://www.educacionit.com).

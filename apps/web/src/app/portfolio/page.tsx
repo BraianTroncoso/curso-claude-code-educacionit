@@ -11,29 +11,23 @@ import Terminal from '@/components/cv/Terminal';
 import { getCareerExperienceYears } from '@/lib/experience';
 import JsonLd from '@/components/shared/JsonLd';
 
-const SITE_URL = 'https://www.mgatc.com';
+const SITE_URL = 'https://www.educacionit.com';
 const PAGE_URL = `${SITE_URL}/portfolio/`;
 
 const personSchema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Mariano Gobea Alcoba",
-  jobTitle: "Data & Analytics Technical Leader",
+  "@type": "Organization",
+  name: "EducacionIT",
   description:
-    `Data & Analytics Technical Leader con más de ${getCareerExperienceYears()} años de experiencia en Mercado Libre desde mayo de 2019. Experto en BigQuery, Python, Machine Learning, IA y Business Intelligence. Consultor de automatización para PyMEs en Argentina.`,
+    `Instituto de formación en tecnología con más de ${getCareerExperienceYears()} años de experiencia aplicada en Data & Analytics, Automatización e IA. Experto en BigQuery, Python, Machine Learning, IA y Business Intelligence. Consultoría de automatización para PyMEs en Argentina.`,
   url: SITE_URL,
   image: `${SITE_URL}/images/profile.png`,
-  email: "mgobeaalcoba@gmail.com",
+  email: "info@educacionit.com",
   sameAs: [
-    "https://linkedin.com/in/mgobeaalcoba",
-    "https://github.com/Mgobeaalcoba",
-    "https://twitter.com/MGobeaAlcoba",
+    "https://www.linkedin.com/company/educacionit",
+    "https://github.com/BraianTroncoso",
+    "https://twitter.com/educacionit",
   ],
-  worksFor: {
-    "@type": "Organization",
-    name: "Mercado Libre",
-    url: "https://mercadolibre.com",
-  },
   knowsAbout: [
     "Data Engineering",
     "BigQuery",
@@ -48,33 +42,28 @@ const personSchema = {
     "automatización de procesos",
     "consultoría tecnológica",
   ],
-  hasOccupation: {
-    "@type": "Occupation",
-    name: "Data & Analytics Technical Leader",
-    occupationLocation: {
-      "@type": "Country",
-      name: "Argentina",
-    },
-  },
   address: {
     "@type": "PostalAddress",
     addressLocality: "Buenos Aires",
     addressCountry: "AR",
   },
-  nationality: "Argentine",
+  areaServed: {
+    "@type": "Country",
+    name: "Argentina",
+  },
 };
 
 export const metadata: Metadata = {
-  title: { absolute: 'Portfolio & CV | Mariano Gobea Alcoba - Data & Analytics Leader' },
+  title: { absolute: 'Portfolio & CV | EducacionIT - Data & Analytics Leader' },
   description:
-    `Portfolio profesional de Mariano Gobea Alcoba. Data & Analytics Technical Leader con ${getCareerExperienceYears()}+ años en Mercado Libre desde mayo de 2019. Experto en BigQuery, Python, ML, IA y Business Intelligence.`,
+    `Portfolio profesional de EducacionIT. ${getCareerExperienceYears()}+ años de experiencia aplicada en Data & Analytics, Automatización e IA. Expertos en BigQuery, Python, ML, IA y Business Intelligence.`,
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'Portfolio & CV | Mariano Gobea Alcoba',
+    title: 'Portfolio & CV | EducacionIT',
     description:
-      `Data & Analytics Technical Leader con ${getCareerExperienceYears()}+ años en Mercado Libre desde mayo de 2019. Experto en BigQuery, Python, ML e IA.`,
+      `${getCareerExperienceYears()}+ años de experiencia aplicada en Data & Analytics, Automatización e IA. Expertos en BigQuery, Python, ML e IA.`,
     url: PAGE_URL,
   },
 };

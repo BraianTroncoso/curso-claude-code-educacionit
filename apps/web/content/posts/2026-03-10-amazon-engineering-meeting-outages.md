@@ -90,4 +90,4 @@ Tras la reunión, Amazon comenzó a implementar las soluciones acordadas de mane
 
 Las interrupciones relacionadas con la IA en Amazon han destacado la importancia de una gestión rigurosa y proactiva de los sistemas de inteligencia artificial. A través de la identificación de causas raíz, la implementación de soluciones efectivas, y la mejora continua de la resiliencia y la seguridad, Amazon está tomando pasos significativos para prevenir futuras interrupciones y garantizar la confiabilidad de sus servicios.
 
-Si necesitas asesoramiento experto en la gestión y optimización de sistemas de IA, te invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría.
+Si necesitas asesoramiento experto en la gestión y optimización de sistemas de IA, te invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría.

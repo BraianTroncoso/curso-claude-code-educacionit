@@ -94,4 +94,4 @@ En escenarios donde la precisión, la seguridad y la escalabilidad son innegocia
 
 Para organizaciones que buscan transformar procesos tradicionales mediante la integración vertical de software y manufactura, es fundamental contar con una hoja de ruta técnica sólida que contemple desde la ingesta de datos de dispositivos IoT hasta la automatización de flujos de trabajo críticos regulados.
 
-Para servicios de consultoría especializada en ingeniería de datos, arquitectura de sistemas críticos y despliegue de infraestructuras para IA, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para servicios de consultoría especializada en ingeniería de datos, arquitectura de sistemas críticos y despliegue de infraestructuras para IA, visite [https://www.educacionit.com](https://www.educacionit.com).

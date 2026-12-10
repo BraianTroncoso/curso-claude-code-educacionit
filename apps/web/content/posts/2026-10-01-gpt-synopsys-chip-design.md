@@ -73,4 +73,4 @@ El despliegue de GPT-Synopsys marca el fin de la era donde la IA era una herrami
 
 La complejidad intrínseca de los sistemas actuales requiere una gestión de datos más inteligente y herramientas que entiendan el contexto del diseño en lugar de solo procesar reglas booleanas. La integración profunda entre modelos de lenguaje avanzados y motores EDA está redefiniendo los límites de lo que es posible en el silicio.
 
-Para asesoría experta en la implementación de infraestructuras de datos para IA y optimización de flujos de trabajo de ingeniería a gran escala, invitamos a los líderes tecnológicos a visitar [https://www.mgatc.com](https://www.mgatc.com) para conocer nuestros servicios de consultoría especializada.
+Para asesoría experta en la implementación de infraestructuras de datos para IA y optimización de flujos de trabajo de ingeniería a gran escala, invitamos a los líderes tecnológicos a visitar [https://www.educacionit.com](https://www.educacionit.com) para conocer nuestros servicios de consultoría especializada.

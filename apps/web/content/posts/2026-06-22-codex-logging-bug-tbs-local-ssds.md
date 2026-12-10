@@ -80,4 +80,4 @@ Los pasos correctos para cualquier arquitectura de IA robusta incluyen:
 
 La gestión eficiente de los datos, tanto en términos de procesamiento de modelos como de telemetría, es el diferenciador entre un sistema capaz de escalar a nivel global y uno que colapsa ante su propia verbosidad.
 
-Para profundizar en la implementación de arquitecturas de IA altamente escalables y auditorías de infraestructura, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría especializada.
+Para profundizar en la implementación de arquitecturas de IA altamente escalables y auditorías de infraestructura, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría especializada.

@@ -81,4 +81,4 @@ Para entornos corporativos, es fundamental encapsular la inferencia dentro de un
 
 En conclusión, DeepSeek V4.1 Flash 1017 (Max) representa una optimización quirúrgica de la arquitectura de LLMs modernos. Su enfoque en el enrutamiento inteligente de expertos y la compresión de la atención permite niveles de rendimiento que anteriormente requerían clústeres de cómputo significativamente más costosos. La ingeniería de sistemas detrás de este modelo es un testimonio de cómo la eficiencia algorítmica continúa superando el despliegue de fuerza bruta computacional.
 
-Para servicios de consultoría estratégica y optimización de infraestructura de IA a escala, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com).
+Para servicios de consultoría estratégica y optimización de infraestructura de IA a escala, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com).

@@ -7,10 +7,10 @@ import FloatingCTA from '@/components/shared/FloatingCTA';
 import FunnelReportContent from './FunnelReportContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
 
-const REPORT_URL = 'https://www.mgatc.com/blog/special/funnel-hipotecario-bna/';
+const REPORT_URL = 'https://www.educacionit.com/blog/special/funnel-hipotecario-bna/';
 
 export const metadata: Metadata = {
-  title: 'Funnel de Acceso al Crédito Hipotecario — Banco Nación Argentina 2025 | MGA Tech',
+  title: 'Funnel de Acceso al Crédito Hipotecario — Banco Nación Argentina 2025 | EducacionIT',
   description:
     'Análisis data-driven del funnel de acceso al crédito hipotecario del Banco Nación Argentina. De 3.2M de familias con necesidad habitacional a ~33.700 créditos otorgados. Barreras, conversión y datos verificables.',
   keywords: [
@@ -34,14 +34,14 @@ export const metadata: Metadata = {
     description:
       'De 3.2M de familias con déficit habitacional a ~33.700 créditos otorgados. Análisis completo del funnel, barreras y datos verificables del Banco Nación.',
     url: REPORT_URL,
-    siteName: 'MGA Tech',
+    siteName: 'EducacionIT',
     locale: 'es_AR',
     alternateLocale: 'en_US',
     publishedTime: '2026-04-13T00:00:00Z',
-    authors: ['Mariano Gobea Alcoba'],
+    authors: ['EducacionIT'],
     images: [
       {
-        url: 'https://www.mgatc.com/images/logo.png',
+        url: 'https://www.educacionit.com/images/logo.png',
         width: 1200,
         height: 630,
         alt: 'Funnel Hipotecario BNA — Data-Driven Report',
@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@MGobeaAlcoba',
-    creator: '@MGobeaAlcoba',
+    site: '@educacionit',
+    creator: '@educacionit',
     title: 'Funnel Hipotecario BNA — Argentina 2025',
     description:
       'De 3.2M de familias a ~33.700 créditos. Análisis data-driven del acceso al crédito hipotecario en Argentina.',
@@ -74,13 +74,13 @@ const articleSchema = {
   dateModified: '2026-04-13T00:00:00Z',
   author: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   publisher: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': REPORT_URL },
   inLanguage: ['es', 'en'],

@@ -1,4 +1,4 @@
-# Competidores latinoamericanos de MGA
+# Competidores latinoamericanos de EducacionIT
 
 Consulta: 7 de noviembre de 2026. Investigación de fuentes primarias mediante lectura web de páginas públicas. Se verificaron textos, enlaces, jerarquías y controles expuestos; **no se inspeccionaron capturas ni se ejecutaron interacciones**, por lo que no se atribuyen colores, tipografías, animaciones ni resultados de usabilidad. Las métricas publicadas por empresas son declaraciones propias, no auditorías independientes.
 
@@ -6,7 +6,7 @@ Consulta: 7 de noviembre de 2026. Investigación de fuentes primarias mediante l
 
 ### Takeaway
 
-Las consultoras de desarrollo ordenan la propuesta alrededor de responsabilidad técnica y producción; la plataforma de agentes organiza sus capacidades por canal y necesidad de negocio. Para MGA resulta más útil una arquitectura corta de capacidades y casos que reproducir el catálogo de una empresa grande.
+Las consultoras de desarrollo ordenan la propuesta alrededor de responsabilidad técnica y producción; la plataforma de agentes organiza sus capacidades por canal y necesidad de negocio. Para EducacionIT resulta más útil una arquitectura corta de capacidades y casos que reproducir el catálogo de una empresa grande.
 
 ### Cited Findings
 
@@ -18,7 +18,7 @@ Las consultoras de desarrollo ordenan la propuesta alrededor de responsabilidad 
 
 ### Inferences
 
-- Propuesta para MGA: cuatro capacidades comprensibles —agentes, automatización, desarrollo y datos—, cada una con un problema de negocio y ejemplos. El detalle técnico debería quedar en niveles posteriores.
+- Propuesta para EducacionIT: cuatro capacidades comprensibles —agentes, automatización, desarrollo y datos—, cada una con un problema de negocio y ejemplos. El detalle técnico debería quedar en niveles posteriores.
 - Una navegación de cinco destinos como Soluciones, Proyectos, Método, Recursos y Contacto permite conservar la amplitud del sitio sin exigir al visitante descifrar productos internos.
 - Conviene separar los accesos comerciales de blog, utilidades y portfolio personal mediante jerarquía visual, manteniéndolos localizables.
 
@@ -43,15 +43,15 @@ Los ejemplos más útiles conectan la oferta con entregables, casos y una siguie
 
 ### Inferences
 
-- Usar en MGA un CTA principal consistente, por ejemplo «Hablemos de tu proyecto», y otro orientado a evidencia, «Explorar proyectos».
-- Mostrar tres casos reales con problema, intervención y enlace al trabajo. Incluir cifras solo si existe respaldo y contexto; los logos de empleadores o herramientas no deben confundirse con clientes de MGA.
+- Usar en EducacionIT un CTA principal consistente, por ejemplo «Hablemos de tu proyecto», y otro orientado a evidencia, «Explorar proyectos».
+- Mostrar tres casos reales con problema, intervención y enlace al trabajo. Incluir cifras solo si existe respaldo y contexto; los logos de empleadores o herramientas no deben confundirse con clientes de EducacionIT.
 - Una microdemostración de flujo puede explicar agentes mejor que un gráfico abstracto. Debe rotularse como ejemplo ilustrativo y no fingir actividad real o resultados de un cliente.
 
 ### Gaps
 
 - No hay datos públicos de conversión que permitan afirmar que un CTA, formulario o estilo supera a otro.
 
-## ¿Dónde puede diferenciarse una consultora boutique como MGA?
+## ¿Dónde puede diferenciarse una consultora boutique como EducacionIT?
 
 ### Takeaway
 
@@ -60,15 +60,15 @@ La cercanía del fundador necesita combinarse con foco, alcance claro y pruebas:
 ### Cited Findings
 
 - Rather Labs ya presenta atención directa de su cofundador y publica modalidades de contratación; por tanto, «trato con el fundador» por sí solo no constituye una exclusividad. [AI Development](https://ratherlabs.com/services/ai-development), [Portada](https://ratherlabs.com/).
-- Botmaker concentra su producto en agentes conectados a canales y sistemas, incluyendo una modalidad de proyectos ad hoc; no sería riguroso diferenciar MGA afirmando que la plataforma nunca personaliza o integra. [AI Agents](https://botmaker.com/en/platform/ai-agents/).
+- Botmaker concentra su producto en agentes conectados a canales y sistemas, incluyendo una modalidad de proyectos ad hoc; no sería riguroso diferenciar EducacionIT afirmando que la plataforma nunca personaliza o integra. [AI Agents](https://botmaker.com/en/platform/ai-agents/).
 - NaNLABS enfatiza método compartido y fortalecimiento del equipo junto al software; método y transferencia de conocimiento tampoco son atributos exclusivos. [Portada](https://www.nan-labs.com/).
 
 ### Inferences
 
 - Posicionamiento propuesto: diseño e implementación de agentes, automatizaciones y software para resolver cuellos de botella concretos, con interlocución técnica directa y entregas que el cliente puede entender y mantener.
-- Dar protagonismo al diagnóstico, primera implementación delimitada y evolución posterior, siempre que coincida con la oferta comercial real de MGA.
+- Dar protagonismo al diagnóstico, primera implementación delimitada y evolución posterior, siempre que coincida con la oferta comercial real de EducacionIT.
 - Mantener la paleta y cambiar composición, tipografía y ritmo puede aportar identidad sin perder reconocimiento: títulos editoriales grandes, espacio suficiente, módulos de proyectos más visuales y menos elementos compitiendo por la atención. Esta es una propuesta de diseño, no una conclusión de inspección visual de los sitios investigados.
 
 ### Gaps
 
-- Antes de convertir estas propuestas en promesas públicas debe confirmarse qué plazos, soporte, propiedad y modalidades ofrece MGA realmente.
+- Antes de convertir estas propuestas en promesas públicas debe confirmarse qué plazos, soporte, propiedad y modalidades ofrece EducacionIT realmente.

@@ -82,4 +82,4 @@ Kev representa un cambio de paradigma hacia la especialización atómica en la i
 
 Para las organizaciones que buscan implementar modelos de decisión personalizados, la arquitectura propuesta ofrece un camino eficiente, escalable y con un costo de mantenimiento predecible. La adopción de estas técnicas es el siguiente paso lógico para equipos de ingeniería que requieren reducir su dependencia de modelos propietarios de uso general.
 
-Si su organización requiere asesoría especializada en la arquitectura, entrenamiento y despliegue de modelos de lenguaje eficientes para entornos de producción, le invitamos a visitar https://www.mgatc.com para conocer nuestros servicios de consultoría técnica avanzada.
+Si su organización requiere asesoría especializada en la arquitectura, entrenamiento y despliegue de modelos de lenguaje eficientes para entornos de producción, le invitamos a visitar https://www.educacionit.com para conocer nuestros servicios de consultoría técnica avanzada.

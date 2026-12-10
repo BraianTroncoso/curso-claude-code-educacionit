@@ -75,4 +75,4 @@ El éxito en la implementación de soluciones de IA a nivel empresarial depende 
 
 Si su organización requiere una auditoría técnica profunda de sus sistemas de IA, la optimización de flujos de datos o el diseño de arquitecturas robustas que minimicen los riesgos derivados de la mala interpretación del comportamiento del modelo, estamos a su disposición.
 
-Para servicios de consultoría técnica de alto nivel, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para servicios de consultoría técnica de alto nivel, visite [https://www.educacionit.com](https://www.educacionit.com).

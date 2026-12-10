@@ -6,8 +6,8 @@ import VideoLibrary from '@/components/blog/VideoLibrary';
 
 export const metadata: Metadata = {
   title: 'Videoteca | Masterclasses de Data, IA y Automatización',
-  description: 'Todas las masterclasses, demostraciones y conversaciones técnicas de Mariano Gobea Alcoba.',
-  alternates: { canonical: 'https://www.mgatc.com/blog/videos/' },
+  description: 'Todas las masterclasses, demostraciones y conversaciones técnicas de EducacionIT.',
+  alternates: { canonical: 'https://www.educacionit.com/blog/videos/' },
 };
 
 export default function VideosPage() {

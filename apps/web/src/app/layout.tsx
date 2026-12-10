@@ -21,22 +21,22 @@ import "./studio-mobile.css";
 import { getCareerExperienceYears } from "@/lib/experience";
 
 const GA_ID = "G-DG0SLT5RY3";
-const SITE_URL = "https://www.mgatc.com";
+const SITE_URL = "https://www.educacionit.com";
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "MGA Tech Consulting",
+  name: "EducacionIT",
   url: SITE_URL,
-  sameAs: ["https://www.linkedin.com/company/mga-tech-consulting"],
+  sameAs: ["https://www.linkedin.com/company/educacionit"],
   logo: `${SITE_URL}/images/favicon-192.png`,
   description: `Estudio de tecnología aplicada: agentes de IA, automatización, software y datos. Más de ${getCareerExperienceYears()} años de experiencia en Data & Analytics.`,
   "@id": `${SITE_URL}/#organization`,
-  email: "hola@mgatc.com",
+  email: "hola@educacionit.com",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
-    email: "hola@mgatc.com",
+    email: "hola@educacionit.com",
     availableLanguage: ["es", "en"],
     areaServed: ["AR", "LATAM"],
   },
@@ -46,11 +46,6 @@ const organizationSchema = {
     addressCountry: "AR",
   },
   areaServed: { "@type": "Country", name: "Argentina" },
-  founder: {
-    "@type": "Person",
-    name: "Mariano Gobea Alcoba",
-    url: `${SITE_URL}/portfolio/`,
-  },
   knowsAbout: [
     "automatización de procesos",
     "inteligencia artificial aplicada",
@@ -63,28 +58,28 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "MGA Tech Consulting",
+  name: "EducacionIT",
   url: SITE_URL,
   description:
     "Agentes de IA, automatización, software y datos. Proyectos, ideas y herramientas abiertas.",
   publisher: {
     "@type": "Organization",
-    name: "MGA Tech Consulting",
+    name: "EducacionIT",
   },
   inLanguage: ["es", "en"],
 };
 
 export const metadata: Metadata = {
-  applicationName: "MGA Tech Consulting",
+  applicationName: "EducacionIT",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "MGA",
+    title: "EducacionIT",
   },
   title: {
-    default: "MGA Tech Consulting | Agentes de IA, automatización y software",
-    template: "%s | MGA Tech Consulting",
+    default: "EducacionIT | Agentes de IA, automatización y software",
+    template: "%s | EducacionIT",
   },
   description: `Agentes de IA, automatizaciones, software y datos para tu negocio. Proyectos, ideas y herramientas abiertas con más de ${getCareerExperienceYears()} años de experiencia en Data & Analytics.`,
   keywords: [
@@ -97,31 +92,31 @@ export const metadata: Metadata = {
     "data engineer",
     "buenos aires",
   ],
-  authors: [{ name: "MGA Tech Consulting", url: SITE_URL }],
-  creator: "MGA Tech Consulting",
+  authors: [{ name: "EducacionIT", url: SITE_URL }],
+  creator: "EducacionIT",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
     type: "website",
     locale: "es_AR",
-    url: "https://www.mgatc.com",
-    siteName: "MGA Tech Consulting",
-    title: "MGA Tech Consulting | Agentes de IA, automatización y software",
+    url: "https://www.educacionit.com",
+    siteName: "EducacionIT",
+    title: "EducacionIT | Agentes de IA, automatización y software",
     description:
       "Agentes de IA, automatización, software y datos. Proyectos, ideas y herramientas abiertas.",
     images: [
       {
-        url: "https://www.mgatc.com/og.png",
+        url: "https://www.educacionit.com/og.png",
         width: 1200,
         height: 630,
-        alt: "MGA Tech Consulting — Menos tareas. Más posibilidades.",
+        alt: "EducacionIT — Menos tareas. Más posibilidades.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["https://www.mgatc.com/og.png"],
+    images: ["https://www.educacionit.com/og.png"],
   },
   icons: {
     apple: "/images/favicon-192.png",
@@ -154,7 +149,7 @@ export default function RootLayout({
         {/* Domain redirect — raw <script> in <head> so it fires before any React code */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){if(window.location.hostname!=='mgobeaalcoba.github.io')return;var p=window.location.pathname,s=window.location.search,t;if(p==='/'||p===''||p==='/index.html')t='/portfolio/';else if(/^\\/consulting(\\/|$|\\?)/.test(p))t='/';else t=p;window.location.replace('https://www.mgatc.com'+t+s);})();`,
+            __html: `(function(){if(window.location.hostname!=='www.educacionit.com')return;var p=window.location.pathname,s=window.location.search,t;if(p==='/'||p===''||p==='/index.html')t='/portfolio/';else if(/^\\/consulting(\\/|$|\\?)/.test(p))t='/';else t=p;window.location.replace('https://www.educacionit.com'+t+s);})();`,
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var s=localStorage.getItem('theme');var l=s==='light'||(s!=='dark'&&s!=='terminal'&&window.matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.classList.add(l?'light':'dark');if(l)document.documentElement.classList.add('light-mode')}catch(e){}})();` }} />

@@ -1,10 +1,10 @@
-# ADR 0005: Studio across the MGA site and softer themes
+# ADR 0005: Studio across the EducacionIT site and softer themes
 
 Date: 2026-11-07. Status: implemented locally; publication pending.
 
 ## Context
 
-After reviewing the first rebrand, the owner identified that the internal pages still retained their earlier structures and that the light appearance was too bright. The owner approved extending the redesign across MGA and refining both palettes. This updates the palette and internal-page scope of [ADR 0004](0004-studio-rebrand.md).
+After reviewing the first rebrand, the owner identified that the internal pages still retained their earlier structures and that the light appearance was too bright. The owner approved extending the redesign across EducacionIT and refining both palettes. This updates the palette and internal-page scope of [ADR 0004](0004-studio-rebrand.md).
 
 ## Decision
 
@@ -18,6 +18,6 @@ After reviewing the first rebrand, the owner identified that the internal pages 
 
 ## Consequences
 
-New layouts and color tokens cover every authored MGA Next.js route family, including localized equivalents that reuse the components. This is not a manual audit of every generated article. [Coverage and maintenance](../product/studio-design-system.md) records the boundaries and verification approach.
+New layouts and color tokens cover every authored EducacionIT Next.js route family, including localized equivalents that reuse the components. This is not a manual audit of every generated article. [Coverage and maintenance](../product/studio-design-system.md) records the boundaries and verification approach.
 
 The palette expresses visual judgment approved by the owner; it does not establish conversion improvements or medical claims about eye strain. Primary text, secondary text and primary buttons meet a calculated 4.5:1 contrast on their intended surfaces. Categorical chart colors are supplementary to labels and data tables.

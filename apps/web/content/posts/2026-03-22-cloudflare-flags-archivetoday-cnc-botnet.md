@@ -182,4 +182,4 @@ El incidente de `archive.today` y su clasificación como infraestructura C&C/Bot
 
 Desde una perspectiva de ingeniería de datos e IA, el caso ilustra la madurez y la necesidad crítica de sistemas que puedan procesar y analizar volúmenes masivos de telemetría de red para identificar patrones de comportamiento malicioso. Sin embargo, también subraya los desafíos inherentes a la detección automatizada, como la posibilidad de falsos positivos y la dificultad de diferenciar el uso intencional del abuso por terceros. La resiliencia en la infraestructura moderna requiere una comprensión profunda de estas dinámicas y la adopción de estrategias defensivas multicapa.
 
-Para servicios de consultoría avanzada en ingeniería de datos, inteligencia artificial, arquitectura de sistemas en la nube y estrategias de ciberseguridad, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com).
+Para servicios de consultoría avanzada en ingeniería de datos, inteligencia artificial, arquitectura de sistemas en la nube y estrategias de ciberseguridad, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com).

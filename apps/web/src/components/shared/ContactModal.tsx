@@ -8,12 +8,12 @@ import { events } from "@/lib/gtag";
 
 export const CONTACT_MODAL_EVENT = "open-contact-modal";
 
-const CONTACT_EMAIL = "hola@mgatc.com";
+const CONTACT_EMAIL = "hola@educacionit.com";
 const CONTACT_PHONE_E164 = "5491127475569"; // wa.me format (no +)
 const CONTACT_PHONE_DISPLAY = "+54 9 11 2747 5569";
 
 const WEBHOOK_URL =
-  "https://mgobeaalcoba.app.n8n.cloud/webhook/contacto-webhook";
+  "https://educacionit.app.n8n.cloud/webhook/contacto-webhook";
 
 type Channel = "whatsapp" | "email";
 
@@ -188,8 +188,8 @@ export default function ContactModal() {
     events.contactChannelSelect("whatsapp", source);
     await postToWebhook("whatsapp");
     const greeting = form.name.trim()
-      ? `Hola equipo de MGA, soy ${form.name.trim()}.`
-      : "Hola equipo de MGA,";
+      ? `Hola equipo de EducacionIT, soy ${form.name.trim()}.`
+      : "Hola equipo de EducacionIT,";
     const text = encodeURIComponent(`${greeting} ${form.message.trim()}`);
     const url = `https://wa.me/${CONTACT_PHONE_E164}?text=${text}`;
     window.open(url, "_blank", "noopener,noreferrer");
@@ -213,7 +213,7 @@ export default function ContactModal() {
     events.contactChannelSelect("email", source);
     await postToWebhook("email");
     const subject = encodeURIComponent(
-      lang === "es" ? "Contacto desde mgatc.com" : "Contact from mgatc.com"
+      lang === "es" ? "Contacto desde educacionit.com" : "Contact from educacionit.com"
     );
     const bodyLines = [
       form.name.trim()

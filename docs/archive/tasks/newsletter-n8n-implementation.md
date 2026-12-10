@@ -9,7 +9,7 @@
 
 ### Webhook Endpoint Configurado:
 ```
-https://mgobeaalcoba.app.n8n.cloud/webhook-test/recibir-email
+https://educacionit.app.n8n.cloud/webhook-test/recibir-email
 ```
 
 ### Método: POST
@@ -105,7 +105,7 @@ form.submit();
 **AHORA (n8n)**:
 ```javascript
 this.webhookConfig = {
-  endpoint: 'https://mgobeaalcoba.app.n8n.cloud/webhook-test/recibir-email',
+  endpoint: 'https://educacionit.app.n8n.cloud/webhook-test/recibir-email',
   timeout: 10000
 };
 

@@ -209,4 +209,4 @@ except Exception as e:
 
 La Openrouter Fusion API representa un avance significativo en la forma en que las organizaciones pueden aprovechar el poder de los Modelos de Lenguaje Grandes. Al proporcionar una capa de abstracción, orquestación y optimización, simplifica la integración de múltiples LLMs, permite la construcción de aplicaciones más sofisticadas y resilientes, y facilita la gestión eficiente de costos y rendimiento. A medida que el panorama de los LLMs continúa evolucionando, herramientas como Fusion API serán cada vez más indispensables para desbloquear su potencial completo en el mundo real.
 
-Para obtener más información sobre cómo optimizar su infraestructura de IA y LLM, o para explorar soluciones de orquestación avanzadas, visite [https://www.mgatc.com](https://www.mgatc.com).
+Para obtener más información sobre cómo optimizar su infraestructura de IA y LLM, o para explorar soluciones de orquestación avanzadas, visite [https://www.educacionit.com](https://www.educacionit.com).

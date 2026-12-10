@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: OfferPageProps): Promise<Meta
     locale: 'es',
     title: offer.name.es,
     description: offer.description.es,
-    openGraphTitle: `${offer.name.es} | MGA Tech Consulting`,
+    openGraphTitle: `${offer.name.es} | EducacionIT`,
     openGraphDescription: offer.promise.es,
   });
 }
@@ -33,7 +33,7 @@ export default async function OfferPage({ params }: OfferPageProps) {
   if (!offer) notFound();
   const schema = {
     '@context': 'https://schema.org', '@type': 'Service', serviceType: offer.category.es, url: absoluteUrl(`/servicios/${offer.slug}/`), name: offer.name.es, description: offer.description.es,
-    provider: { '@type': 'Organization', name: 'MGA Tech Consulting', url: 'https://www.mgatc.com' }, areaServed: 'Worldwide',
+    provider: { '@type': 'Organization', name: 'EducacionIT', url: 'https://www.educacionit.com' }, areaServed: 'Worldwide',
     ...(offer.priceUsd != null ? { offers: { '@type': 'Offer', price: offer.priceUsd, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: absoluteUrl(`/servicios/${offer.slug}/`) } } : {}),
   };
 

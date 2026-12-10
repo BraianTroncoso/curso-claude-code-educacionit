@@ -1,10 +1,10 @@
 {
-  "owner": "Mgobeaalcoba",
+  "owner": "BraianTroncoso",
   "packages": [
-    { "name": "ia-router", "repo": "Mgobeaalcoba/ia-suscription-router", "homebrew": "Mgobeaalcoba/tap/ia-router" },
-    { "name": "n8n-flow-manager", "repo": "Mgobeaalcoba/n8n-flow-manager" },
-    { "name": "kaggle-downloader-package", "repo": "Mgobeaalcoba/kaggle_downloader_package" },
-    { "name": "argendolar", "repo": "Mgobeaalcoba/argendolar" },
-    { "name": "missing-mga", "repo": "Mgobeaalcoba/missing_mga" }
+    { "name": "ia-router", "repo": "BraianTroncoso/ia-suscription-router", "homebrew": "BraianTroncoso/tap/ia-router" },
+    { "name": "n8n-flow-manager", "repo": "BraianTroncoso/n8n-flow-manager" },
+    { "name": "kaggle-downloader-package", "repo": "BraianTroncoso/kaggle_downloader_package" },
+    { "name": "argendolar", "repo": "BraianTroncoso/argendolar" },
+    { "name": "missing-mga", "repo": "BraianTroncoso/missing_mga" }
   ]
 }

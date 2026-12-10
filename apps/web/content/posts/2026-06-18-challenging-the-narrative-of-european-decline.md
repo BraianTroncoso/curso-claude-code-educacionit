@@ -84,4 +84,4 @@ El declive europeo es un constructo estadístico derivado de métricas que favor
 
 La verdadera vanguardia para un ingeniero de datos no está en replicar el crecimiento de consumo de los Estados Unidos, sino en resolver los problemas de escalabilidad y eficiencia de sistemas complejos europeos. La optimización del futuro no será solo aumentar el throughput, sino mejorar la resiliencia y el valor intrínseco de cada unidad de trabajo.
 
-Para aquellos interesados en implementar arquitecturas de datos de alto rendimiento, optimización de infraestructura para IA y consultoría estratégica en sistemas complejos, les invito a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría especializada.
+Para aquellos interesados en implementar arquitecturas de datos de alto rendimiento, optimización de infraestructura para IA y consultoría estratégica en sistemas complejos, les invito a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría especializada.

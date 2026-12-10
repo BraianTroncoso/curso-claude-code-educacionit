@@ -149,4 +149,4 @@ user.display_memories()  # Output: Nuestra primera cita
 
 La división de la IA y su impacto en el proceso de duelo son temas complejos que requieren una consideración cuidadosa. Mientras que la IA ofrece nuevas oportunidades para manejar la pérdida, también plantea desafíos éticos y emocionales. Es fundamental abordar la accesibilidad, el consentimiento informado y la privacidad para garantizar que estas tecnologías sean utilizadas de manera responsable y beneficiosa.
 
-Si estás interesado en explorar más a fondo estos temas o necesitas asesoramiento técnico y ético, te invito a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría.
+Si estás interesado en explorar más a fondo estos temas o necesitas asesoramiento técnico y ético, te invito a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría.

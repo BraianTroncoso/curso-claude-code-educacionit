@@ -49,9 +49,9 @@ export default function AgentHubPageClient() {
       script.src = `${AGENTHUB_URL}/widget/agent.js`;
       script.async = true;
       script.dataset.agent = AGENTHUB_AGENT_ID;
-      script.dataset.brand = "MGA AgentHub";
+      script.dataset.brand = "EducacionIT AgentHub";
       script.dataset.brandUrl =
-        "https://www.mgatc.com/agenthub/?utm_source=widget&utm_medium=referral&utm_campaign=aaas_plugin";
+        "https://www.educacionit.com/agenthub/?utm_source=widget&utm_medium=referral&utm_campaign=aaas_plugin";
       script.onerror = () => setState("error");
       document.body.appendChild(script);
     }
@@ -123,7 +123,7 @@ export default function AgentHubPageClient() {
         </div>
       </div>
       <div className="mga-agent-preview__answer">
-        <small>03 / MGA</small>
+        <small>03 / EducacionIT</small>
         <p>{AGENTHUB_MOCK.bot[lang]}</p>
       </div>
     </figure>

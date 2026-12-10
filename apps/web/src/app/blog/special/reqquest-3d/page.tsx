@@ -7,10 +7,10 @@ import FloatingCTA from '@/components/shared/FloatingCTA';
 import ReqQuestContent from './ReqQuestContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
 
-const PAGE_URL = 'https://www.mgatc.com/blog/special/reqquest-3d/';
+const PAGE_URL = 'https://www.educacionit.com/blog/special/reqquest-3d/';
 
 export const metadata: Metadata = {
-  title: 'ReqQuest 3D — Gamification: The Future of Learning | MGA Tech',
+  title: 'ReqQuest 3D — Gamification: The Future of Learning | EducacionIT',
   description:
     'Interactive 3D educational game for Requirements Engineering. Learn by playing: explore a virtual office, solve challenges with stakeholders, and master software requirements concepts.',
   keywords: [
@@ -31,16 +31,16 @@ export const metadata: Metadata = {
     description:
       'A 3D interactive game where you practice Requirements Engineering while exploring a virtual office. No slides, no memorization — just practice and natural learning.',
     url: PAGE_URL,
-    siteName: 'MGA Tech',
+    siteName: 'EducacionIT',
     locale: 'en_US',
     alternateLocale: 'es_AR',
     publishedTime: '2026-04-03T00:00:00Z',
-    authors: ['Mariano Gobea Alcoba'],
+    authors: ['EducacionIT'],
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@MGobeaAlcoba',
-    creator: '@MGobeaAlcoba',
+    site: '@educacionit',
+    creator: '@educacionit',
     title: 'ReqQuest 3D — Gamification: The Future of Learning',
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
@@ -57,8 +57,8 @@ const articleSchema = {
   dateModified: '2026-04-03T00:00:00Z',
   author: {
     '@type': 'Person',
-    name: 'Mariano Gobea Alcoba',
-    url: 'https://www.mgatc.com',
+    name: 'EducacionIT',
+    url: 'https://www.educacionit.com',
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
   inLanguage: ['es', 'en'],

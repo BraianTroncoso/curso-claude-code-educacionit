@@ -82,4 +82,4 @@ La ingeniería de prompts hoy en día se asemeja más a la programación de micr
 
 La implementación de estas estrategias permite que equipos de ingeniería de datos reduzcan drásticamente el tiempo de desarrollo de pipelines, facilitando la transición de tareas manuales repetitivas a la orquestación de sistemas inteligentes.
 
-Si su organización requiere optimizar sus procesos de ingeniería de datos mediante el uso de inteligencia artificial generativa y arquitecturas robustas de integración de modelos de lenguaje, podemos asistirle. Visite https://www.mgatc.com para conocer nuestros servicios de consultoría estratégica en Data Engineering y AI.
+Si su organización requiere optimizar sus procesos de ingeniería de datos mediante el uso de inteligencia artificial generativa y arquitecturas robustas de integración de modelos de lenguaje, podemos asistirle. Visite https://www.educacionit.com para conocer nuestros servicios de consultoría estratégica en Data Engineering y AI.

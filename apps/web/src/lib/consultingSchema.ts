@@ -1,7 +1,7 @@
 import type { Language } from "@/contexts/LanguageContext";
 import type { Bilingual } from "@/types/content";
 import { absoluteUrl } from "./localizedMetadata";
-import { SITE_AUTHOR, SITE_NAME } from "./site";
+import { SITE_NAME } from "./site";
 
 const SERVICES: { name: Bilingual; description: Bilingual }[] = [
   {
@@ -72,8 +72,8 @@ export function getConsultingSchema(locale: Language) {
     url: absoluteUrl("/", locale),
     description: COPY.description[locale],
     "@id": `${absoluteUrl("/", "es")}#professional-service`,
-    email: "hola@mgatc.com",
-    sameAs: ["https://www.linkedin.com/company/mga-tech-consulting"],
+    email: "hola@educacionit.com",
+    sameAs: ["https://www.linkedin.com/company/educacionit"],
     parentOrganization: {
       "@type": "Organization",
       name: SITE_NAME,
@@ -82,7 +82,7 @@ export function getConsultingSchema(locale: Language) {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
-      email: "hola@mgatc.com",
+      email: "hola@educacionit.com",
       availableLanguage: ["es", "en"],
     },
     knowsAbout: [
@@ -91,11 +91,6 @@ export function getConsultingSchema(locale: Language) {
       "Business Intelligence",
       "Data Engineering",
     ],
-    founder: {
-      "@type": "Person",
-      name: SITE_AUTHOR,
-      url: absoluteUrl("/portfolio/", locale),
-    },
     areaServed: {
       "@type": "Country",
       name: "Argentina",

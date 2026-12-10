@@ -258,7 +258,7 @@ RECAPTCHA_SECRET_KEY = os.environ.get('RECAPTCHA_SECRET_KEY', 'YOUR_RECAPTCHA_SE
 RECAPTCHA_VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify'
 
 # Almacena el correo electrónico en una variable de entorno o base de datos segura
-ACTUAL_EMAIL = os.environ.get('CONTACT_EMAIL', 'contacto@mgatc.com')
+ACTUAL_EMAIL = os.environ.get('CONTACT_EMAIL', 'contacto@educacionit.com')
 
 # Mecanismo de limitación de tasa simple (para producción usar algo como Flask-Limiter)
 request_counts = {}

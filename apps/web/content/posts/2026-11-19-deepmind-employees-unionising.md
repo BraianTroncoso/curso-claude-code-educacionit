@@ -87,4 +87,4 @@ La sindicalización de los empleados de DeepMind es una evolución lógica en la
 
 Para las organizaciones que buscan navegar la complejidad de la implementación de sistemas de IA, desde la infraestructura de datos hasta la gobernanza ética, el asesoramiento especializado es indispensable. 
 
-Para soluciones avanzadas en ingeniería de datos, arquitectura de sistemas y consultoría estratégica en Inteligencia Artificial, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para conocer más sobre nuestros servicios de consultoría.
+Para soluciones avanzadas en ingeniería de datos, arquitectura de sistemas y consultoría estratégica en Inteligencia Artificial, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para conocer más sobre nuestros servicios de consultoría.

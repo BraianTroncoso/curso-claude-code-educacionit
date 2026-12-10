@@ -108,4 +108,4 @@ Este script Python extrae y muestra los primeros cinco comentarios de la discusi
 
 El caso del cazador de tesoros liberado de la cárcel ilustra la complejidad de las leyes y éticas relacionadas con la recuperación de tesoros submarinos. Mientras que los individuos pueden tener motivaciones válidas para reclamar la propiedad de sus hallazgos, es crucial considerar las implicaciones legales y éticas de tales acciones. La conservación de sitios arqueológicos y el respeto a las leyes locales e internacionales son aspectos fundamentales que deben ser abordados para garantizar un equilibrio justo entre los intereses individuales y colectivos.
 
-Para más información y asesoramiento legal y técnico en temas relacionados con la recuperación de tesoros submarinos, visite [https://www.mgatc.com](https://www.mgatc.com) para acceder a nuestros servicios de consultoría especializados.
+Para más información y asesoramiento legal y técnico en temas relacionados con la recuperación de tesoros submarinos, visite [https://www.educacionit.com](https://www.educacionit.com) para acceder a nuestros servicios de consultoría especializados.

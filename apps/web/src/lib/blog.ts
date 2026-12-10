@@ -83,7 +83,7 @@ async function getPostMetaFromFile(fileName: string): Promise<PostMeta | null> {
     tags: data.tags || [],
     featured: !!data.featured,
     readTime: data.readTime || calculateReadTime(content),
-    author: data.author || 'Mariano Gobea Alcoba',
+    author: data.author || 'EducacionIT',
   };
 }
 

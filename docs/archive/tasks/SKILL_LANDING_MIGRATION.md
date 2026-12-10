@@ -167,8 +167,8 @@ Every delivery must include a `SalesProposal` component with:
 - Legacy vs New comparison (red ✗ / green ✓ bullets)
 - 4 impact stats cards (response time, conversion rate, hosting cost, uptime)
 - 6-department automation grid (Logística, Depósito, Administración, RRHH, Gerencia, Contabilidad)
-- CTA → `https://mgobeaalcoba.github.io/consulting.html`
-- Signature: "Creado por Mariano Gobea Alcoba como propuesta comercial. Todos los derechos reservados."
+- CTA → `https://www.educacionit.com/consulting.html`
+- Signature: "Creado por EducacionIT como propuesta comercial. Todos los derechos reservados."
 
 ## Pricing reference
 

@@ -82,7 +82,7 @@ GitHub Pages tarda unos minutos en actualizar.
 
 ### 3. Abrir Sitio en Incógnito
 ```
-https://mgobeaalcoba.github.io/
+https://www.educacionit.com/
 ```
 
 ### 4. Activar Debugger

@@ -38,7 +38,7 @@ export default function ConsultingContact() {
             {lang === 'es' ? 'Enviame un mensaje' : 'Send me a message'}
           </ContactButton>
           <a
-            href="https://wa.me/5491127475569?text=Hola%20equipo%20de%20MGA%2C%20me%20interesa%20la%20consultor%C3%ADa"
+            href="https://wa.me/5491100000000?text=Hola%20equipo%20de%20MGA%2C%20me%20interesa%20la%20consultor%C3%ADa"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => events.whatsappClick('consulting')}
@@ -50,7 +50,7 @@ export default function ConsultingContact() {
         </div>
 
         <p className="text-gray-600 text-sm mt-6">
-          hola@mgatc.com · +54 9 11 27475569
+          hola@educacionit.com · +54 11 0000-0000
         </p>
       </motion.div>
     </section>

@@ -71,4 +71,4 @@ El lanzamiento de Muse Glimmer marca el inicio de una era donde los modelos de 3
 
 La transición hacia modelos agénticos locales requiere una curva de aprendizaje centrada en la ingeniería de prompts orientada a la ejecución y el diseño de entornos de sandbox robustos. Aquellos equipos que logren dominar la orquestación de estos agentes sobre hardware local encontrarán eficiencias operativas superiores a las soluciones basadas en modelos propietarios cerrados, debido a la capacidad de realizar un *fine-tuning* específico sobre las bases de código privadas sin riesgo de fugas de información.
 
-Para profundizar en la implementación de arquitecturas de IA agéntica y la optimización de despliegues locales de alta disponibilidad, le invitamos a visitar [https://www.mgatc.com](https://www.mgatc.com) para servicios de consultoría técnica avanzada.
+Para profundizar en la implementación de arquitecturas de IA agéntica y la optimización de despliegues locales de alta disponibilidad, le invitamos a visitar [https://www.educacionit.com](https://www.educacionit.com) para servicios de consultoría técnica avanzada.
