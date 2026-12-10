@@ -592,7 +592,7 @@ button {
   padding-top: 0;
 }
 /* Dmeter's real magenta (#F73D8F), scoped to Braian/Dmeter's own work only. */
-.mga-work .mga-kicker {
+.mga-work .signal-eyebrow {
   color: var(--signal-dmeter-flash);
 }
 .mga-dmeter-link {
@@ -679,11 +679,25 @@ button {
   position: absolute;
   bottom: 25px;
   left: 30px;
-  border: 1px solid color-mix(in srgb, var(--signal-dmeter-flash) 45%, transparent);
-  border-radius: 20px;
-  padding: 6px 11px;
-  color: color-mix(in srgb, var(--signal-dmeter-flash) 70%, white);
-  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--signal-dmeter-flash) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #05070c 55%, transparent);
+  backdrop-filter: blur(14px) saturate(160%);
+  padding: 8px 14px;
+  color: #fff;
+  font: 600 10px/1 var(--signal-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mga-work-card__floating-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal-dmeter-flash);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal-dmeter-flash) 18%, transparent);
 }
 .mga-work-card__visual--henry {
   background: #3d59c7;
@@ -2028,16 +2042,6 @@ button {
   color: #05070c;
 }
 
-/* Fixed artwork surfaces retain contrast independently of the page theme. */
-.mga-work-card__visual--henry .mga-work-card__visual-top > span:last-child,
-.mga-work-card__visual--henry .mga-work-card__visual-bottom {
-  color: #fff;
-  opacity: 1;
-}
-.mga-work-card__floating {
-  z-index: 1;
-  background: #172a52;
-}
 .mga-contact :focus-visible {
   outline-color: #05070c !important;
 }

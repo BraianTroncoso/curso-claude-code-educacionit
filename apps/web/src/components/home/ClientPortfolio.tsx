@@ -73,8 +73,8 @@ export default function ClientPortfolio() {
       <span id="proyectos-clientes" className="mga-anchor" />
       <div className="mga-section__heading">
         <div>
-          <span className="mga-kicker">
-            02 / {es ? "Proyectos destacados" : "Featured projects"}
+          <span className="signal-eyebrow">
+            {es ? "Proyectos destacados" : "Featured projects"}
           </span>
           <h2 id="work-title">
             {es ? (
@@ -125,6 +125,7 @@ export default function ClientPortfolio() {
                 </div>
                 <span className="mga-work-card__name">{project.name}</span>
                 <div className="mga-work-card__floating">
+                  <span className="mga-work-card__floating-dot" aria-hidden="true" />
                   {es ? "Proyecto open source" : "Open source project"}
                 </div>
               </div>
