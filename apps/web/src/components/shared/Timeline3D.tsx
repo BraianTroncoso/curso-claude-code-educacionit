@@ -16,7 +16,7 @@ interface Timeline3DProps {
   lang: 'es' | 'en';
 }
 
-const COLORS = ['#38bdf8', '#818cf8', '#a78bfa', '#c084fc', '#e879f9'];
+const COLORS = ['#6f8bff', '#818cf8', '#a78bfa', '#c084fc', '#e879f9'];
 
 export default function Timeline3D({ items, lang }: Timeline3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,7 +30,7 @@ export default function Timeline3D({ items, lang }: Timeline3DProps) {
         <motion.div
           className="h-full w-full"
           style={{
-            background: 'linear-gradient(to bottom, #38bdf8, rgba(56,189,248,0.1))',
+            background: 'linear-gradient(to bottom, #6f8bff, rgba(56,189,248,0.1))',
             transformOrigin: 'top',
           }}
           initial={{ scaleY: 0 }}

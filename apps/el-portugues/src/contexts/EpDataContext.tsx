@@ -1,28 +1,30 @@
 'use client';
 
 /**
- * EpDataContext — fetches El Portugués site data from Supabase once on mount.
- * Local content.json is used as the default for SSR/static prerendering.
- * Supabase data overrides it on the client once fetched.
+ * EpDataContext — `cfg`/`timeline` are read from SQLite at build time by
+ * `layout.tsx` (a Server Component) and passed in as `initialData`.
+ * Local content.json is still the base that SQLite config is merged over.
  * Components use useEpData() to access site content.
  */
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { fetchEpConfig, fetchEpHistoryTimeline } from '@/lib/queries';
+import React, { createContext, useContext } from 'react';
 import type { SiteContent, EpTimelineEntry } from '@/types/content';
-import { trackAppError, events } from '@/lib/gtag';
-import { durationBand } from '@/components/PerformanceTracker';
+import type { EpConfig } from '@/lib/queries';
 import localContent from '@/data/content.json';
 
-interface EpData {
+export interface EpData {
   content: SiteContent;
   timeline: EpTimelineEntry[];
+  /** Always false — data is resolved at build time, there is nothing to wait for. */
   loading: boolean;
+  /** Always null — kept for API compatibility with existing consumers. */
   error: Error | null;
 }
 
+const BASE_CONTENT = localContent as unknown as SiteContent;
+
 const INITIAL: EpData = {
-  content: localContent as unknown as SiteContent,
+  content: BASE_CONTENT,
   timeline: [],
   loading: false,
   error: null,
@@ -30,45 +32,25 @@ const INITIAL: EpData = {
 
 const EpDataContext = createContext<EpData>(INITIAL);
 
-export function EpDataProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<EpData>(INITIAL);
+export function EpDataProvider({
+  initialData,
+  children,
+}: {
+  initialData: { cfg: EpConfig | null; timeline: EpTimelineEntry[] };
+  children: React.ReactNode;
+}) {
+  const merged = initialData.cfg
+    ? ({ ...BASE_CONTENT, ...initialData.cfg } as SiteContent)
+    : BASE_CONTENT;
 
-  useEffect(() => {
-    let cancelled = false;
-    async function load() {
-      const startedAt = Date.now();
-      try {
-        const [cfg, timeline] = await Promise.all([
-          fetchEpConfig(),
-          fetchEpHistoryTimeline(),
-        ]);
+  const value: EpData = {
+    content: merged,
+    timeline: initialData.timeline,
+    loading: false,
+    error: null,
+  };
 
-        if (!cancelled) {
-          events.dataWait('ep_content', 'success', durationBand(Date.now() - startedAt), 1);
-          const merged = cfg
-            ? ({ ...INITIAL.content, ...cfg } as SiteContent)
-            : INITIAL.content;
-
-          setData({
-            content: merged,
-            timeline,
-            loading: false,
-            error: null,
-          });
-        }
-      } catch (err) {
-        if (!cancelled) {
-          events.dataWait('ep_content', 'error', durationBand(Date.now() - startedAt), 1);
-          trackAppError('ep_data', 'load', 'data_load_failed', true);
-          setData((prev) => ({ ...prev, loading: false, error: err as Error }));
-        }
-      }
-    }
-    load();
-    return () => { cancelled = true; };
-  }, []);
-
-  return <EpDataContext.Provider value={data}>{children}</EpDataContext.Provider>;
+  return <EpDataContext.Provider value={value}>{children}</EpDataContext.Provider>;
 }
 
 export function useEpData(): EpData {

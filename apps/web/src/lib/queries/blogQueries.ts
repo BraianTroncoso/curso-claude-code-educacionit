@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { db } from '@/lib/sqlite';
 import { groupBy } from './_helpers';
 
 export interface BlogPostMeta {
@@ -32,13 +32,11 @@ export interface VideoItem {
 }
 
 export async function fetchBlogPosts(): Promise<BlogPostMeta[]> {
-  const [{ data: posts, error: e1 }, { data: tags, error: e2 }] = await Promise.all([
-    supabase.from('blog_posts').select('*').order('sort_order'),
-    supabase.from('blog_post_tags').select('post_id, tag').order('id'),
-  ]);
-  if (e1 || e2) throw e1 ?? e2;
-  const tagMap = groupBy(tags ?? [], (r) => r.post_id as number);
-  return (posts ?? []).map((p) => ({
+  const posts = db.prepare('SELECT * FROM blog_posts ORDER BY sort_order').all() as any[];
+  const tags = db.prepare('SELECT post_id, tag FROM blog_post_tags ORDER BY id').all() as any[];
+
+  const tagMap = groupBy(tags, (r) => r.post_id as number);
+  return posts.map((p) => ({
     slug: p.slug,
     file: p.file,
     titleEs: p.title_es,
@@ -47,7 +45,7 @@ export async function fetchBlogPosts(): Promise<BlogPostMeta[]> {
     excerptEn: p.excerpt_en,
     date: p.date,
     category: p.category,
-    featured: p.featured,
+    featured: Boolean(p.featured),
     readTime: p.read_time,
     author: p.author,
     tags: (tagMap.get(p.id) ?? []).map((t) => t.tag),
@@ -55,19 +53,16 @@ export async function fetchBlogPosts(): Promise<BlogPostMeta[]> {
 }
 
 export async function fetchBlogCategories(): Promise<string[]> {
-  const { data, error } = await supabase.from('blog_categories').select('name').order('sort_order');
-  if (error) throw error;
-  return (data ?? []).map((c) => c.name);
+  const rows = db.prepare('SELECT name FROM blog_categories ORDER BY sort_order').all() as any[];
+  return rows.map((c) => c.name);
 }
 
 export async function fetchVideos(): Promise<VideoItem[]> {
-  const [{ data: videos, error: e1 }, { data: tags, error: e2 }] = await Promise.all([
-    supabase.from('videos').select('*').order('sort_order'),
-    supabase.from('video_tags').select('video_id, tag').order('id'),
-  ]);
-  if (e1 || e2) throw e1 ?? e2;
-  const tagMap = groupBy(tags ?? [], (r) => r.video_id as string);
-  return (videos ?? []).map((v) => ({
+  const videos = db.prepare('SELECT * FROM videos ORDER BY sort_order').all() as any[];
+  const tags = db.prepare('SELECT video_id, tag FROM video_tags ORDER BY id').all() as any[];
+
+  const tagMap = groupBy(tags, (r) => r.video_id as string);
+  return videos.map((v) => ({
     id: v.id,
     youtubeId: v.youtube_id,
     titleEs: v.title_es,
@@ -78,7 +73,7 @@ export async function fetchVideos(): Promise<VideoItem[]> {
     duration: v.duration,
     date: v.date,
     channel: v.channel,
-    featured: v.featured,
+    featured: Boolean(v.featured),
     tags: (tagMap.get(v.id) ?? []).map((t) => t.tag),
   }));
 }

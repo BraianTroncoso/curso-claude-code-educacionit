@@ -105,7 +105,7 @@ const AVAILABLE_NODES: NodeDef[] = [
     type: "processor",
     label: "IA (LLM)",
     icon: Bot,
-    color: "#38bdf8",
+    color: "#6f8bff",
     description: "Análisis y generación de respuesta.",
   },
   {
@@ -308,7 +308,7 @@ export default function ArchVisualizer() {
           <div
             className="absolute inset-0 opacity-[0.03] pointer-events-none"
             style={{
-              backgroundImage: "radial-gradient(#38bdf8 1px, transparent 1px)",
+              backgroundImage: "radial-gradient(#6f8bff 1px, transparent 1px)",
               backgroundSize: "30px 30px",
             }}
           />

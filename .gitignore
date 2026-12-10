@@ -33,6 +33,11 @@ __pycache__/
 /dist
 /build
 
+# SQLite content database — compiled from infra/sqlite/{schema,seed}.sql on every
+# prebuild/predev; never commit the binary, only the .sql sources.
+/infra/sqlite/*.db
+/infra/sqlite/*.db.*.tmp
+
 # Log files
 npm-debug.log*
 yarn-debug.log*

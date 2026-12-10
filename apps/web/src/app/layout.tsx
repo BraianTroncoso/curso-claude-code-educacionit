@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import { SupabaseDataProvider } from "@/contexts/SupabaseDataContext";
+import { SiteDataProvider } from "@/contexts/SiteDataContext";
 import AppShell from "@/components/shared/AppShell";
 import { DataErrorBoundary } from "@/components/shared/DataErrorBoundary";
 import JsonLd from "@/components/shared/JsonLd";
@@ -9,6 +9,18 @@ import ContactModal from "@/components/shared/ContactModal";
 import CommandPalette from "@/components/shared/CommandPalette";
 import RouteProgress from "@/components/shared/RouteProgress";
 import Script from "next/script";
+import {
+  fetchProjects,
+  fetchConsultingPacks,
+  fetchCaseStudies,
+  fetchCvMeta,
+  fetchCvAbout,
+  fetchTechStack,
+  fetchConsultingMeta,
+  fetchBlogPosts,
+  fetchBlogCategories,
+  fetchVideos,
+} from "@/lib/queries";
 import "./globals.css";
 import "./signal.css";
 import "./agenthub.css";
@@ -138,11 +150,35 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const [
+    projects,
+    consultingPacks,
+    caseStudies,
+    cvMeta,
+    cvAbout,
+    techStack,
+    consultingMeta,
+    blogPosts,
+    blogCategories,
+    videos,
+  ] = await Promise.all([
+    fetchProjects(),
+    fetchConsultingPacks(),
+    fetchCaseStudies(),
+    fetchCvMeta(),
+    fetchCvAbout(),
+    fetchTechStack(),
+    fetchConsultingMeta(),
+    fetchBlogPosts(),
+    fetchBlogCategories(),
+    fetchVideos(),
+  ]);
+
   return (
     <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
@@ -181,13 +217,26 @@ export default function RootLayout({
         <DataErrorBoundary>
           <ThemeProvider>
             <LanguageProvider>
-              <SupabaseDataProvider>
+              <SiteDataProvider
+                initialData={{
+                  projects,
+                  consultingPacks,
+                  caseStudies,
+                  cvMeta,
+                  cvAbout,
+                  techStack,
+                  consultingMeta,
+                  blogPosts,
+                  blogCategories,
+                  videos,
+                }}
+              >
                 <div className="scroll-progress" />
                 <RouteProgress />
                 <AppShell>{children}</AppShell>
                 <ContactModal />
                 <CommandPalette />
-              </SupabaseDataProvider>
+              </SiteDataProvider>
             </LanguageProvider>
           </ThemeProvider>
         </DataErrorBoundary>

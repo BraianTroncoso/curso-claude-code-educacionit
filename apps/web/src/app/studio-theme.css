@@ -10,7 +10,7 @@
   --signal-line: #34424d;
   --signal-line-strong: #4d606d;
   --signal-blue: #7e96f2;
-  --signal-cyan: #88b2c4;
+  --signal-cyan: #6f8bff;
   --signal-lime: #aacb62;
   --signal-lime-text: #aacb62;
   --signal-amber: #d8bb76;
@@ -83,7 +83,7 @@ html.light-mode {
   --signal-line: #cdd5cf;
   --signal-line-strong: #9eada4;
   --signal-blue: #3652bb;
-  --signal-cyan: #296680;
+  --signal-cyan: #0a2ff1;
   --signal-lime: #9cbf4b;
   --signal-lime-text: #486626;
   --signal-amber: #755309;

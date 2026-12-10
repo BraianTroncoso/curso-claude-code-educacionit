@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useSupabaseData } from '@/contexts/SupabaseDataContext';
+import { useSiteData } from '@/contexts/SiteDataContext';
 import { ChevronDown, TerminalSquare } from 'lucide-react';
 import { getCareerExperienceYears } from '@/lib/experience';
 import { events } from '@/lib/gtag';
@@ -16,13 +16,13 @@ interface HistoryEntry {
   text: string;
 }
 
-const MGA_LOGO = [
-  '███╗   ███╗ ██████╗  █████╗ ',
-  '████╗ ████║██╔════╝ ██╔══██╗',
-  '██╔████╔██║██║  ███╗███████║',
-  '██║╚██╔╝██║██║   ██║██╔══██║',
-  '██║ ╚═╝ ██║╚██████╔╝██║  ██║',
-  '╚═╝     ╚═╝ ╚═════╝ ╚═╝  ╚═╝',
+const EDU_LOGO = [
+  '███████╗██████╗ ██╗   ██╗',
+  '██╔════╝██╔══██╗██║   ██║',
+  '█████╗  ██║  ██║██║   ██║',
+  '██╔══╝  ██║  ██║██║   ██║',
+  '███████╗██████╔╝╚██████╔╝',
+  '╚══════╝╚═════╝  ╚═════╝ ',
 ];
 
 const MATRIX_CHARS =
@@ -59,7 +59,7 @@ export default function Terminal() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const matrixIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const { projects, cvMeta, cvAbout } = useSupabaseData();
+  const { projects, cvMeta, cvAbout } = useSiteData();
 
   // Boot sequence
   useEffect(() => {
@@ -203,10 +203,10 @@ export default function Terminal() {
           ` - Data & Analytics, LLMs, RAG`,
           ` - Software Engineering`,
         ];
-        const maxLen = Math.max(MGA_LOGO.length, info.length);
+        const maxLen = Math.max(EDU_LOGO.length, info.length);
         const lines: string[] = [];
         for (let i = 0; i < maxLen; i++) {
-          const logo = (MGA_LOGO[i] ?? '').padEnd(30, ' ');
+          const logo = (EDU_LOGO[i] ?? '').padEnd(30, ' ');
           const inf = info[i] ?? '';
           lines.push(`${logo}  ${inf}`);
         }

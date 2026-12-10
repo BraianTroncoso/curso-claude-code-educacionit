@@ -262,10 +262,10 @@ export default function ConsultingPageClient() {
             <div className="mga-studio__grid">
               <Link href="/portfolio/" className="mga-founder">
                 <Image
-                  src="/images/profile.png"
+                  src="/images/brand-mark.png"
                   alt="Logo de EducacionIT"
                   width={88}
-                  height={100}
+                  height={88}
                 />
                 <div>
                   <strong>EducacionIT</strong>

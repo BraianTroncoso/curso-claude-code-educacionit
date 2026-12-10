@@ -12,3 +12,7 @@
 ## Deployment or data impact
 
 <!-- Note base paths, environment variables, migrations or state "none". -->
+
+---
+
+⭐ Si este repo te sirvió, considerá darle una estrella — es un recurso compartido para todo el curso.

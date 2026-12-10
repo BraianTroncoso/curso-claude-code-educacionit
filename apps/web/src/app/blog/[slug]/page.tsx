@@ -100,7 +100,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       url: SITE_URL,
       image: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/images/profile.png`,
+        url: `${SITE_URL}/images/brand-mark.png`,
       },
     },
     image: {

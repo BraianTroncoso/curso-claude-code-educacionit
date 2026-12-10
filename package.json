@@ -1,7 +1,7 @@
 {
-  "name": "educacionit-portfolio-skeleton",
+  "name": "educacionit-claude-academy",
   "version": "4.0.0",
-  "description": "Multi-site portfolio: EducacionIT — Data & Analytics Technical Leader. Next.js 14+ static sites for personal portfolio, EducacionIT, and client projects.",
+  "description": "EducacionIT Claude Academy — teaching repo for the \"Automatización con Claude y Claude Code\" course. Next.js 16+ static monorepo: course site plus two example client sites.",
   "author": "EducacionIT",
   "license": "UNLICENSED",
   "homepage": "https://www.educacionit.com/",
@@ -53,9 +53,6 @@
     "node": ">=20.9.0"
   },
   "overrides": {
-    "@supabase/realtime-js": {
-      "ws": "8.21.1"
-    },
     "js-yaml": "4.3.2",
     "postcss": "8.5.25",
     "anymatch": {

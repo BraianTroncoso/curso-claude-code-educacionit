@@ -27,9 +27,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build static export
-        env:
-          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-public-placeholder
         run: npm run build --workspace=${{ matrix.workspace }}
 
   repository:

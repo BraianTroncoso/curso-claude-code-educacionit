@@ -1,9 +1,9 @@
 import { spawn } from 'node:child_process';
 
 const workspaces = {
-  cv: { name: 'cv', needsPublicPlaceholders: false },
-  neil: { name: 'neil-landing', needsPublicPlaceholders: true },
-  'el-portugues': { name: 'elportugues-landing', needsPublicPlaceholders: true },
+  cv: { name: 'cv' },
+  neil: { name: 'neil-landing' },
+  'el-portugues': { name: 'elportugues-landing' },
 };
 
 const requestedWorkspace = process.argv[2];
@@ -21,16 +21,10 @@ if (!npmCliPath) {
   process.exit(1);
 }
 
-const env = { ...process.env };
-if (workspace.needsPublicPlaceholders) {
-  env.NEXT_PUBLIC_SUPABASE_URL ||= 'https://example.supabase.co';
-  env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||= 'local-public-placeholder';
-}
-
 const child = spawn(
   process.execPath,
   [npmCliPath, 'run', 'build', `--workspace=${workspace.name}`, ...buildFlags],
-  { env, shell: false, stdio: 'inherit' }
+  { env: process.env, shell: false, stdio: 'inherit' }
 );
 
 child.on('error', () => {

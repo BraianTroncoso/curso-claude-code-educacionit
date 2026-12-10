@@ -15,7 +15,7 @@ export default function History({ data }: HistoryProps) {
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const { timeline } = useEpData();
 
-  // Priority: Supabase ep_history_timeline (bilingual) → local content.json (es only)
+  // Priority: SQLite ep_history_timeline (bilingual) → local content.json (es only)
   // Avoid using data.timeline which may be overridden by ep_config with grouped entries
   const entries =
     timeline.length > 0 && timeline[0].title.es !== ''

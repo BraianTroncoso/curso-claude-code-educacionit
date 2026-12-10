@@ -76,7 +76,9 @@ Sin atributos, el tracker deriva un id determinístico usando, en orden: `id`, `
 | `ui_view` | Vista que no proviene de un clic: banner de consentimiento, paleta, página offline | `ui_element`, `ui_state`, `source` |
 | `ui_action` | Acciones con estado interno: búsqueda en la paleta, ejecución de un comando, atajos de teclado | `ui_element`, `command_id`, `query_length_band`, `result_count` |
 
-Superficies que ya emiten eventos propios además de la capa genérica (todas en `cv`, no tienen equivalente en `neil`/`el-portugues`): paleta de comandos (`command_id`), menú móvil y drawer (`open`/`closed`), toggle de tema (`from_theme`), acordeones de FAQ, terminal del portfolio (`command_id`, `argument_count`, `is_known_command`) y el simulador de sueldo (`tool_action` + `tool_start`/`tool_result`/`tool_error`). En `neil` y `el-portugues`, la carga de datos desde Supabase (`NeilDataContext`, `EpDataContext`) emite `data_wait` con `source` `neil_products` / `ep_content`.
+Superficies que ya emiten eventos propios además de la capa genérica (todas en `cv`, no tienen equivalente en `neil`/`el-portugues`): paleta de comandos (`command_id`), menú móvil y drawer (`open`/`closed`), toggle de tema (`from_theme`), acordeones de FAQ, terminal del portfolio (`command_id`, `argument_count`, `is_known_command`) y el simulador de sueldo (`tool_action` + `tool_start`/`tool_result`/`tool_error`).
+
+> **Cambio de comportamiento (migración a SQLite):** `NeilDataContext`, `EpDataContext`, `SupabaseDataContext` y `RecursosDataContext` ya no hacen fetch en el navegador — el contenido se resuelve en build-time (SQLite vía Server Components) y se pasa como prop. Como consecuencia, `data_wait` (con `source` `neil_products`/`ep_content`) y los `app_error` con `component` `supabase_data`/`neil_data`/`ep_data`/`recursos_data` **ya no se emiten**: no hay más una espera asíncrona en el cliente que medir ni una carga que pueda fallar en runtime. Si algún dashboard de GA4 depende de esos eventos, hay que actualizarlo.
 
 ## Diccionario: atención, esperas y salud técnica
 
@@ -86,7 +88,7 @@ Superficies que ya emiten eventos propios además de la capa genérica (todas en
 | `web_vitals` | Al ocultarse la página, con el valor final de cada métrica | `metric_name` (`LCP`/`CLS`/`INP`/`FCP`/`TTFB`), `metric_value`, `metric_rating` (`good`/`needs_improvement`/`poor`) |
 | `page_load_timing` | Al terminar la navegación | `ready_state`, `dom_ready_band`, `load_band` |
 | `main_thread_blocking` | Agregado por pageview, no por tarea | `long_task_count`, `blocking_time_band` |
-| `data_wait` | Espera de datos asíncronos (Supabase, calculadoras) | `source`, `outcome` (`success`/`error`/`timeout`), `wait_ms_band`, `attempt` |
+| `data_wait` | Espera de datos asíncronos en el cliente (ninguna superficie lo emite hoy — el contenido se resuelve en build-time vía SQLite, ver nota arriba) | `source`, `outcome` (`success`/`error`/`timeout`), `wait_ms_band`, `attempt` |
 | `network_status` | Eventos `online`/`offline` del navegador | `network_state` |
 | `pwa_service_worker` | Ciclo de vida del service worker | `step`, `status` |
 | `app_error` | Error de runtime o de recurso | `component`, `operation`, `error_code`, `recoverable` |
@@ -166,4 +168,4 @@ Hasta completar esos seis pasos, `purchase` debe permanecer sin llamadas desde e
 - Con la pestaña en segundo plano aparece `page_visibility` con `visibility_state=hidden`; al volver, `visible`.
 - `web_vitals` llega con `metric_rating` y nunca con valores fuera de `good`/`needs_improvement`/`poor`.
 - Repetir el QA de capa genérica y de salud en `/neil-site/` y `/elportugues-site/`, no sólo en el dominio raíz: `ui_click`/`ui_toggle`/`web_vitals`/`page_visibility` deben aparecer ahí también.
-- En `neil` y `el-portugues`, la carga inicial de datos de Supabase emite `data_wait` con `outcome=success` en el camino feliz; forzar un fallo de red confirma `outcome=error`.
+- ~~En `neil` y `el-portugues`, la carga inicial de datos emite `data_wait`~~ — ya no aplica: el contenido se resuelve en build-time (SQLite), no hay fetch en el cliente que medir.

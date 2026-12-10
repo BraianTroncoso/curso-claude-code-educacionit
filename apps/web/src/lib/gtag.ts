@@ -672,7 +672,7 @@ export const events = {
   pageLoadTiming: (ready_state: string, dom_ready_band: string, load_band: string) =>
     event('page_load_timing', { ready_state, dom_ready_band, load_band }),
 
-  /** Async data the page is waiting for (Supabase reads, calculators, RSS). */
+  /** Async data the page is waiting for (calculators, RSS). */
   dataWait: (source: string, outcome: 'success' | 'error' | 'timeout', wait_ms_band: string, attempt: number) =>
     event('data_wait', { source, outcome, wait_ms_band, attempt, site_section: currentSection() }),
 

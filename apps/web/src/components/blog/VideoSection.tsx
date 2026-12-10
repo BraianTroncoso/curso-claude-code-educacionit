@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { ArrowUpRight, Clock, Play, Youtube } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useSupabaseData } from '@/contexts/SupabaseDataContext';
+import { useSiteData } from '@/contexts/SiteDataContext';
 import { events } from '@/lib/gtag';
 import TrackedYouTubePlayer from './TrackedYouTubePlayer';
 
@@ -13,7 +13,7 @@ export default function VideoSection() {
   const { lang } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
-  const { videos, loading } = useSupabaseData();
+  const { videos, loading } = useSiteData();
   const featured = videos.filter((video) => video.featured).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);

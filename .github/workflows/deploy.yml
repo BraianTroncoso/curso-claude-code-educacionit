@@ -8,7 +8,7 @@ on:
       - "apps/web/**"
       - "apps/neil/**"
       - "apps/el-portugues/**"
-      - "infra/supabase/**"
+      - "infra/sqlite/**"
       - "package*.json"
       - "scripts/**"
       - ".github/workflows/deploy.yml"
@@ -59,8 +59,6 @@ jobs:
         env:
           INDEC_API_TOKEN: ${{ secrets.INDEC_API_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # lets the PyPI stats script read stargazers and commit activity
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
         run: npm run build --workspace=cv
 
       - name: Upload CV build artifact
@@ -88,8 +86,6 @@ jobs:
 
       - name: Build Neil site (static export)
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_N8N_CONTACT_WEBHOOK: ${{ secrets.NEXT_PUBLIC_N8N_NEIL_CONTACT_WEBHOOK }}
           NEXT_PUBLIC_N8N_QUOTE_WEBHOOK: ${{ secrets.NEXT_PUBLIC_N8N_NEIL_QUOTE_WEBHOOK }}
           NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
@@ -120,8 +116,6 @@ jobs:
 
       - name: Build El Portugués site (static export)
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_N8N_CONTACT_WEBHOOK: ${{ secrets.NEXT_PUBLIC_N8N_EP_CONTACT_WEBHOOK }}
           NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ secrets.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
         run: npm run build --workspace=elportugues-landing

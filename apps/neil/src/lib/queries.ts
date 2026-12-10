@@ -1,10 +1,10 @@
 /**
- * Neil Supabase query functions — typed, read-only.
- * neil_config stores main config as JSONB.
+ * Neil SQLite query functions — typed, read-only.
+ * neil_config stores main config as JSON text columns.
  * neil_product_categories / neil_product_models store structured product data.
  * neil_translations stores all i18n key-value pairs.
  */
-import { supabase } from '@/lib/supabase';
+import { db } from '@/lib/sqlite';
 import contentData from '@/data/content.json';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -31,6 +31,19 @@ export interface NeilProductCategory {
   models: NeilProductModel[];
 }
 
+const NEIL_CONFIG_JSON_COLUMNS = [
+  'meta',
+  'brand',
+  'hero',
+  'flags',
+  'pre_cooling',
+  'europe',
+  'contact',
+  'footer',
+  'automations',
+  'sales_proposal',
+] as const;
+
 // Category images from local content.json (neil_product_categories table lacks image column)
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CATEGORY_IMAGES: Map<string, string> = new Map(
@@ -39,22 +52,20 @@ const CATEGORY_IMAGES: Map<string, string> = new Map(
 );
 
 export async function fetchNeilConfig(): Promise<NeilConfig> {
-  const { data, error } = await supabase.from('neil_config').select('*').single();
-  if (error) throw error;
-  // Merge all JSONB columns into a single config object
-  const { id: _, ...rest } = data;
-  return rest as NeilConfig;
+  const row = db.prepare('SELECT * FROM neil_config WHERE id = 1').get() as any;
+  const result: NeilConfig = {};
+  for (const col of NEIL_CONFIG_JSON_COLUMNS) {
+    result[col] = JSON.parse(row[col]);
+  }
+  return result;
 }
 
 export async function fetchNeilProducts(): Promise<NeilProductCategory[]> {
-  const [{ data: cats, error: e1 }, { data: models, error: e2 }] = await Promise.all([
-    supabase.from('neil_product_categories').select('*').order('sort_order'),
-    supabase.from('neil_product_models').select('*').order('sort_order'),
-  ]);
-  if (e1 || e2) throw e1 ?? e2;
+  const cats = db.prepare('SELECT * FROM neil_product_categories ORDER BY sort_order').all() as any[];
+  const models = db.prepare('SELECT * FROM neil_product_models ORDER BY sort_order').all() as any[];
 
   const modelsByCategory = new Map<string, NeilProductModel[]>();
-  for (const m of models ?? []) {
+  for (const m of models) {
     if (!modelsByCategory.has(m.category_id)) modelsByCategory.set(m.category_id, []);
     modelsByCategory.get(m.category_id)!.push({
       id: m.id,
@@ -62,14 +73,14 @@ export async function fetchNeilProducts(): Promise<NeilProductCategory[]> {
       name: m.name,
       description: m.description,
       image: m.image,
-      features: m.features ?? [],
+      features: m.features ? JSON.parse(m.features) : [],
       badge: m.badge ?? undefined,
-      specs: m.specs ?? undefined,
+      specs: m.specs ? JSON.parse(m.specs) : undefined,
       sortOrder: m.sort_order,
     });
   }
 
-  return (cats ?? []).map((c) => ({
+  return cats.map((c) => ({
     id: c.id,
     icon: c.icon ?? '',
     image: c.image ?? CATEGORY_IMAGES.get(c.id) ?? '',
@@ -99,15 +110,11 @@ function unflatten(flatMap: Record<string, string>): Record<string, unknown> {
 }
 
 export async function fetchNeilTranslations(): Promise<NeilTranslations> {
-  const { data, error } = await supabase
-    .from('neil_translations')
-    .select('lang, key, value')
-    .order('id');
-  if (error) throw error;
+  const rows = db.prepare('SELECT lang, key, value FROM neil_translations ORDER BY id').all() as any[];
 
   // Build flat maps per language first, then unflatten to nested objects
   const flat: Record<string, Record<string, string>> = {};
-  for (const row of data ?? []) {
+  for (const row of rows) {
     if (!flat[row.lang]) flat[row.lang] = {};
     flat[row.lang][row.key] = row.value;
   }

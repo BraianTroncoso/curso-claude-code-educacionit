@@ -462,7 +462,7 @@ html body .signal-tools-workspace {
   padding-top: 153px;
   padding-bottom: 55px;
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: 1fr;
   gap: 90px;
   align-items: center;
 }
@@ -1267,7 +1267,7 @@ html body .signal-mortgage-standalone > section {
   }
   .mga-founder-hero {
     padding-top: 117px;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1fr;
     gap: 30px;
   }
   .mga-founder-hero h1 {

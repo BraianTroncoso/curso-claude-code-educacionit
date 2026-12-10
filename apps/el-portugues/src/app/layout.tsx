@@ -3,6 +3,7 @@ import Script from 'next/script';
 import './globals.css';
 import ContentRepository from '@/services/contentService';
 import { EpDataProvider } from '@/contexts/EpDataContext';
+import { fetchEpConfig, fetchEpHistoryTimeline } from '@/lib/queries';
 import { DataErrorBoundary } from '@/components/DataErrorBoundary';
 import AnalyticsTracker from '@/components/AnalyticsTracker';
 import InteractionTracker from '@/components/InteractionTracker';
@@ -39,7 +40,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [cfg, timeline] = await Promise.all([fetchEpConfig(), fetchEpHistoryTimeline()]);
+
   return (
     <html lang="es" className="scroll-smooth">
       <head>
@@ -66,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-black text-white antialiased">
         <DataErrorBoundary>
-          <EpDataProvider><AnalyticsTracker /><InteractionTracker /><PerformanceTracker />{children}<ConsentBanner /></EpDataProvider>
+          <EpDataProvider initialData={{ cfg, timeline }}><AnalyticsTracker /><InteractionTracker /><PerformanceTracker />{children}<ConsentBanner /></EpDataProvider>
         </DataErrorBoundary>
       </body>
     </html>

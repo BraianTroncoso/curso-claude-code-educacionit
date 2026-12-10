@@ -7,6 +7,7 @@ import AnalyticsTracker from '@/components/AnalyticsTracker';
 import InteractionTracker from '@/components/InteractionTracker';
 import PerformanceTracker from '@/components/PerformanceTracker';
 import ConsentBanner from '@/components/ConsentBanner';
+import { fetchNeilProducts } from '@/lib/queries';
 import './globals.css';
 
 const GA_ID = 'G-DG0SLT5RY3';
@@ -34,7 +35,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const products = await fetchNeilProducts();
+
   return (
     <html lang="es" suppressHydrationWarning>
       <head>
@@ -67,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Script>
 
         <DataErrorBoundary>
-          <NeilDataProvider>
+          <NeilDataProvider initialProducts={products}>
             <LanguageProvider>
               <AnalyticsTracker />
               <InteractionTracker />

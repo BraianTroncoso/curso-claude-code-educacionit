@@ -21,7 +21,7 @@ const personSchema = {
   description:
     `Instituto de formación en tecnología con más de ${getCareerExperienceYears()} años de experiencia aplicada en Data & Analytics, Automatización e IA. Experto en BigQuery, Python, Machine Learning, IA y Business Intelligence. Consultoría de automatización para PyMEs en Argentina.`,
   url: SITE_URL,
-  image: `${SITE_URL}/images/profile.png`,
+  image: `${SITE_URL}/images/brand-mark.png`,
   email: "info@educacionit.com",
   sameAs: [
     "https://www.linkedin.com/company/educacionit",

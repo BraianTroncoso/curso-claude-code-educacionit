@@ -146,7 +146,7 @@ export const AGENTHUB_STEPS: AgentStep[] = [
       en: 'We picked the EducacionIT colors, a short greeting and four quick replies to get started. We placed it at the bottom left so it lives next to the current assistant.',
     },
     config: [
-      { label: { es: 'Colores', en: 'Colors' }, value: { es: 'Cian #22d3ee sobre fondo oscuro #070b12', en: 'Cyan #22d3ee on dark #070b12' } },
+      { label: { es: 'Colores', en: 'Colors' }, value: { es: 'Cian #0a2ff1 sobre fondo oscuro #070b12', en: 'Cyan #0a2ff1 on dark #070b12' } },
       { label: { es: 'Posición', en: 'Position' }, value: { es: 'Abajo a la izquierda', en: 'Bottom left' } },
     ],
     chips: [

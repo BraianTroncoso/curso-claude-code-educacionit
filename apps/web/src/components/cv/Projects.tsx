@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useSupabaseData } from '@/contexts/SupabaseDataContext';
+import { useSiteData } from '@/contexts/SiteDataContext';
 import { events } from '@/lib/gtag';
 import { useFilter } from '@/contexts/FilterContext';
 import { localizePath } from '@/lib/i18n-routes';
@@ -42,7 +42,7 @@ export default function Projects() {
   const [activeTag, setActiveTag] = useState<string>('all');
   const [showAll, setShowAll] = useState(false);
 
-  const { projects: allProjects, loading } = useSupabaseData();
+  const { projects: allProjects, loading } = useSiteData();
   const { activeTag: globalTag } = useFilter();
 
   // Use global filter if set (from Skills section), otherwise use local filter

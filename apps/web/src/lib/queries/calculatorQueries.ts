@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { db } from '@/lib/sqlite';
 import {
   FRONTIER_AI_MODELS,
   FRONTIER_AI_PRICING_VERIFIED_AT,
@@ -67,20 +67,11 @@ export async function fetchTaxData(): Promise<{
   scenarios: TaxScenario[];
   tabs: TaxTab[];
 }> {
-  const [
-    { data: paramsRows, error: e1 },
-    { data: brackets, error: e2 },
-    { data: scenarios, error: e3 },
-    { data: tabs, error: e4 },
-  ] = await Promise.all([
-    supabase.from('tax_calculator_params').select('*').order('id').limit(1),
-    supabase.from('tax_scale_brackets').select('*').order('bracket_order'),
-    supabase.from('tax_scenarios').select('*').order('sort_order'),
-    supabase.from('tax_tabs').select('*').order('sort_order'),
-  ]);
-  if (e1 || e2 || e3 || e4) throw e1 ?? e2 ?? e3 ?? e4;
+  const p = db.prepare('SELECT * FROM tax_calculator_params ORDER BY id LIMIT 1').get() as any;
+  const brackets = db.prepare('SELECT * FROM tax_scale_brackets ORDER BY bracket_order').all() as any[];
+  const scenarios = db.prepare('SELECT * FROM tax_scenarios ORDER BY sort_order').all() as any[];
+  const tabs = db.prepare('SELECT * FROM tax_tabs ORDER BY sort_order').all() as any[];
 
-  const p = (paramsRows ?? [])[0];
   const params: TaxParams = {
     period: p.period,
     gni: Number(p.gni),
@@ -99,28 +90,28 @@ export async function fetchTaxData(): Promise<{
     educacion_tope: Number(p.educacion_tope),
     seguro_vida_tope: Number(p.seguro_vida_tope),
     sepelio_tope: Number(p.sepelio_tope),
-    escala: (brackets ?? [])
+    escala: brackets
       .filter((b) => b.params_id === p.id)
       .map((b) => ({ limite: Number(b.limit_amount), fijo: Number(b.fixed_amount), pct: Number(b.pct) })),
   };
 
-  const parsedScenarios: TaxScenario[] = (scenarios ?? []).map((s) => ({
+  const parsedScenarios: TaxScenario[] = scenarios.map((s) => ({
     labelEs: s.label_es,
     labelEn: s.label_en,
     salaryLabelEs: s.salary_label_es,
     salaryLabelEn: s.salary_label_en,
     grossSalary: Number(s.gross_salary),
-    conyuge: s.conyuge,
+    conyuge: Boolean(s.conyuge),
     hijos: s.hijos,
     hijosIncap: s.hijos_incap,
     alquiler: Number(s.alquiler),
-    alquilerAnual: s.alquiler_anual,
+    alquilerAnual: Boolean(s.alquiler_anual),
     extraIncome: Number(s.extra_income),
-    includeSac: s.include_sac,
+    includeSac: Boolean(s.include_sac),
     colorClass: s.color_class,
   }));
 
-  const parsedTabs: TaxTab[] = (tabs ?? []).map((t) => ({
+  const parsedTabs: TaxTab[] = tabs.map((t) => ({
     tabId: t.tab_id,
     labelEs: t.label_es,
     labelEn: t.label_en,
@@ -137,11 +128,10 @@ export async function fetchTaxData(): Promise<{
 
 export async function fetchAiModels(): Promise<AiModel[]> {
   const fallbackModels = () => FRONTIER_AI_MODELS.map((model) => ({ ...model }));
-  const { data, error } = await supabase.from('ai_models').select('*').order('sort_order');
-  if (error) return fallbackModels();
+  const data = db.prepare('SELECT * FROM ai_models ORDER BY sort_order').all() as any[];
 
-  const currentFrontierModels = (data ?? []).filter((model) => (
-    model.is_frontier === true
+  const currentFrontierModels = data.filter((model) => (
+    Boolean(model.is_frontier)
     && typeof model.pricing_verified_at === 'string'
     && model.pricing_verified_at >= FRONTIER_AI_PRICING_VERIFIED_AT
   ));
@@ -169,13 +159,9 @@ export async function fetchAiModels(): Promise<AiModel[]> {
 }
 
 export async function fetchPlazoFijoRates(): Promise<Record<string, number>> {
-  const { data, error } = await supabase
-    .from('plazo_fijo_rates')
-    .select('period, monthly_rate')
-    .order('period');
-  if (error) throw error;
+  const rows = db.prepare('SELECT period, monthly_rate FROM plazo_fijo_rates ORDER BY period').all() as any[];
   const result: Record<string, number> = {};
-  for (const row of data ?? []) {
+  for (const row of rows) {
     result[row.period] = Number(row.monthly_rate);
   }
   return result;

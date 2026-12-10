@@ -3,14 +3,14 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useSupabaseData } from '@/contexts/SupabaseDataContext';
+import { useSiteData } from '@/contexts/SiteDataContext';
 import SplitText from '@/components/shared/SplitText';
 
 export default function Process() {
   const { lang, t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const { consultingMeta, loading } = useSupabaseData();
+  const { consultingMeta, loading } = useSiteData();
 
   return (
     <section id="proceso" data-section="process" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

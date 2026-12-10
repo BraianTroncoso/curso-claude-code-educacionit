@@ -1,19 +1,21 @@
 -- =============================================================
--- seed_v2.sql  —  Full data seed for schema_v2 tables
--- Run AFTER schema_v2.sql
--- Generated automatically from source files
+-- seed.sql — EducacionIT Claude Academy content database
+-- Plain INSERT statements, final current state (no migration history).
+-- Edit directly; regenerate the .db with: node scripts/build-sqlite-db.mjs
 -- =============================================================
 
 -- cv_meta
-INSERT INTO cv_meta (id, name, title_es, title_en, email, phone, location, linkedin, github, twitter, calendly, ga4_id) VALUES
+INSERT INTO cv_meta (id, name, title_es, title_en, email, phone, location, linkedin, github, twitter, ga4_id) VALUES
   (1, 'EducacionIT', 'Automatización, IA y Data Analytics', 'Automation, AI and Data Analytics',
    'info@educacionit.com', '+54 11 0000-0000', 'Buenos Aires, Argentina',
    'https://www.linkedin.com/company/educacionit/', 'https://github.com/BraianTroncoso', 'https://twitter.com/educacionit',
-   'https://calendly.com/educacionit/consultoria', 'G-DG0SLT5RY3');
+   'G-DG0SLT5RY3');
+
 
 -- cv_about
 INSERT INTO cv_about (id, title_es, title_en, text_es, text_en) VALUES
   (1, 'Sobre nosotros', 'About Us', 'Equipo docente con amplia experiencia en Data & Analytics y automatización con IA, enfocado en formar profesionales listos para el mercado. Apasionados por llevar a equipos y estudiantes a resolver desafíos complejos de negocio mediante la innovación y la tecnología. Nuestro objetivo es democratizar el acceso a la tecnología y la transformación digital en América Latina, impactando la carrera de miles de personas.', 'Teaching team with extensive experience in Data & Analytics and AI automation, focused on preparing professionals for the market. Passionate about guiding teams and students through complex business challenges via innovation and technology. Our goal is to democratize access to technology and digital transformation across Latin America, impacting the careers of thousands of people.');
+
 
 -- cv_tech_stack_categories
 INSERT INTO cv_tech_stack_categories (id, name, sort_order) VALUES
@@ -118,14 +120,12 @@ INSERT INTO cv_tech_stack_items (id, category_id, item, sort_order) VALUES
   (86, 9, 'Creativity', 10),
   (87, 9, 'Emotional Intelligence', 11),
   (88, 10, 'Blockchain', 0);
-SELECT setval('cv_tech_stack_categories_id_seq', 10);
-SELECT setval('cv_tech_stack_items_id_seq', 88);
 
 -- cv_consulting_meta
-INSERT INTO cv_consulting_meta (id, headline_es, headline_en, subheadline_es, subheadline_en, calendly_url) VALUES
+INSERT INTO cv_consulting_meta (id, headline_es, headline_en, subheadline_es, subheadline_en) VALUES
   (1, 'Tecnología que impulsa tu negocio', 'Technology that drives your business',
-   'Automatización IA, Business Intelligence y transformación digital para PyMEs argentinas', 'AI Automation, Business Intelligence and digital transformation for Argentine SMEs',
-   'https://calendly.com/educacionit/consultoria');
+   'Automatización IA, Business Intelligence y transformación digital para PyMEs argentinas', 'AI Automation, Business Intelligence and digital transformation for Argentine SMEs');
+
 
 -- cv_consulting_stats
 INSERT INTO cv_consulting_stats (value, label_es, label_en, sort_order) VALUES
@@ -140,6 +140,7 @@ INSERT INTO cv_consulting_process_steps (number, title_es, title_en, description
   ('02', 'Propuesta Personalizada', 'Custom Proposal', 'Diseñamos una solución a medida con ROI estimado, timeline realista y tecnologías específicas para tu caso.', 'We design a custom solution with estimated ROI, realistic timeline, and specific technologies for your case.', 1),
   ('03', 'Implementación Ágil', 'Agile Implementation', 'Ejecutamos en sprints cortos para que veas resultados rápidos. Entregamos MVPs funcionales en 2-4 semanas.', 'We execute in short sprints so you see quick results. We deliver functional MVPs in 2-4 weeks.', 2),
   ('04', 'Soporte Continuo', 'Continuous Support', 'Capacitamos a tu equipo y te acompañamos post-lanzamiento para garantizar el éxito a largo plazo.', 'We train your team and support you post-launch to ensure long-term success.', 3);
+
 
 -- blog_posts
 INSERT INTO blog_posts (id, slug, file, title_es, title_en, excerpt_es, excerpt_en, date, category, featured, read_time, author, sort_order) VALUES
@@ -247,7 +248,12 @@ INSERT INTO blog_posts (id, slug, file, title_es, title_en, excerpt_es, excerpt_
    'Embeddings explicados simple: La magia detrás de GenAI', 'Embeddings explained simply: The magic behind GenAI',
    'Qué son embeddings, cómo funcionan y por qué son la tecnología clave detrás de GenAI.', 'What embeddings are, how they work and why they''re the key technology behind GenAI.',
    '2026-06-21', 'automation',
-   TRUE, '10 min', 'EducacionIT', 20);
+   TRUE, '10 min', 'EducacionIT', 20),
+  (22, 'machine-learning-basics-guide', '2026-02-25-machine-learning-basics-guide.md',
+   'Guía Completa de Machine Learning para Principiantes', 'Complete Machine Learning Guide for Beginners',
+   'Aprende los fundamentos del Machine Learning: tipos de algoritmos, herramientas esenciales y cómo aplicarlos en proyectos reales.', 'Learn Machine Learning fundamentals: types of algorithms, essential tools and how to apply them in real projects.',
+   '2026-02-25', 'automation',
+   FALSE, '8 min', 'EducacionIT', 22);
 
 -- blog_post_tags
 INSERT INTO blog_post_tags (id, post_id, tag) VALUES
@@ -312,7 +318,11 @@ INSERT INTO blog_post_tags (id, post_id, tag) VALUES
   (59, 20, 'reports'),
   (60, 21, 'embeddings'),
   (61, 21, 'genai'),
-  (62, 21, 'ml');
+  (62, 21, 'ml'),
+  (63, 22, 'machine-learning'),
+  (64, 22, 'python'),
+  (65, 22, 'scikit-learn'),
+  (66, 22, 'inteligencia-artificial');
 
 -- blog_categories
 INSERT INTO blog_categories (name, sort_order) VALUES
@@ -320,91 +330,6 @@ INSERT INTO blog_categories (name, sort_order) VALUES
   ('python', 1),
   ('automation', 2),
   ('business-intelligence', 3);
-SELECT setval('blog_posts_id_seq', 21);
-SELECT setval('blog_post_tags_id_seq', 62);
-
--- videos
-INSERT INTO videos (id, youtube_id, title_es, title_en, description_es, description_en, category, duration, date, channel, featured, sort_order) VALUES
-  ('video-1', 'u8hgIp-0YIY',
-   'Aprende Model Context Protocol (MCP) + demo real en Cursor', 'Learn Model Context Protocol (MCP) + real Cursor demo',
-   'Masterclass en vivo con EducacionIT. Aprende cómo conectar modelos de IA con tus datos mediante Model Context Protocol y ve una demostración práctica en Cursor IDE.', 'Live masterclass with EducacionIT. Learn how to connect AI models with your data using Model Context Protocol and watch a practical demo in Cursor IDE.',
-   'data-engineering', '31:28', '2026-01-29',
-   'Henry', TRUE, 0),
-  ('video-2', '_gNzUsDOH1w',
-   'Cómo crear un sistema RAG con Python + OpenAI (Clase AI Engineering)', 'How to build a RAG system with Python + OpenAI (AI Engineering Class)',
-   'Clase completa de AI Engineering: aprende a implementar Retrieval Augmented Generation (RAG) con Python y OpenAI para aplicaciones GenAI en producción. Conceptos fundamentales, arquitectura y código práctico.', 'Complete AI Engineering class: learn to implement Retrieval Augmented Generation (RAG) with Python and OpenAI for production GenAI applications. Fundamental concepts, architecture and practical code.',
-   'genai', '55:51', '2025-12-04',
-   'Henry', TRUE, 1),
-  ('video-3', 'vi3NEkdZGaI',
-   'Procesamiento de datos en Python: De CSV a tablas listas para Análisis', 'Data Processing in Python: From CSV to Analysis-Ready Tables',
-   'Live session sobre procesamiento y transformación de datos con Python. Aprende a convertir archivos CSV a tablas listas para análisis usando Pandas, mejores prácticas de limpieza de datos y optimización de pipelines.', 'Live session on data processing and transformation with Python. Learn to convert CSV files to analysis-ready tables using Pandas, data cleaning best practices and pipeline optimization.',
-   'python', '47:10', '2024-10-10',
-   'Henry', TRUE, 2),
-  ('video-4', 'Q9dYQVIudbI',
-   'IA para Marketing | Automatiza y crea contenido con n8n, JinaAI y Notion', 'AI for Marketing | Automate and create content with n8n, JinaAI and Notion',
-   'Masterclass en vivo con EducacionIT. Aprende a crear tu propia ''content machine'' automatizada usando IA. Integración de n8n, JinaAI y Notion para automatizar la creación de contenido de marketing con inteligencia artificial.', 'Live masterclass with EducacionIT. Learn to create your own automated ''content machine'' using AI. Integration of n8n, JinaAI and Notion to automate marketing content creation with artificial intelligence.',
-   'automation', '1:04:13', '2026-02-03',
-   'Henry', TRUE, 3),
-  ('video-5', 'H-5wJEDNkLk',
-   'IA para Ventas: automatiza el research de leads y aumenta respuestas con IA y n8n', 'AI for Sales: automate lead research and increase responses with AI and n8n',
-   'Masterclass en vivo con EducacionIT. Aprende cómo usar IA para automatizar el research de leads y mejorar la personalización en ventas. A través de un flujo en n8n, cada vez que entra un lead al CRM, la IA investiga la empresa, analiza información relevante y genera un icebreaker personalizado listo para enviar.', 'Live masterclass with EducacionIT. Learn how to use AI to automate lead research and improve sales personalization. Through an n8n workflow, every time a lead enters the CRM, AI researches the company, analyzes relevant information and generates a personalized icebreaker ready to send.',
-   'automation', '45:28', '2026-02-02',
-   'Henry', TRUE, 4),
-  ('video-6', 'zjmdge-1B0M',
-   'IA para finanzas | Crea tu monitor de tendencias financieras con n8n, JinaAI Y OpenRouter', 'AI for Finance | Build your financial trends monitor with n8n, JinaAI and OpenRouter',
-   'Masterclass en vivo con EducacionIT. Aprende a construir un sistema de monitoreo financiero automático con IA que analiza noticias 24/7, detecta señales relevantes y te envía alertas solo cuando realmente pasa algo importante. Una clase práctica para entender cómo aplicar IA y automatización en finanzas reales, trabajando con datos no estructurados y sistemas inteligentes.', 'Live masterclass with EducacionIT. Learn to build an automatic financial monitoring system with AI that analyzes news 24/7, detects relevant signals and sends you alerts only when something important really happens. A practical class to understand how to apply AI and automation in real finance, working with unstructured data and intelligent systems.',
-   'automation', '39:33', '2026-02-04',
-   'Henry', TRUE, 5);
-
--- video_tags
-INSERT INTO video_tags (id, video_id, tag) VALUES
-  (1, 'video-1', 'data-engineering'),
-  (2, 'video-1', 'architecture'),
-  (3, 'video-1', 'mcp'),
-  (4, 'video-1', 'cursor'),
-  (5, 'video-1', 'ai'),
-  (6, 'video-1', 'mercadolibre'),
-  (7, 'video-2', 'genai'),
-  (8, 'video-2', 'rag'),
-  (9, 'video-2', 'python'),
-  (10, 'video-2', 'openai'),
-  (11, 'video-2', 'ai-engineering'),
-  (12, 'video-2', 'llm'),
-  (13, 'video-3', 'python'),
-  (14, 'video-3', 'pandas'),
-  (15, 'video-3', 'data-processing'),
-  (16, 'video-3', 'csv'),
-  (17, 'video-3', 'data-cleaning'),
-  (18, 'video-3', 'etl'),
-  (19, 'video-4', 'automation'),
-  (20, 'video-4', 'ai'),
-  (21, 'video-4', 'marketing'),
-  (22, 'video-4', 'n8n'),
-  (23, 'video-4', 'notion'),
-  (24, 'video-4', 'content-creation'),
-  (25, 'video-4', 'no-code'),
-  (26, 'video-5', 'automation'),
-  (27, 'video-5', 'ai'),
-  (28, 'video-5', 'sales'),
-  (29, 'video-5', 'n8n'),
-  (30, 'video-5', 'crm'),
-  (31, 'video-5', 'hubspot'),
-  (32, 'video-5', 'lead-research'),
-  (33, 'video-5', 'personalization'),
-  (34, 'video-6', 'automation'),
-  (35, 'video-6', 'ai'),
-  (36, 'video-6', 'finance'),
-  (37, 'video-6', 'n8n'),
-  (38, 'video-6', 'monitoring'),
-  (39, 'video-6', 'financial-news'),
-  (40, 'video-6', 'openrouter'),
-  (41, 'video-6', 'jinaai');
-
--- video_playlists
-INSERT INTO video_playlists (id, name, description, thumbnail, video_count) VALUES
-  ('playlist-python-data', 'Serie: Python para Data Engineering', 'Serie completa de tutoriales de Python aplicado a ingeniería de datos', '', 2),
-  ('playlist-mercadolibre', 'Insights desde MercadoLibre', 'Experiencias y aprendizajes trabajando en una de las tech companies más grandes de Latinoamérica', '', 2);
-SELECT setval('video_tags_id_seq', 41);
 
 -- tax_calculator_params
 INSERT INTO tax_calculator_params (id, period, gni, deduccion_especial, conyuge, hijo, hijo_incapacitado,
@@ -497,31 +422,22 @@ INSERT INTO plazo_fijo_rates (period, monthly_rate) VALUES
   ('2026-01', 2.75),
   ('2026-02', 2.75);
 
--- ai_models — prices in USD per 1M tokens (updated Feb 2026)
-INSERT INTO ai_models (name, provider, input_per_1m, output_per_1m, color_class, sort_order) VALUES
-  ('GPT-4o', 'OpenAI', 2.50, 10.00, 'text-green-400', 0),
-  ('GPT-4o mini', 'OpenAI', 0.15, 0.60, 'text-green-300', 1),
-  ('o3-mini', 'OpenAI', 1.10, 4.40, 'text-green-500', 2),
-  ('Claude 3.5 Sonnet', 'Anthropic', 3.00, 15.00, 'text-orange-400', 3),
-  ('Claude 3.5 Haiku', 'Anthropic', 0.80, 4.00, 'text-orange-300', 4),
-  ('Gemini 2.0 Flash', 'Google', 0.10, 0.40, 'text-blue-400', 5),
-  ('Gemini 2.0 Flash-Lite', 'Google', 0.075, 0.30, 'text-blue-300', 6),
-  ('Grok-2', 'xAI', 2.00, 10.00, 'text-purple-400', 7);
 
 -- neil_config (JSONB blobs)
 INSERT INTO neil_config (id, meta, brand, hero, flags, pre_cooling, europe, contact, footer, automations, sales_proposal) VALUES
   (1,
-   '{"siteName": "Neil Climatizadores", "siteUrl": "https://neil.com.ar", "language": "es", "availableLangs": ["es", "en", "it", "fr", "pt", "de"], "googleSiteVerification": ""}'::jsonb,
-   '{"name": "Neil", "legalName": "Neil Climatizadores", "tagline": "Tecnología que te acompaña", "founded": "1990s", "yearsOfExperience": "30+", "logo": "/neil-site/images/logo-neil-transparent.png", "logo02": "/neil-site/images/logo-neil-02.png", "faviconN": "/neil-site/favicon.png", "patent": "AR-031005B1", "primaryColor": "#0CC1C1", "accentColor": "#FF6B35"}'::jsonb,
-   '{"backgroundImages": ["/neil-site/images/hero-climatizadores.jpg", "/neil-site/images/hero-aire.jpg", "/neil-site/images/caldera.png"], "stats": [{"value": "30+", "labelKey": "hero.statYears"}, {"value": "100s", "labelKey": "hero.statDealers"}, {"value": "5", "labelKey": "hero.statCategories"}, {"value": "6", "labelKey": "hero.statLanguages"}]}'::jsonb,
-   '{"es": "/neil-site/images/flag-es.png", "en": "/neil-site/images/flag-en.png", "it": "/neil-site/images/flag-it.png", "fr": "/neil-site/images/flag-fr.png", "pt": "/neil-site/images/flag-pt.png", "de": "/neil-site/images/flag-de.png"}'::jsonb,
-   '{"patent": "AR-031005B1", "image": "/neil-site/images/bomba.png", "diagramImage": "/neil-site/images/c260.png"}'::jsonb,
-   '{"galleryImages": ["/neil-site/images/europa1.png", "/neil-site/images/europa2.png", "/neil-site/images/europa3.png", "/neil-site/images/europa4.png", "/neil-site/images/europa5.png"], "dealerUrl": "https://neil.com.ar/revendedores-europa/"}'::jsonb,
-   '{"location": {"address": "Av. Bicentenario 459 (Ex Gral. Paz)", "city": "Merlo", "province": "Buenos Aires", "country": "Argentina", "fullAddress": "Av. Bicentenario 459, Merlo, Bs. As."}, "emails": ["info@neil.com.ar", "ventas@neil.com.ar", "sales@neil.com.ar"], "phones": ["(54-220) 486-5578", "(54-11) 6385 0209", "0800-222-0177"], "whatsapp": {"sales": "https://wa.me/5491143850209", "support": "https://wa.me/5492204865578"}, "social": {"facebook": "https://www.facebook.com/ClimatizadoresNeil/", "instagram": "https://www.instagram.com/neilclimatizadores/", "youtube": "https://www.youtube.com/channel/UCBeCxb8cuDp5ng1GlGq8EHg"}, "store": "https://neil.com.ar/tienda/"}'::jsonb,
-   '{"links": [{"key": "footer.linkPrivacy", "url": "https://neil.com.ar/politica-de-privacidad/"}, {"key": "footer.linkTerms", "url": "https://neil.com.ar/terminos-y-condiciones/"}, {"key": "footer.linkDealers", "url": "https://neil.com.ar/revendedores/"}, {"key": "footer.linkSupport", "url": "https://neil.com.ar/soporte-tecnico/"}]}'::jsonb,
-   '{"contactLead": {"title": "Automatización de Lead de Contacto", "steps": ["El formulario captura datos del interesado", "n8n procesa y clasifica el lead por idioma/país", "Se envía email al área de ventas/soporte internacional", "CRM actualizado automáticamente", "Lead recibe email de confirmación personalizado en su idioma"], "techStack": [{"name": "n8n", "role": "Orquestador de workflows"}, {"name": "Gmail API", "role": "Notificaciones automáticas"}, {"name": "Google Sheets", "role": "Registro de leads"}, {"name": "WhatsApp Business API", "role": "Alertas al equipo de ventas"}], "benefits": ["Respuesta en < 5 minutos al cliente", "Clasificación automática por idioma", "Cero pérdida de leads"]}, "quoteRequest": {"title": "Automatización de Solicitud de Cotización", "steps": ["Cliente selecciona producto y completa datos del vehículo", "n8n genera cotización preliminar con precios actualizados", "Área comercial recibe resumen con perfil del cliente", "PDF de cotización enviado automáticamente al cliente", "Seguimiento automático a las 48hs si no hay respuesta"], "techStack": [{"name": "n8n", "role": "Generación de flujo de cotización"}, {"name": "PDF API", "role": "Generación de cotización en PDF"}, {"name": "Gmail API", "role": "Envío automatizado"}, {"name": "Airtable / CRM", "role": "Seguimiento de oportunidades"}], "benefits": ["Cotización automática en minutos", "Reducción de 80% en tiempo de respuesta", "Pipeline de ventas siempre actualizado"]}}'::jsonb,
-   '{"badge": "PROPUESTA COMERCIAL", "disclaimer": "Esta sección es temporal y no será visible al cliente final", "headline": "Neil.com.ar necesita una presencia digital a la altura de su producto", "comparison": {"legacy": ["Diseño WordPress desactualizado de 2019", "Sin soporte para múltiples idiomas estructurado", "Catálogo de productos difícil de navegar", "Sin tracking de leads ni automatizaciones", "Hosting pago con performance variable", "Sin sección clara para el mercado europeo"], "new": ["Landing premium Dark Tech con Framer Motion", "6 idiomas integrados (ES, EN, IT, FR, PT, DE)", "Showcase de productos por categoría con specs técnicas", "Leads capturados y procesados por n8n automáticamente", "$0 de hosting permanente en GitHub Pages", "Sección Europa dedicada con galería de motorhomes"]}, "impactTitle": "Impacto en el negocio", "impactItems": [{"value": "−80%", "label": "Tiempo de respuesta a leads"}, {"value": "×3", "label": "Conversión de visitante a cotización"}, {"value": "$0", "label": "Hosting anual"}, {"value": "6", "label": "Idiomas para mercado global"}], "departments": [{"name": "Ventas Internacional", "icon": "Globe", "automations": ["Lead scoring automático por país/idioma", "Seguimiento de cotizaciones en múltiples monedas", "Notificaciones a representantes europeos por WhatsApp"]}, {"name": "Soporte Técnico", "icon": "Wrench", "automations": ["Ticket de soporte generado automáticamente", "FAQ en 6 idiomas con acceso rápido a manuales", "Alertas de garantía próxima a vencer"]}, {"name": "E-Commerce", "icon": "ShoppingCart", "automations": ["Sincronización de stock en tiempo real", "Abandono de carrito con email de seguimiento", "Confirmación de compra en idioma del cliente"]}, {"name": "Marketing", "icon": "BarChart", "automations": ["Dashboard GA4 unificado por mercado", "Campañas segmentadas por idioma y producto", "Reportes semanales automáticos de rendimiento"]}, {"name": "Revendedores", "icon": "Users", "automations": ["Portal de solicitud de revendedor automatizado", "Onboarding de nuevo revendedor con materiales", "Reportes de ventas por zona geográfica"]}, {"name": "Administración", "icon": "FileText", "automations": ["Facturación automática post-compra", "Seguimiento de garantías y RMA", "Conciliación de ventas por canal"]}], "consultingUrl": "https://www.educacionit.com/consulting/", "consultingCta": "Ver más proyectos y servicios de automatización", "signature": "EducacionIT", "signatureUrl": "https://www.educacionit.com"}'::jsonb
+   '{"siteName": "Neil Climatizadores", "siteUrl": "https://neil.com.ar", "language": "es", "availableLangs": ["es", "en", "it", "fr", "pt", "de"], "googleSiteVerification": ""}',
+   '{"name": "Neil", "legalName": "Neil Climatizadores", "tagline": "Tecnología que te acompaña", "founded": "1990s", "yearsOfExperience": "30+", "logo": "/neil-site/images/logo-neil-transparent.png", "logo02": "/neil-site/images/logo-neil-02.png", "faviconN": "/neil-site/favicon.png", "patent": "AR-031005B1", "primaryColor": "#0CC1C1", "accentColor": "#FF6B35"}',
+   '{"backgroundImages": ["/neil-site/images/hero-climatizadores.jpg", "/neil-site/images/hero-aire.jpg", "/neil-site/images/caldera.png"], "stats": [{"value": "30+", "labelKey": "hero.statYears"}, {"value": "100s", "labelKey": "hero.statDealers"}, {"value": "5", "labelKey": "hero.statCategories"}, {"value": "6", "labelKey": "hero.statLanguages"}]}',
+   '{"es": "/neil-site/images/flag-es.png", "en": "/neil-site/images/flag-en.png", "it": "/neil-site/images/flag-it.png", "fr": "/neil-site/images/flag-fr.png", "pt": "/neil-site/images/flag-pt.png", "de": "/neil-site/images/flag-de.png"}',
+   '{"patent": "AR-031005B1", "image": "/neil-site/images/bomba.png", "diagramImage": "/neil-site/images/c260.png"}',
+   '{"galleryImages": ["/neil-site/images/europa1.png", "/neil-site/images/europa2.png", "/neil-site/images/europa3.png", "/neil-site/images/europa4.png", "/neil-site/images/europa5.png"], "dealerUrl": "https://neil.com.ar/revendedores-europa/"}',
+   '{"location": {"address": "Av. Bicentenario 459 (Ex Gral. Paz)", "city": "Merlo", "province": "Buenos Aires", "country": "Argentina", "fullAddress": "Av. Bicentenario 459, Merlo, Bs. As."}, "emails": ["info@neil.com.ar", "ventas@neil.com.ar", "sales@neil.com.ar"], "phones": ["(54-220) 486-5578", "(54-11) 6385 0209", "0800-222-0177"], "whatsapp": {"sales": "https://wa.me/5491143850209", "support": "https://wa.me/5492204865578"}, "social": {"facebook": "https://www.facebook.com/ClimatizadoresNeil/", "instagram": "https://www.instagram.com/neilclimatizadores/", "youtube": "https://www.youtube.com/channel/UCBeCxb8cuDp5ng1GlGq8EHg"}, "store": "https://neil.com.ar/tienda/"}',
+   '{"links": [{"key": "footer.linkPrivacy", "url": "https://neil.com.ar/politica-de-privacidad/"}, {"key": "footer.linkTerms", "url": "https://neil.com.ar/terminos-y-condiciones/"}, {"key": "footer.linkDealers", "url": "https://neil.com.ar/revendedores/"}, {"key": "footer.linkSupport", "url": "https://neil.com.ar/soporte-tecnico/"}]}',
+   '{"contactLead": {"title": "Automatización de Lead de Contacto", "steps": ["El formulario captura datos del interesado", "n8n procesa y clasifica el lead por idioma/país", "Se envía email al área de ventas/soporte internacional", "CRM actualizado automáticamente", "Lead recibe email de confirmación personalizado en su idioma"], "techStack": [{"name": "n8n", "role": "Orquestador de workflows"}, {"name": "Gmail API", "role": "Notificaciones automáticas"}, {"name": "Google Sheets", "role": "Registro de leads"}, {"name": "WhatsApp Business API", "role": "Alertas al equipo de ventas"}], "benefits": ["Respuesta en < 5 minutos al cliente", "Clasificación automática por idioma", "Cero pérdida de leads"]}, "quoteRequest": {"title": "Automatización de Solicitud de Cotización", "steps": ["Cliente selecciona producto y completa datos del vehículo", "n8n genera cotización preliminar con precios actualizados", "Área comercial recibe resumen con perfil del cliente", "PDF de cotización enviado automáticamente al cliente", "Seguimiento automático a las 48hs si no hay respuesta"], "techStack": [{"name": "n8n", "role": "Generación de flujo de cotización"}, {"name": "PDF API", "role": "Generación de cotización en PDF"}, {"name": "Gmail API", "role": "Envío automatizado"}, {"name": "Airtable / CRM", "role": "Seguimiento de oportunidades"}], "benefits": ["Cotización automática en minutos", "Reducción de 80% en tiempo de respuesta", "Pipeline de ventas siempre actualizado"]}}',
+   '{"badge": "PROPUESTA COMERCIAL", "disclaimer": "Esta sección es temporal y no será visible al cliente final", "headline": "Neil.com.ar necesita una presencia digital a la altura de su producto", "comparison": {"legacy": ["Diseño WordPress desactualizado de 2019", "Sin soporte para múltiples idiomas estructurado", "Catálogo de productos difícil de navegar", "Sin tracking de leads ni automatizaciones", "Hosting pago con performance variable", "Sin sección clara para el mercado europeo"], "new": ["Landing premium Dark Tech con Framer Motion", "6 idiomas integrados (ES, EN, IT, FR, PT, DE)", "Showcase de productos por categoría con specs técnicas", "Leads capturados y procesados por n8n automáticamente", "$0 de hosting permanente en GitHub Pages", "Sección Europa dedicada con galería de motorhomes"]}, "impactTitle": "Impacto en el negocio", "impactItems": [{"value": "−80%", "label": "Tiempo de respuesta a leads"}, {"value": "×3", "label": "Conversión de visitante a cotización"}, {"value": "$0", "label": "Hosting anual"}, {"value": "6", "label": "Idiomas para mercado global"}], "departments": [{"name": "Ventas Internacional", "icon": "Globe", "automations": ["Lead scoring automático por país/idioma", "Seguimiento de cotizaciones en múltiples monedas", "Notificaciones a representantes europeos por WhatsApp"]}, {"name": "Soporte Técnico", "icon": "Wrench", "automations": ["Ticket de soporte generado automáticamente", "FAQ en 6 idiomas con acceso rápido a manuales", "Alertas de garantía próxima a vencer"]}, {"name": "E-Commerce", "icon": "ShoppingCart", "automations": ["Sincronización de stock en tiempo real", "Abandono de carrito con email de seguimiento", "Confirmación de compra en idioma del cliente"]}, {"name": "Marketing", "icon": "BarChart", "automations": ["Dashboard GA4 unificado por mercado", "Campañas segmentadas por idioma y producto", "Reportes semanales automáticos de rendimiento"]}, {"name": "Revendedores", "icon": "Users", "automations": ["Portal de solicitud de revendedor automatizado", "Onboarding de nuevo revendedor con materiales", "Reportes de ventas por zona geográfica"]}, {"name": "Administración", "icon": "FileText", "automations": ["Facturación automática post-compra", "Seguimiento de garantías y RMA", "Conciliación de ventas por canal"]}], "consultingUrl": "https://www.educacionit.com/consulting/", "consultingCta": "Ver más proyectos y servicios de automatización", "signature": "EducacionIT", "signatureUrl": "https://www.educacionit.com"}'
 );
+
 
 -- neil_product_categories
 INSERT INTO neil_product_categories (id, sort_order) VALUES
@@ -533,24 +449,23 @@ INSERT INTO neil_product_categories (id, sort_order) VALUES
 
 -- neil_product_models
 INSERT INTO neil_product_models (id, category_id, name, description, image, features, sort_order) VALUES
-  (1, 'climatizadores', 'Slim Full', '', '/neil-site/images/slim-full.png', '[]'::jsonb, 0),
-  (2, 'climatizadores', 'Master', '', '/neil-site/images/master.png', '[]'::jsonb, 1),
-  (3, 'climatizadores', 'Neil Camper', '', '/neil-site/images/slim-full.png', '[]'::jsonb, 2),
-  (4, 'climatizadores', 'Camper Patagonia', '', '/neil-site/images/slim-full.png', '[]'::jsonb, 3),
-  (5, 'climatizadores', 'Camper Solar', '', '/neil-site/images/slim-full.png', '[]'::jsonb, 4),
-  (6, 'climatizadores', 'Premium 700', '', '/neil-site/images/master.png', '[]'::jsonb, 5),
-  (7, 'climatizadores', 'Essence', '', '/neil-site/images/master.png', '[]'::jsonb, 6),
-  (8, 'aire-acondicionado', 'HDK 2200', '', '/neil-site/images/hdk-2200.png', '[]'::jsonb, 0),
-  (9, 'aire-acondicionado', 'HDK 2800', '', '/neil-site/images/hdk-2800.png', '[]'::jsonb, 1),
-  (10, 'aire-acondicionado', 'HDK 3300', '', '/neil-site/images/hdk-3300.png', '[]'::jsonb, 2),
-  (11, 'calderas', 'HE4400 PRO 12V', '', '/neil-site/images/caldera.png', '[]'::jsonb, 0),
-  (12, 'calderas', 'HE4400 PRO 24V', '', '/neil-site/images/caldera.png', '[]'::jsonb, 1),
-  (13, 'energia', 'Genki 800W', '', '/neil-site/images/genki.png', '[]'::jsonb, 0),
-  (14, 'energia', 'Genki 1200W', '', '/neil-site/images/genki.png', '[]'::jsonb, 1),
-  (15, 'energia', 'Kit Solar Neil', '', '/neil-site/images/kit-solar.png', '[]'::jsonb, 2),
-  (16, 'accesorios', 'Carjack 12V', '', '/neil-site/images/carjack.png', '[]'::jsonb, 0),
-  (17, 'accesorios', 'TPMS', '', '/neil-site/images/tpms.png', '[]'::jsonb, 1);
-SELECT setval('neil_product_models_id_seq', 17);
+  (1, 'climatizadores', 'Slim Full', '', '/neil-site/images/slim-full.png', '[]', 0),
+  (2, 'climatizadores', 'Master', '', '/neil-site/images/master.png', '[]', 1),
+  (3, 'climatizadores', 'Neil Camper', '', '/neil-site/images/slim-full.png', '[]', 2),
+  (4, 'climatizadores', 'Camper Patagonia', '', '/neil-site/images/slim-full.png', '[]', 3),
+  (5, 'climatizadores', 'Camper Solar', '', '/neil-site/images/slim-full.png', '[]', 4),
+  (6, 'climatizadores', 'Premium 700', '', '/neil-site/images/master.png', '[]', 5),
+  (7, 'climatizadores', 'Essence', '', '/neil-site/images/master.png', '[]', 6),
+  (8, 'aire-acondicionado', 'HDK 2200', '', '/neil-site/images/hdk-2200.png', '[]', 0),
+  (9, 'aire-acondicionado', 'HDK 2800', '', '/neil-site/images/hdk-2800.png', '[]', 1),
+  (10, 'aire-acondicionado', 'HDK 3300', '', '/neil-site/images/hdk-3300.png', '[]', 2),
+  (11, 'calderas', 'HE4400 PRO 12V', '', '/neil-site/images/caldera.png', '[]', 0),
+  (12, 'calderas', 'HE4400 PRO 24V', '', '/neil-site/images/caldera.png', '[]', 1),
+  (13, 'energia', 'Genki 800W', '', '/neil-site/images/genki.png', '[]', 0),
+  (14, 'energia', 'Genki 1200W', '', '/neil-site/images/genki.png', '[]', 1),
+  (15, 'energia', 'Kit Solar Neil', '', '/neil-site/images/kit-solar.png', '[]', 2),
+  (16, 'accesorios', 'Carjack 12V', '', '/neil-site/images/carjack.png', '[]', 0),
+  (17, 'accesorios', 'TPMS', '', '/neil-site/images/tpms.png', '[]', 1);
 
 -- neil_translations (6 langs × 114 keys)
 INSERT INTO neil_translations (id, lang, key, value) VALUES
@@ -1238,22 +1153,21 @@ INSERT INTO neil_translations (id, lang, key, value) VALUES
   (682, 'pt', 'salesProposal.automationsTitle', 'Automações por área'),
   (683, 'pt', 'salesProposal.consultingCta', 'Ver mais projetos de automação'),
   (684, 'pt', 'salesProposal.signatureLabel', 'Preparado por');
-SELECT setval('neil_translations_id_seq', 684);
 
 -- ep_config (JSONB blobs — everything except history timeline/gallery)
 INSERT INTO ep_config (id, meta, brand, hero, about, services, quality, values_section, contact, footer, automations, sales_proposal) VALUES
   (1,
-   '{"siteName": "El Portugués S.A.", "siteUrl": "https://www.educacionit.com/elportugues", "description": "Transporte El Portugués Logística y Distribución S.A. — Más de 80 años de experiencia en logística, distribución y almacenamiento. Certificados ISO 9001:2015.", "keywords": "logística, distribución, almacenamiento, transporte, AMBA, Argentina, ISO 9001", "language": "es-AR"}'::jsonb,
-   '{"name": "El Portugués", "legalName": "Transporte El Portugués Logística y Distribución S.A.", "tagline": "Logística, distribución y almacenamiento", "subTagline": "Nuestro radio de operaciones se extiende desde el AMBA a cualquier región del país", "founded": 1927, "yearsOfExperience": "80+", "logo": "https://elportuguessa.com.ar/wp-content/uploads/2024/07/logo-el-protugues-footer.png", "logoFooter": "https://elportuguessa.com.ar/wp-content/uploads/2024/07/logo-el-protugues-footer.png", "primaryColor": "#0CC1C1", "accentColor": "#2D4F8F"}'::jsonb,
-   '{"headline": "Logística", "headlineHighlight": "distribución y almacenamiento", "subheadline": "Nuestro radio de operaciones se extiende desde el AMBA a cualquier región del país", "cta": {"primary": {"text": "Solicitar Cotización", "anchor": "#contacto"}, "secondary": {"text": "Conocer Servicios", "anchor": "#servicios"}}, "stats": [{"value": "80+", "label": "Años de experiencia"}, {"value": "70+", "label": "Equipos propios"}, {"value": "8.200", "label": "m² de depósito"}, {"value": "ISO 9001", "label": "Certificación :2015"}], "backgroundImages": ["https://elportuguessa.com.ar/wp-content/uploads/2024/07/EP-Home-1-scaled.jpg", "https://elportuguessa.com.ar/wp-content/uploads/2024/07/EP-Home-2-scaled.jpg", "https://elportuguessa.com.ar/wp-content/uploads/2024/07/EP-Home-3-scaled.jpg"]}'::jsonb,
-   '{"sectionLabel": "// bienvenidos A", "title": "Transporte El Portugués S.A.", "description": "Con ocho décadas de experiencia en el mercado, en Transporte El Portugués Logística y Distribución S.A., nos hemos consolidado como una empresa líder en la prestación de servicios logísticos, de distribución y almacenaje. Nos destacamos por nuestra capacidad para ofrecer soluciones ágiles y efectivas, adaptadas específicamente a las necesidades de cada uno de nuestros clientes.", "image": "https://elportuguessa.com.ar/wp-content/uploads/2024/11/quienes-somos-2.png", "imageAlt": "Equipo El Portugués S.A.", "pillars": [{"number": "01", "title": "Logística", "description": "Contamos con una flota de transporte propia de más de 70 equipos"}, {"number": "02", "title": "Distribución", "description": "Contamos con una red de operaciones que abarca el AMBA y distintos puntos del país"}, {"number": "03", "title": "Almacenamiento", "description": "Contamos con depósitos diseñados y equipados para el correcto almacenamiento de las mercaderías"}]}'::jsonb,
-   '{"sectionLabel": "// Soluciones", "title": "Logísticas Integradas para su Negocio", "description": "En Transporte El Portugués Logística y Distribución SA, estamos en constante evolución junto a nuestros clientes, ofreciendo una gama completa de servicios logísticos diseñados para adaptarse a las necesidades cambiantes de su negocio.", "heroImage": "https://elportuguessa.com.ar/wp-content/uploads/2024/08/back-hero-interior-servicios.jpg", "categories": [{"id": "transporte", "title": "Gestión de Transporte", "icon": "Truck", "services": [{"number": "01", "title": "Cargas Generales", "description": "Transporte y distribución de cargas generales en toda la región AMBA y el interior del país."}, {"number": "02", "title": "Cargas Refrigeradas y Congeladas", "description": "Transporte y distribución con cadena de frío garantizada, hasta -20 °C."}, {"number": "03", "title": "Cargas Consolidadas y Completas (LTL/FTL)", "description": "Soluciones flexibles tanto para cargas parciales como completas."}, {"number": "04", "title": "Cadenas de Retail", "description": "Abastecimiento especializado a cadenas de retail con gestión de ventanas horarias."}, {"number": "05", "title": "Logística Inversa", "description": "Gestión completa de devoluciones y logística inversa."}, {"number": "06", "title": "Habilitaciones", "description": "Operaciones con habilitaciones SENASA, Municipales, REBA y más."}], "image": "https://elportuguessa.com.ar/wp-content/uploads/2024/07/back-distribucion-2.png"}, {"id": "almacenaje", "title": "Gestión de Almacenes", "icon": "Warehouse", "highlight": "8.200 m²", "highlightLabel": "disponible para su operación", "description": "Almacenes con un diseño inteligente y prácticas de almacenamiento ágil, aseguramos la guarda efectiva de los productos y rápida disponibilidad para el siguiente paso en la cadena de suministro.", "types": ["Almacén de secos o temperatura ambiente", "Almacén refrigerado, con cámaras de entre 3 y 12 ºC", "Almacén con Temperatura controlada"], "features": ["Recepción, acondicionamiento y clasificación", "Consolidado y desconsolidado de Contenedores", "Estibaje y movimiento de cargas", "Picking y planificación de abastecimiento", "Almacenaje de cargas secas y refrigeradas", "Gestión de Devoluciones e Identificación de Material No Conforme", "Gestión integral de stocks", "Auditoría y control permanente"], "security": "Vigilancia, Monitoreo y Alarmas las 24 horas", "images": ["https://elportuguessa.com.ar/wp-content/uploads/2024/07/img-deposito-3100-1.png", "https://elportuguessa.com.ar/wp-content/uploads/2024/07/img-deposito-5100-1.png"]}], "coverage": {"title": "Nuestra Cobertura Logística", "description": "Contamos con una red de operaciones que abarca el AMBA y distintos puntos del país, con la flexibilidad de ampliar este alcance según los requerimientos de cada cliente.", "regions": ["AMBA", "Gran Buenos Aires", "Interior de la Provincia", "Interior del País"]}}'::jsonb,
-   '{"sectionLabel": "// ISO 9001:2015", "title": "Política de Gestión de Calidad", "certImage": "https://elportuguessa.com.ar/wp-content/uploads/2024/08/certificacion-iso.png", "certImages": ["https://elportuguessa.com.ar/wp-content/uploads/2025/08/certificacion-iso-3.png", "https://elportuguessa.com.ar/wp-content/uploads/2025/08/certificacion-iso-4.png"], "systemImage": "https://elportuguessa.com.ar/wp-content/uploads/2024/08/img-sistema-de-gestion.png", "commitments": ["El Portugués Logística y Distribución S.A brinda servicios de almacenamiento y transporte de alimentos a sus clientes, asumiendo como política de la calidad los lineamientos en conformidad con los requisitos de la norma ISO 9001:2015.", "La principal preocupación es la convicción de lograr la máxima satisfacción de nuestros clientes, asegurando los más altos niveles de calidad, eficacia e inocuidad alimentaria.", "Nos enfocamos constantemente para que nuestros servicios se enmarquen en la mejora continua de la eficacia de nuestro sistema de gestión de la calidad.", "Llevamos adelante estos compromisos con la participación activa de nuestros colaboradores, a quienes les brindamos capacitación y formación permanente."]}'::jsonb,
-   '{"sectionLabel": "// Nuestro Compromiso con la", "title": "Calidad y la Integridad", "description": "En Transporte El Portugués Logística y Distribución S.A., nos regimos por valores fundamentales que son la base de nuestra identidad como organización.", "items": [{"number": "01", "title": "Eficiencia", "description": "El compromiso con la satisfacción del cliente, la integridad en cada acción, el valor de nuestra palabra y el profesionalismo en todo lo que hacemos son pilares que guían nuestro trabajo a lo largo del tiempo.", "icon": "Zap"}, {"number": "02", "title": "Satisfacción del Cliente", "description": "Estos valores no solo nos nutren como organización, sino que también son la fuerza impulsora detrás de cada uno de nuestros logros y la razón por la cual nuestros clientes confían en nosotros.", "icon": "Heart"}, {"number": "03", "title": "Excelencia", "description": "En Transporte El Portugués, estamos comprometidos a seguir ofreciendo servicios de la más alta calidad y a mantenernos a la vanguardia de la industria, brindando soluciones innovadoras.", "icon": "Star"}]}'::jsonb,
-   '{"sectionLabel": "// Detalles de contacto", "title": "Contáctenos", "description": "Para información, asesoramiento o agendar una reunión, complete nuestro Formulario de Contacto o utilice nuestras otras vías de comunicación.", "location": {"address": "Av. 2 de Abril 1521", "city": "Paso del Rey", "province": "Moreno, Buenos Aires", "country": "Argentina", "fullAddress": "Av. 2 de Abril 1521 – Paso del Rey – Moreno", "accessInfo": "A 200 metros del Acceso Oeste, a mil metros del Camino del Buen Ayre, con conexión directa a la Autopista Panamericana.", "googleMapsUrl": "https://maps.google.com/?q=Av.+2+de+Abril+1521,+Paso+del+Rey,+Moreno,+Buenos+Aires", "coordinates": {"lat": -34.638, "lng": -58.785}}, "emails": [{"address": "administracion@elportuguessa.com.ar", "label": "Administración"}, {"address": "reclamos@elportuguessa.com.ar", "label": "Reclamos"}], "phones": [{"number": "+54 11 5263-3137", "label": "Principal"}], "formTypes": ["Consultas", "Reclamos", "Cotización de servicios"], "formFields": [{"name": "name", "label": "Nombre completo", "type": "text", "required": true}, {"name": "email", "label": "E-mail", "type": "email", "required": true}, {"name": "phone", "label": "Teléfono", "type": "tel", "required": false}, {"name": "company", "label": "Empresa", "type": "text", "required": false}, {"name": "type", "label": "Tipo de mensaje", "type": "select", "required": true}, {"name": "message", "label": "Mensaje", "type": "textarea", "required": true}]}'::jsonb,
-   '{"copyright": "© 2025 Transporte El Portugués Logística y Distribución S.A. Todos los derechos reservados.", "links": [{"label": "Inicio", "anchor": "#inicio"}, {"label": "Nosotros", "anchor": "#nosotros"}, {"label": "Servicios", "anchor": "#servicios"}, {"label": "Historia", "anchor": "#historia"}, {"label": "Contacto", "anchor": "#contacto"}]}'::jsonb,
-   '{"contactLead": {"id": "contactLead", "title": "Lead Capture & Notificación Automática", "triggerLabel": "¿Qué sucede cuando enviás este formulario?", "description": "Al enviar el formulario de contacto o reclamo, se dispara un workflow en n8n que captura el lead, lo registra en el CRM y notifica al equipo comercial en segundos.", "steps": ["El formulario envía los datos al webhook de n8n vía HTTPS", "n8n valida y enriquece los datos del lead (empresa, sector, urgencia)", "Se crea un registro automático en el CRM con todos los campos del formulario", "Se dispara un e-mail de respuesta automática al cliente confirmando la recepción", "El equipo comercial recibe una notificación instantánea por WhatsApp Business y/o Slack", "Se agenda una tarea de seguimiento en el calendario del responsable asignado"], "techStack": [{"name": "n8n", "role": "Orquestador de workflows"}, {"name": "Webhook", "role": "Trigger HTTP"}, {"name": "Gmail API", "role": "E-mail automático al cliente"}, {"name": "WhatsApp Business", "role": "Notificación al equipo"}, {"name": "Google Sheets / CRM", "role": "Registro del lead"}, {"name": "GA4", "role": "Tracking del evento lead_form_sent"}], "benefits": ["Tiempo de respuesta < 2 minutos vs. horas en el proceso actual", "Cero leads perdidos por falta de seguimiento manual", "Historial centralizado de cada contacto desde el primer mensaje", "El equipo comercial actúa sobre datos calientes, no sobre un inbox desordenado", "Escala sin contratar personal adicional"]}, "quoteRequest": {"id": "quoteRequest", "title": "Pipeline de Cotización Automatizado", "triggerLabel": "¿Qué sucede cuando solicitás una cotización?", "description": "Al solicitar una cotización de servicios, n8n inicia un pipeline completo: registra la oportunidad, notifica al área comercial, y puede pre-calcular una estimación de precio basada en los datos ingresados.", "steps": ["El formulario envía la solicitud al webhook de cotización de n8n", "n8n extrae los parámetros clave: tipo de carga, origen, destino, frecuencia", "Se crea una oportunidad en el pipeline comercial con estado ''Nueva''", "El sistema pre-calcula una estimación de rango de precio según tarifario vigente", "Se envía al cliente una confirmación con plazo estimado de respuesta formal", "El área comercial recibe un brief completo para elaborar la cotización definitiva", "Un reminder automático notifica al equipo si no se respondió en 24 horas"], "techStack": [{"name": "n8n", "role": "Orquestador del pipeline"}, {"name": "Webhook", "role": "Trigger HTTP"}, {"name": "Gmail API", "role": "Confirmación al cliente y cotización"}, {"name": "WhatsApp Business", "role": "Alerta urgente al área comercial"}, {"name": "Google Sheets", "role": "Tarifario y registro de oportunidades"}, {"name": "Slack / Teams", "role": "Canal de notificación interna"}, {"name": "GA4", "role": "Tracking del evento lead_form_sent"}], "benefits": ["El cliente recibe una pre-respuesta inmediata, mejorando la percepción de servicio", "El área comercial prioriza automáticamente por volumen y urgencia", "Seguimiento de conversión de cotización a contrato desde el día cero", "Elimina el riesgo de perder una oportunidad por demoras administrativas", "Datos históricos de cotizaciones para ajustar tarifas y detectar tendencias"]}}'::jsonb,
-   '{"badge": "PROPUESTA COMERCIAL", "disclaimer": "Esta sección es de uso interno y temporal. Está dirigida al equipo decisor de El Portugués S.A. para evaluar la propuesta de migración y los servicios adicionales de automatización. No será visible en el sitio final.", "headline": "De un sitio legacy a una plataforma de negocios", "subheadline": "Lo que construimos en esta propuesta no es solo un rediseño. Es la base tecnológica para digitalizar las operaciones de El Portugués S.A. y convertir su presencia online en un activo que genera valor real.", "comparison": {"legacyLabel": "Sitio Legacy (Actual)", "newLabel": "Esta Propuesta", "legacyItems": ["WordPress con plantilla genérica, sin diferenciación", "Sin identidad visual de industria tech-logistics", "Formulario de contacto que llega a un inbox sin gestión", "Sin tracking de comportamiento ni métricas de conversión", "Imágenes y contenido sin estructura ni mantenimiento claro", "Sin automatizaciones: cada contacto requiere acción manual", "Velocidad y SEO limitados por plugins de WordPress", "Sin escalabilidad hacia un portal de clientes o tracking"], "newItems": ["Next.js 14 estático: carga instantánea, sin servidor, costo cero de hosting", "Estética ''Deep Dark Tech'' alineada con empresas logísticas líderes globales", "Formulario conectado a pipeline de automatización n8n desde el día uno", "GA4 con eventos custom: lead_form_sent, service_view, scroll_depth", "Toda la data en un content.json tipado, listo para migrar a CMS o base de datos", "Workflows de automatización por departamento listos para activar", "Lighthouse score > 90 en Performance, SEO y Accessibility", "Arquitectura preparada para portal de clientes, tracking de envíos y más"]}, "impactTitle": "Impacto potencial en el negocio", "impactItems": [{"stat": "−80%", "label": "Tiempo de respuesta a leads", "detail": "De horas a menos de 2 minutos con el pipeline n8n activado"}, {"stat": "×3", "label": "Tasa de conversión estimada", "detail": "Sites modernos con formularios automatizados convierten 3x más que formularios sin gestión"}, {"stat": "$0", "label": "Costo de hosting", "detail": "GitHub Pages + Next.js static export: infraestructura sin costos operativos"}, {"stat": "100%", "label": "Disponibilidad", "detail": "Sin servidor propio que mantener, sin caídas por actualizaciones de WordPress"}], "departments": [{"name": "Logística", "icon": "Truck", "color": "#0CC1C1", "automations": ["Tracking en tiempo real: alertas automáticas al cliente cuando el pedido sale, llega o se demora", "Optimización de rutas con IA: integración con Google Maps API para planificar recorridos eficientes", "Reporte diario de KPIs de flota enviado automáticamente a gerencia cada mañana", "Alertas de vencimiento de VTV, seguros y habilitaciones de cada unidad"]}, {"name": "Depósito", "icon": "Warehouse", "color": "#2D4F8F", "automations": ["Control de inventario en tiempo real con alertas de stock mínimo por SKU", "Registro automático de ingresos y egresos de mercadería vía QR o código de barras", "Reporte semanal de rotación de productos y espacio disponible por sector", "Notificación automática al cliente cuando su mercadería está lista para despacho"]}, {"name": "Administración", "icon": "FileText", "color": "#7C3AED", "automations": ["Generación automática de remitos y órdenes de trabajo desde el formulario de cotización", "Seguimiento de facturas impagas con recordatorios automáticos escalonados", "Conciliación bancaria semanal automatizada con alerta de diferencias", "Dashboard en tiempo real de cuentas por cobrar y por pagar"]}, {"name": "Recursos Humanos", "icon": "Users", "color": "#059669", "automations": ["Onboarding digital de choferes: checklist automático de documentación requerida", "Alertas de vencimiento de licencias de conducir y carnets habilitantes", "Gestión de ausencias y licencias con aprobación por WhatsApp", "Encuesta de clima laboral mensual automatizada con análisis de resultados"]}, {"name": "Gerencia", "icon": "BarChart2", "color": "#D97706", "automations": ["Informe ejecutivo semanal automatizado: facturación, entregas, incidentes y satisfacción", "Alertas de desvíos en indicadores clave (KPIs) con umbrales configurables", "Dashboard gerencial en tiempo real con datos de todas las áreas integradas", "Análisis de rentabilidad por cliente, ruta y tipo de servicio generado mensualmente"]}, {"name": "Contabilidad", "icon": "Calculator", "color": "#DC2626", "automations": ["Liquidación automática de haberes basada en horas y rutas del sistema de tracking", "Generación y envío de facturas electrónicas AFIP integradas al ciclo de operaciones", "Reporte mensual de gastos por unidad: combustible, peajes, mantenimiento", "Alertas de retenciones impositivas vencidas y obligaciones fiscales próximas"]}], "consultingUrl": "https://www.educacionit.com/consulting/", "consultingCta": "Ver más servicios y propuestas de valor", "signature": "Creado por EducacionIT como propuesta comercial. Todos los derechos reservados.", "signatureUrl": "https://www.educacionit.com"}'::jsonb
+   '{"siteName": "El Portugués S.A.", "siteUrl": "https://www.educacionit.com/elportugues", "description": "Transporte El Portugués Logística y Distribución S.A. — Más de 80 años de experiencia en logística, distribución y almacenamiento. Certificados ISO 9001:2015.", "keywords": "logística, distribución, almacenamiento, transporte, AMBA, Argentina, ISO 9001", "language": "es-AR"}',
+   '{"name": "El Portugués", "legalName": "Transporte El Portugués Logística y Distribución S.A.", "tagline": "Logística, distribución y almacenamiento", "subTagline": "Nuestro radio de operaciones se extiende desde el AMBA a cualquier región del país", "founded": 1927, "yearsOfExperience": "80+", "logo": "https://elportuguessa.com.ar/wp-content/uploads/2024/07/logo-el-protugues-footer.png", "logoFooter": "https://elportuguessa.com.ar/wp-content/uploads/2024/07/logo-el-protugues-footer.png", "primaryColor": "#0CC1C1", "accentColor": "#2D4F8F"}',
+   '{"headline": "Logística", "headlineHighlight": "distribución y almacenamiento", "subheadline": "Nuestro radio de operaciones se extiende desde el AMBA a cualquier región del país", "cta": {"primary": {"text": "Solicitar Cotización", "anchor": "#contacto"}, "secondary": {"text": "Conocer Servicios", "anchor": "#servicios"}}, "stats": [{"value": "80+", "label": "Años de experiencia"}, {"value": "70+", "label": "Equipos propios"}, {"value": "8.200", "label": "m² de depósito"}, {"value": "ISO 9001", "label": "Certificación :2015"}], "backgroundImages": ["https://elportuguessa.com.ar/wp-content/uploads/2024/07/EP-Home-1-scaled.jpg", "https://elportuguessa.com.ar/wp-content/uploads/2024/07/EP-Home-2-scaled.jpg", "https://elportuguessa.com.ar/wp-content/uploads/2024/07/EP-Home-3-scaled.jpg"]}',
+   '{"sectionLabel": "// bienvenidos A", "title": "Transporte El Portugués S.A.", "description": "Con ocho décadas de experiencia en el mercado, en Transporte El Portugués Logística y Distribución S.A., nos hemos consolidado como una empresa líder en la prestación de servicios logísticos, de distribución y almacenaje. Nos destacamos por nuestra capacidad para ofrecer soluciones ágiles y efectivas, adaptadas específicamente a las necesidades de cada uno de nuestros clientes.", "image": "https://elportuguessa.com.ar/wp-content/uploads/2024/11/quienes-somos-2.png", "imageAlt": "Equipo El Portugués S.A.", "pillars": [{"number": "01", "title": "Logística", "description": "Contamos con una flota de transporte propia de más de 70 equipos"}, {"number": "02", "title": "Distribución", "description": "Contamos con una red de operaciones que abarca el AMBA y distintos puntos del país"}, {"number": "03", "title": "Almacenamiento", "description": "Contamos con depósitos diseñados y equipados para el correcto almacenamiento de las mercaderías"}]}',
+   '{"sectionLabel": "// Soluciones", "title": "Logísticas Integradas para su Negocio", "description": "En Transporte El Portugués Logística y Distribución SA, estamos en constante evolución junto a nuestros clientes, ofreciendo una gama completa de servicios logísticos diseñados para adaptarse a las necesidades cambiantes de su negocio.", "heroImage": "https://elportuguessa.com.ar/wp-content/uploads/2024/08/back-hero-interior-servicios.jpg", "categories": [{"id": "transporte", "title": "Gestión de Transporte", "icon": "Truck", "services": [{"number": "01", "title": "Cargas Generales", "description": "Transporte y distribución de cargas generales en toda la región AMBA y el interior del país."}, {"number": "02", "title": "Cargas Refrigeradas y Congeladas", "description": "Transporte y distribución con cadena de frío garantizada, hasta -20 °C."}, {"number": "03", "title": "Cargas Consolidadas y Completas (LTL/FTL)", "description": "Soluciones flexibles tanto para cargas parciales como completas."}, {"number": "04", "title": "Cadenas de Retail", "description": "Abastecimiento especializado a cadenas de retail con gestión de ventanas horarias."}, {"number": "05", "title": "Logística Inversa", "description": "Gestión completa de devoluciones y logística inversa."}, {"number": "06", "title": "Habilitaciones", "description": "Operaciones con habilitaciones SENASA, Municipales, REBA y más."}], "image": "https://elportuguessa.com.ar/wp-content/uploads/2024/07/back-distribucion-2.png"}, {"id": "almacenaje", "title": "Gestión de Almacenes", "icon": "Warehouse", "highlight": "8.200 m²", "highlightLabel": "disponible para su operación", "description": "Almacenes con un diseño inteligente y prácticas de almacenamiento ágil, aseguramos la guarda efectiva de los productos y rápida disponibilidad para el siguiente paso en la cadena de suministro.", "types": ["Almacén de secos o temperatura ambiente", "Almacén refrigerado, con cámaras de entre 3 y 12 ºC", "Almacén con Temperatura controlada"], "features": ["Recepción, acondicionamiento y clasificación", "Consolidado y desconsolidado de Contenedores", "Estibaje y movimiento de cargas", "Picking y planificación de abastecimiento", "Almacenaje de cargas secas y refrigeradas", "Gestión de Devoluciones e Identificación de Material No Conforme", "Gestión integral de stocks", "Auditoría y control permanente"], "security": "Vigilancia, Monitoreo y Alarmas las 24 horas", "images": ["https://elportuguessa.com.ar/wp-content/uploads/2024/07/img-deposito-3100-1.png", "https://elportuguessa.com.ar/wp-content/uploads/2024/07/img-deposito-5100-1.png"]}], "coverage": {"title": "Nuestra Cobertura Logística", "description": "Contamos con una red de operaciones que abarca el AMBA y distintos puntos del país, con la flexibilidad de ampliar este alcance según los requerimientos de cada cliente.", "regions": ["AMBA", "Gran Buenos Aires", "Interior de la Provincia", "Interior del País"]}}',
+   '{"sectionLabel": "// ISO 9001:2015", "title": "Política de Gestión de Calidad", "certImage": "https://elportuguessa.com.ar/wp-content/uploads/2024/08/certificacion-iso.png", "certImages": ["https://elportuguessa.com.ar/wp-content/uploads/2025/08/certificacion-iso-3.png", "https://elportuguessa.com.ar/wp-content/uploads/2025/08/certificacion-iso-4.png"], "systemImage": "https://elportuguessa.com.ar/wp-content/uploads/2024/08/img-sistema-de-gestion.png", "commitments": ["El Portugués Logística y Distribución S.A brinda servicios de almacenamiento y transporte de alimentos a sus clientes, asumiendo como política de la calidad los lineamientos en conformidad con los requisitos de la norma ISO 9001:2015.", "La principal preocupación es la convicción de lograr la máxima satisfacción de nuestros clientes, asegurando los más altos niveles de calidad, eficacia e inocuidad alimentaria.", "Nos enfocamos constantemente para que nuestros servicios se enmarquen en la mejora continua de la eficacia de nuestro sistema de gestión de la calidad.", "Llevamos adelante estos compromisos con la participación activa de nuestros colaboradores, a quienes les brindamos capacitación y formación permanente."]}',
+   '{"sectionLabel": "// Nuestro Compromiso con la", "title": "Calidad y la Integridad", "description": "En Transporte El Portugués Logística y Distribución S.A., nos regimos por valores fundamentales que son la base de nuestra identidad como organización.", "items": [{"number": "01", "title": "Eficiencia", "description": "El compromiso con la satisfacción del cliente, la integridad en cada acción, el valor de nuestra palabra y el profesionalismo en todo lo que hacemos son pilares que guían nuestro trabajo a lo largo del tiempo.", "icon": "Zap"}, {"number": "02", "title": "Satisfacción del Cliente", "description": "Estos valores no solo nos nutren como organización, sino que también son la fuerza impulsora detrás de cada uno de nuestros logros y la razón por la cual nuestros clientes confían en nosotros.", "icon": "Heart"}, {"number": "03", "title": "Excelencia", "description": "En Transporte El Portugués, estamos comprometidos a seguir ofreciendo servicios de la más alta calidad y a mantenernos a la vanguardia de la industria, brindando soluciones innovadoras.", "icon": "Star"}]}',
+   '{"sectionLabel": "// Detalles de contacto", "title": "Contáctenos", "description": "Para información, asesoramiento o agendar una reunión, complete nuestro Formulario de Contacto o utilice nuestras otras vías de comunicación.", "location": {"address": "Av. 2 de Abril 1521", "city": "Paso del Rey", "province": "Moreno, Buenos Aires", "country": "Argentina", "fullAddress": "Av. 2 de Abril 1521 – Paso del Rey – Moreno", "accessInfo": "A 200 metros del Acceso Oeste, a mil metros del Camino del Buen Ayre, con conexión directa a la Autopista Panamericana.", "googleMapsUrl": "https://maps.google.com/?q=Av.+2+de+Abril+1521,+Paso+del+Rey,+Moreno,+Buenos+Aires", "coordinates": {"lat": -34.638, "lng": -58.785}}, "emails": [{"address": "administracion@elportuguessa.com.ar", "label": "Administración"}, {"address": "reclamos@elportuguessa.com.ar", "label": "Reclamos"}], "phones": [{"number": "+54 11 5263-3137", "label": "Principal"}], "formTypes": ["Consultas", "Reclamos", "Cotización de servicios"], "formFields": [{"name": "name", "label": "Nombre completo", "type": "text", "required": true}, {"name": "email", "label": "E-mail", "type": "email", "required": true}, {"name": "phone", "label": "Teléfono", "type": "tel", "required": false}, {"name": "company", "label": "Empresa", "type": "text", "required": false}, {"name": "type", "label": "Tipo de mensaje", "type": "select", "required": true}, {"name": "message", "label": "Mensaje", "type": "textarea", "required": true}]}',
+   '{"copyright": "© 2025 Transporte El Portugués Logística y Distribución S.A. Todos los derechos reservados.", "links": [{"label": "Inicio", "anchor": "#inicio"}, {"label": "Nosotros", "anchor": "#nosotros"}, {"label": "Servicios", "anchor": "#servicios"}, {"label": "Historia", "anchor": "#historia"}, {"label": "Contacto", "anchor": "#contacto"}]}',
+   '{"contactLead": {"id": "contactLead", "title": "Lead Capture & Notificación Automática", "triggerLabel": "¿Qué sucede cuando enviás este formulario?", "description": "Al enviar el formulario de contacto o reclamo, se dispara un workflow en n8n que captura el lead, lo registra en el CRM y notifica al equipo comercial en segundos.", "steps": ["El formulario envía los datos al webhook de n8n vía HTTPS", "n8n valida y enriquece los datos del lead (empresa, sector, urgencia)", "Se crea un registro automático en el CRM con todos los campos del formulario", "Se dispara un e-mail de respuesta automática al cliente confirmando la recepción", "El equipo comercial recibe una notificación instantánea por WhatsApp Business y/o Slack", "Se agenda una tarea de seguimiento en el calendario del responsable asignado"], "techStack": [{"name": "n8n", "role": "Orquestador de workflows"}, {"name": "Webhook", "role": "Trigger HTTP"}, {"name": "Gmail API", "role": "E-mail automático al cliente"}, {"name": "WhatsApp Business", "role": "Notificación al equipo"}, {"name": "Google Sheets / CRM", "role": "Registro del lead"}, {"name": "GA4", "role": "Tracking del evento lead_form_sent"}], "benefits": ["Tiempo de respuesta < 2 minutos vs. horas en el proceso actual", "Cero leads perdidos por falta de seguimiento manual", "Historial centralizado de cada contacto desde el primer mensaje", "El equipo comercial actúa sobre datos calientes, no sobre un inbox desordenado", "Escala sin contratar personal adicional"]}, "quoteRequest": {"id": "quoteRequest", "title": "Pipeline de Cotización Automatizado", "triggerLabel": "¿Qué sucede cuando solicitás una cotización?", "description": "Al solicitar una cotización de servicios, n8n inicia un pipeline completo: registra la oportunidad, notifica al área comercial, y puede pre-calcular una estimación de precio basada en los datos ingresados.", "steps": ["El formulario envía la solicitud al webhook de cotización de n8n", "n8n extrae los parámetros clave: tipo de carga, origen, destino, frecuencia", "Se crea una oportunidad en el pipeline comercial con estado ''Nueva''", "El sistema pre-calcula una estimación de rango de precio según tarifario vigente", "Se envía al cliente una confirmación con plazo estimado de respuesta formal", "El área comercial recibe un brief completo para elaborar la cotización definitiva", "Un reminder automático notifica al equipo si no se respondió en 24 horas"], "techStack": [{"name": "n8n", "role": "Orquestador del pipeline"}, {"name": "Webhook", "role": "Trigger HTTP"}, {"name": "Gmail API", "role": "Confirmación al cliente y cotización"}, {"name": "WhatsApp Business", "role": "Alerta urgente al área comercial"}, {"name": "Google Sheets", "role": "Tarifario y registro de oportunidades"}, {"name": "Slack / Teams", "role": "Canal de notificación interna"}, {"name": "GA4", "role": "Tracking del evento lead_form_sent"}], "benefits": ["El cliente recibe una pre-respuesta inmediata, mejorando la percepción de servicio", "El área comercial prioriza automáticamente por volumen y urgencia", "Seguimiento de conversión de cotización a contrato desde el día cero", "Elimina el riesgo de perder una oportunidad por demoras administrativas", "Datos históricos de cotizaciones para ajustar tarifas y detectar tendencias"]}}',
+   '{"badge": "PROPUESTA COMERCIAL", "disclaimer": "Esta sección es de uso interno y temporal. Está dirigida al equipo decisor de El Portugués S.A. para evaluar la propuesta de migración y los servicios adicionales de automatización. No será visible en el sitio final.", "headline": "De un sitio legacy a una plataforma de negocios", "subheadline": "Lo que construimos en esta propuesta no es solo un rediseño. Es la base tecnológica para digitalizar las operaciones de El Portugués S.A. y convertir su presencia online en un activo que genera valor real.", "comparison": {"legacyLabel": "Sitio Legacy (Actual)", "newLabel": "Esta Propuesta", "legacyItems": ["WordPress con plantilla genérica, sin diferenciación", "Sin identidad visual de industria tech-logistics", "Formulario de contacto que llega a un inbox sin gestión", "Sin tracking de comportamiento ni métricas de conversión", "Imágenes y contenido sin estructura ni mantenimiento claro", "Sin automatizaciones: cada contacto requiere acción manual", "Velocidad y SEO limitados por plugins de WordPress", "Sin escalabilidad hacia un portal de clientes o tracking"], "newItems": ["Next.js 14 estático: carga instantánea, sin servidor, costo cero de hosting", "Estética ''Deep Dark Tech'' alineada con empresas logísticas líderes globales", "Formulario conectado a pipeline de automatización n8n desde el día uno", "GA4 con eventos custom: lead_form_sent, service_view, scroll_depth", "Toda la data en un content.json tipado, listo para migrar a CMS o base de datos", "Workflows de automatización por departamento listos para activar", "Lighthouse score > 90 en Performance, SEO y Accessibility", "Arquitectura preparada para portal de clientes, tracking de envíos y más"]}, "impactTitle": "Impacto potencial en el negocio", "impactItems": [{"stat": "−80%", "label": "Tiempo de respuesta a leads", "detail": "De horas a menos de 2 minutos con el pipeline n8n activado"}, {"stat": "×3", "label": "Tasa de conversión estimada", "detail": "Sites modernos con formularios automatizados convierten 3x más que formularios sin gestión"}, {"stat": "$0", "label": "Costo de hosting", "detail": "GitHub Pages + Next.js static export: infraestructura sin costos operativos"}, {"stat": "100%", "label": "Disponibilidad", "detail": "Sin servidor propio que mantener, sin caídas por actualizaciones de WordPress"}], "departments": [{"name": "Logística", "icon": "Truck", "color": "#0CC1C1", "automations": ["Tracking en tiempo real: alertas automáticas al cliente cuando el pedido sale, llega o se demora", "Optimización de rutas con IA: integración con Google Maps API para planificar recorridos eficientes", "Reporte diario de KPIs de flota enviado automáticamente a gerencia cada mañana", "Alertas de vencimiento de VTV, seguros y habilitaciones de cada unidad"]}, {"name": "Depósito", "icon": "Warehouse", "color": "#2D4F8F", "automations": ["Control de inventario en tiempo real con alertas de stock mínimo por SKU", "Registro automático de ingresos y egresos de mercadería vía QR o código de barras", "Reporte semanal de rotación de productos y espacio disponible por sector", "Notificación automática al cliente cuando su mercadería está lista para despacho"]}, {"name": "Administración", "icon": "FileText", "color": "#7C3AED", "automations": ["Generación automática de remitos y órdenes de trabajo desde el formulario de cotización", "Seguimiento de facturas impagas con recordatorios automáticos escalonados", "Conciliación bancaria semanal automatizada con alerta de diferencias", "Dashboard en tiempo real de cuentas por cobrar y por pagar"]}, {"name": "Recursos Humanos", "icon": "Users", "color": "#059669", "automations": ["Onboarding digital de choferes: checklist automático de documentación requerida", "Alertas de vencimiento de licencias de conducir y carnets habilitantes", "Gestión de ausencias y licencias con aprobación por WhatsApp", "Encuesta de clima laboral mensual automatizada con análisis de resultados"]}, {"name": "Gerencia", "icon": "BarChart2", "color": "#D97706", "automations": ["Informe ejecutivo semanal automatizado: facturación, entregas, incidentes y satisfacción", "Alertas de desvíos en indicadores clave (KPIs) con umbrales configurables", "Dashboard gerencial en tiempo real con datos de todas las áreas integradas", "Análisis de rentabilidad por cliente, ruta y tipo de servicio generado mensualmente"]}, {"name": "Contabilidad", "icon": "Calculator", "color": "#DC2626", "automations": ["Liquidación automática de haberes basada en horas y rutas del sistema de tracking", "Generación y envío de facturas electrónicas AFIP integradas al ciclo de operaciones", "Reporte mensual de gastos por unidad: combustible, peajes, mantenimiento", "Alertas de retenciones impositivas vencidas y obligaciones fiscales próximas"]}], "consultingUrl": "https://www.educacionit.com/consulting/", "consultingCta": "Ver más servicios y propuestas de valor", "signature": "Creado por EducacionIT como propuesta comercial. Todos los derechos reservados.", "signatureUrl": "https://www.educacionit.com"}'
 );
 
 -- ep_history_timeline (7 events)
@@ -1275,6 +1189,328 @@ INSERT INTO ep_history_gallery (image_url, sort_order) VALUES
   ('https://elportuguessa.com.ar/wp-content/uploads/2024/11/5.jpg', 4),
   ('https://elportuguessa.com.ar/wp-content/uploads/2024/11/6.jpg', 5);
 
--- =============================================================
--- Done. seed_v2.sql seeds 24 tables.
--- =============================================================
+
+-- =====================================================================
+-- VIDEOS, VIDEO TAGS, PLAYLISTS, AI MODELS
+-- =====================================================================
+
+-- videos (final state: 002 video-1..6 + 016 video-11 + 017 corrected description + 018 video-7..10 and sort_order reconciliation)
+INSERT INTO videos (id, youtube_id, title_es, title_en, description_es, description_en, category, duration, date, channel, featured, sort_order) VALUES
+  ('video-1', 'u8hgIp-0YIY',
+   'Aprende Model Context Protocol (MCP) + demo real en Cursor', 'Learn Model Context Protocol (MCP) + real Cursor demo',
+   'Masterclass en vivo con EducacionIT. Aprende cómo conectar modelos de IA con tus datos mediante Model Context Protocol y ve una demostración práctica en Cursor IDE.', 'Live masterclass with EducacionIT. Learn how to connect AI models with your data using Model Context Protocol and watch a practical demo in Cursor IDE.',
+   'data-engineering', '31:28', '2026-01-29',
+   'Henry', TRUE, 1),
+  ('video-2', '_gNzUsDOH1w',
+   'Cómo crear un sistema RAG con Python + OpenAI (Clase AI Engineering)', 'How to build a RAG system with Python + OpenAI (AI Engineering Class)',
+   'Clase completa de AI Engineering: aprende a implementar Retrieval Augmented Generation (RAG) con Python y OpenAI para aplicaciones GenAI en producción. Conceptos fundamentales, arquitectura y código práctico.', 'Complete AI Engineering class: learn to implement Retrieval Augmented Generation (RAG) with Python and OpenAI for production GenAI applications. Fundamental concepts, architecture and practical code.',
+   'genai', '55:51', '2025-12-04',
+   'Henry', TRUE, 2),
+  ('video-3', 'vi3NEkdZGaI',
+   'Procesamiento de datos en Python: De CSV a tablas listas para Análisis', 'Data Processing in Python: From CSV to Analysis-Ready Tables',
+   'Live session sobre procesamiento y transformación de datos con Python. Aprende a convertir archivos CSV a tablas listas para análisis usando Pandas, mejores prácticas de limpieza de datos y optimización de pipelines.', 'Live session on data processing and transformation with Python. Learn to convert CSV files to analysis-ready tables using Pandas, data cleaning best practices and pipeline optimization.',
+   'python', '47:10', '2024-10-10',
+   'Henry', TRUE, 3),
+  ('video-4', 'Q9dYQVIudbI',
+   'IA para Marketing | Automatiza y crea contenido con n8n, JinaAI y Notion', 'AI for Marketing | Automate and create content with n8n, JinaAI and Notion',
+   'Masterclass en vivo con EducacionIT. Aprende a crear tu propia ''content machine'' automatizada usando IA. Integración de n8n, JinaAI y Notion para automatizar la creación de contenido de marketing con inteligencia artificial.', 'Live masterclass with EducacionIT. Learn to create your own automated ''content machine'' using AI. Integration of n8n, JinaAI and Notion to automate marketing content creation with artificial intelligence.',
+   'automation', '1:04:13', '2026-02-03',
+   'Henry', TRUE, 4),
+  ('video-5', 'H-5wJEDNkLk',
+   'IA para Ventas: automatiza el research de leads y aumenta respuestas con IA y n8n', 'AI for Sales: automate lead research and increase responses with AI and n8n',
+   'Masterclass en vivo con EducacionIT. Aprende cómo usar IA para automatizar el research de leads y mejorar la personalización en ventas. A través de un flujo en n8n, cada vez que entra un lead al CRM, la IA investiga la empresa, analiza información relevante y genera un icebreaker personalizado listo para enviar.', 'Live masterclass with EducacionIT. Learn how to use AI to automate lead research and improve sales personalization. Through an n8n workflow, every time a lead enters the CRM, AI researches the company, analyzes relevant information and generates a personalized icebreaker ready to send.',
+   'automation', '45:28', '2026-02-02',
+   'Henry', TRUE, 5),
+  ('video-6', 'zjmdge-1B0M',
+   'IA para finanzas | Crea tu monitor de tendencias financieras con n8n, JinaAI Y OpenRouter', 'AI for Finance | Build your financial trends monitor with n8n, JinaAI and OpenRouter',
+   'Masterclass en vivo con EducacionIT. Aprende a construir un sistema de monitoreo financiero automático con IA que analiza noticias 24/7, detecta señales relevantes y te envía alertas solo cuando realmente pasa algo importante. Una clase práctica para entender cómo aplicar IA y automatización en finanzas reales, trabajando con datos no estructurados y sistemas inteligentes.', 'Live masterclass with EducacionIT. Learn to build an automatic financial monitoring system with AI that analyzes news 24/7, detects relevant signals and sends you alerts only when something important really happens. A practical class to understand how to apply AI and automation in real finance, working with unstructured data and intelligent systems.',
+   'automation', '39:33', '2026-02-04',
+   'Henry', TRUE, 5),
+  ('video-7', '49K4tdry2gw',
+   '¿Cómo usar N8N? Guía completa para principiantes (Triggers, Interfaz y Flujos)', 'How to use N8N? Complete beginners guide (Triggers, Interface and Flows)',
+   'Masterclass en vivo con el equipo de EducacionIT. Aprende n8n desde cero: interfaz, nodos, triggers y cómo conectar aplicaciones para crear tu primer flujo automatizado con lógica real.', 'Live masterclass with the EducacionIT team. Learn n8n from scratch: interface, nodes, triggers, and how to connect applications to create your first automated workflow with real logic.',
+   'automation', '1:08:35', '2026-03-10', 'Henry', TRUE, 7),
+  ('video-8', '24xGV4vqSZk',
+   '¿Qué es un Agente de IA y cómo crearlo desde cero con n8n? (Guía 2026)', 'What is an AI Agent and how to create one from scratch with n8n? (2026 Guide)',
+   '¿Sabés qué es un agente de IA y por qué todos están hablando de esto? En esta masterclass gratuita con el equipo de EducacionIT, vas a aprender qué es un agente de inteligencia artificial, cómo funciona en la vida real y cómo crear el tuyo con n8n (paso a paso). La IA ya está cambiando el mercado. La pregunta es: ¿vas a usarla o quedarte atrás?', 'Do you know what an AI agent is and why everyone''s talking about it? In this free masterclass with the EducacionIT team, you''ll learn what an artificial intelligence agent is, how it works in real-world scenarios, and how to create your own with n8n (step by step). AI is already changing the market. The question is: are you going to use it or get left behind?',
+   'automation', '52:37', '2026-03-30', 'Henry', TRUE, 0),
+  ('video-9', 'BDqt3pqFfjg',
+   'Layoffs, Hiring & GenAI: El Gran Reajuste Laboral', 'Layoffs, Hiring & GenAI: The Great Labor Readjustment',
+   'En EducacionIT formamos profesionales en Data Science y automatización con IA desde hace años, con docentes que combinan experiencia real en la industria (Big Tech latinoamericana) con el aula. Esa doble perspectiva le da a este análisis un punto de ventaja único para investigar qué está pasando realmente. En esta conversación cruzamos los hallazgos con los datos más rigurosos disponibles: la magnitud real de los layoffs en tech 2020-2026, la perspectiva Latam, el dato que nadie dice, y qué viene.', 'At EducacionIT we have trained professionals in Data Science and AI automation for years, with instructors who combine real industry experience (Latin American Big Tech) with the classroom. That dual perspective gives this analysis a unique vantage point to investigate what is really happening. In this conversation we cross the findings with the most rigorous data available: the real magnitude of tech layoffs 2020-2026, the Latam perspective, the data nobody mentions, and what is next.',
+   'genai', '1:01:41', '2026-04-16', 'AI The New Sexy', TRUE, 8),
+  ('video-10', 'HCJgMgfyGAA',
+   'Armé un Prode del Mundial con IA y n8n (y funciona de verdad) | Masterclass gratis', 'I built a World Cup Prode with AI and n8n (and it really works) | Free Masterclass',
+   '¿Nunca usaste n8n ni automatizaste nada en tu vida? Perfecto. Esta masterclass es para vos. En este live, el equipo de EducacionIT construye desde cero un Prode del Mundial completamente automatizado con n8n, Airtable, API-Football y GPT-4o — en tiempo real. Todo esto es exactamente lo que aprendés en la Carrera AI Automation de Henry: automatizaciones reales, con herramientas reales, aplicadas a problemas reales de negocio.', 'Have you never used n8n or automated anything in your life? Perfect. This masterclass is for you. In this live, the EducacionIT team builds a fully automated World Cup Prode from scratch with n8n, Airtable, API-Football and GPT-4o — in real time. All of this is exactly what you learn in Henry''s AI Automation Career: real automations, with real tools, applied to real business problems.',
+   'automation', '1:05:39', '2026-07-02', 'Henry', TRUE, 9),
+  ('video-11', 'VRezpIcvG4U',
+   'Cómo convertirte en el referente de IA de tu empresa | AI Automation en SoyHenry', 'How to become your company''s AI lead | AI Automation at SoyHenry',
+   'Masterclass en vivo de Henry sobre el rol de AI Automation, conducida por Milagros Savino, Business Lead en Henry, y el equipo de EducacionIT. Recorren qué es ese perfil, qué hace en el día a día y cómo llegar a él desde donde ya estás: pasar de usar IA para tareas sueltas a automatizar con IA los procesos que hoy pasan por tus manos, uno por uno.', 'Live Henry masterclass on the AI Automation role, hosted by Milagros Savino, Business Lead at Henry, and the EducacionIT team. They walk through what that profile is, what it does day to day and how to get there from where you already are: moving from using AI for one-off tasks to automating with AI the processes that today go through your hands, one by one.',
+   'automation', '41:42', '2026-09-16', 'Henry', TRUE, 10);
+
+-- video_tags (final state: 002 + 016 video-11 tags + 018 video-9 tags)
+INSERT INTO video_tags (id, video_id, tag) VALUES
+  (1, 'video-1', 'data-engineering'),
+  (2, 'video-1', 'architecture'),
+  (3, 'video-1', 'mcp'),
+  (4, 'video-1', 'cursor'),
+  (5, 'video-1', 'ai'),
+  (6, 'video-1', 'mercadolibre'),
+  (7, 'video-2', 'genai'),
+  (8, 'video-2', 'rag'),
+  (9, 'video-2', 'python'),
+  (10, 'video-2', 'openai'),
+  (11, 'video-2', 'ai-engineering'),
+  (12, 'video-2', 'llm'),
+  (13, 'video-3', 'python'),
+  (14, 'video-3', 'pandas'),
+  (15, 'video-3', 'data-processing'),
+  (16, 'video-3', 'csv'),
+  (17, 'video-3', 'data-cleaning'),
+  (18, 'video-3', 'etl'),
+  (19, 'video-4', 'automation'),
+  (20, 'video-4', 'ai'),
+  (21, 'video-4', 'marketing'),
+  (22, 'video-4', 'n8n'),
+  (23, 'video-4', 'notion'),
+  (24, 'video-4', 'content-creation'),
+  (25, 'video-4', 'no-code'),
+  (26, 'video-5', 'automation'),
+  (27, 'video-5', 'ai'),
+  (28, 'video-5', 'sales'),
+  (29, 'video-5', 'n8n'),
+  (30, 'video-5', 'crm'),
+  (31, 'video-5', 'hubspot'),
+  (32, 'video-5', 'lead-research'),
+  (33, 'video-5', 'personalization'),
+  (34, 'video-6', 'automation'),
+  (35, 'video-6', 'ai'),
+  (36, 'video-6', 'finance'),
+  (37, 'video-6', 'n8n'),
+  (38, 'video-6', 'monitoring'),
+  (39, 'video-6', 'financial-news'),
+  (40, 'video-6', 'openrouter'),
+  (41, 'video-6', 'jinaai'),
+  (42, 'video-9', 'genai'),
+  (43, 'video-9', 'ai'),
+  (44, 'video-9', 'mercadolibre'),
+  (45, 'video-9', 'layoffs'),
+  (46, 'video-9', 'hiring'),
+  (47, 'video-9', 'career'),
+  (48, 'video-9', 'latam'),
+  (49, 'video-9', 'labor-market'),
+  (50, 'video-11', 'automation'),
+  (51, 'video-11', 'ai'),
+  (52, 'video-11', 'ai-automation'),
+  (53, 'video-11', 'career'),
+  (54, 'video-11', 'process-automation');
+
+-- video_playlists
+INSERT INTO video_playlists (id, name, description, thumbnail, video_count) VALUES
+  ('playlist-python-data', 'Serie: Python para Data Engineering', 'Serie completa de tutoriales de Python aplicado a ingeniería de datos', '', 2),
+  ('playlist-mercadolibre', 'Insights desde MercadoLibre', 'Experiencias y aprendizajes trabajando en una de las tech companies más grandes de Latinoamérica', '', 2);
+
+-- ai_models (final state per migration 012, 2026-08-07 frontier refresh)
+INSERT INTO ai_models (id, name, provider, input_per_1m, output_per_1m, color_class, sort_order, is_frontier, pricing_verified_at) VALUES
+  (1, 'GPT-5.6 Sol',            'OpenAI',             5.00, 30.00, 'text-green-500',   0, TRUE, '2026-08-07'),
+  (2, 'GPT-5.6 Terra',          'OpenAI',             2.50, 15.00, 'text-green-400',   1, TRUE, '2026-08-07'),
+  (3, 'GPT-5.6 Luna',           'OpenAI',             1.00,  6.00, 'text-green-300',   2, TRUE, '2026-08-07'),
+  (4, 'Claude Fable 5',         'Anthropic',         10.00, 50.00, 'text-orange-500',  3, TRUE, '2026-08-07'),
+  (5, 'Claude Opus 5',          'Anthropic',          5.00, 25.00, 'text-orange-400',  4, TRUE, '2026-08-07'),
+  (6, 'Claude Sonnet 5',        'Anthropic',          2.00, 10.00, 'text-orange-300',  5, TRUE, '2026-08-07'),
+  (7, 'Gemini 3.1 Pro Preview', 'Google · Alphabet',  2.00, 12.00, 'text-blue-400',    6, TRUE, '2026-08-07'),
+  (8, 'Grok 4.5',               'xAI',                2.00,  6.00, 'text-purple-400',  7, TRUE, '2026-08-07');
+
+-- =====================================================================
+-- PORTFOLIO PROJECTS
+-- =====================================================================
+
+-- projects (21 rows)
+INSERT INTO projects (id, title_es, title_en, description_es, description_en, link, sort_order) VALUES
+  (17, '[n8n-AI Automation] Serie de MasterClasses: Automatización con IA', '[n8n-AI Automation] MasterClass Series: AI Automation', 'Serie de masterclasses sobre automatización con IA y n8n para Henry Bootcamp. Incluye workflows completos de Marketing (Content Factory), Ventas (Lead Automation) y Finanzas (Monitor Financiero) con stack tecnológico 100% gratuito.', 'AI automation and n8n masterclass series for Henry Bootcamp. Includes complete workflows for Marketing (Content Factory), Sales (Lead Automation), and Finance (Financial Monitor) with 100% free tech stack.', 'https://github.com/BraianTroncoso/ai_automation_henry_masterclass', 1),
+  (18, '[Portfolio Web] CV Interactivo & Consultoría', '[Web Portfolio] Interactive CV & Consulting', 'Plataforma web moderna de CV/portfolio interactivo con servicios de consultoría, blog técnico y calculadoras financieras. Optimizado para performance (-40% bundle size) con arquitectura modular enterprise-ready.', 'Modern interactive CV/portfolio web platform with consulting services, technical blog, and financial calculators. Optimized for performance (-40% bundle size) with enterprise-ready modular architecture.', 'https://github.com/BraianTroncoso/curso-claude-code-educacionit', 2),
+  (19, '[Python-n8n] SDK y CLI n8n-flow-manager', '[Python-n8n] n8n-flow-manager SDK & CLI', 'SDK y CLI avanzado en Python para interactuar con la API pública de n8n. Incluye operaciones async, modelos type-safe con Pydantic, templates Jinja2 e integración con CI/CD. Publicado en PyPI con +11 estrellas en GitHub.', 'Advanced Python SDK and CLI to interact with n8n Public API. Includes async operations, type-safe Pydantic models, Jinja2 templates, and CI/CD integration. Published on PyPI with +11 GitHub stars.', 'https://github.com/BraianTroncoso/n8n-flow-manager', 3),
+  (20, '[MCP-FastMCP] Model Context Protocol para Cursor IDE', '[MCP-FastMCP] Model Context Protocol for Cursor IDE', 'Proyecto educacional de demostración profesional para enseñar cómo conectar sistemas empresariales a IAs mediante Model Context Protocol (MCP) en Cursor IDE.', 'Professional educational demo project teaching how to connect enterprise systems to AIs via Model Context Protocol (MCP) in Cursor IDE.', 'https://github.com/BraianTroncoso/mcp_henry_masterclass', 4),
+  (21, '[RAG-LangChain] Cerebro Corporativo con RAG', '[RAG-LangChain] Corporate Brain with RAG', 'Demostración práctica de RAG (Retrieval Augmented Generation) para dar ''memoria'' a los LLMs con documentación privada. Usa LangChain, ChromaDB y embeddings gratuitos de HuggingFace.', 'Practical demonstration of RAG (Retrieval Augmented Generation) to give ''memory'' to LLMs with private documentation. Uses LangChain, ChromaDB, and free HuggingFace embeddings.', 'https://github.com/BraianTroncoso/masterclass_henry_ai_engineering', 5),
+  (1, '[Python-Pandas] Paquete PyPI Missing-mga', '[Python-Pandas] Missing-mga Pandas API extends PyPI package', 'Este paquete extiende la funcionalidad de Pandas DataFrame introduciendo una clase de Métodos de Ausencia, permitiendo un manejo intuitivo de valores faltantes.', 'This package extends Pandas DataFrame functionality by introducing a Missing Methods class, enabling intuitive handling of missing values.', 'https://github.com/BraianTroncoso/missing_mga', 6),
+  (5, '[Python - FastApi] Proyecto Quasar Fire', '[Python - FastApi] Quasar Fire Project', 'API RESTful para determinar la ubicación de una señal de auxilio en el espacio mediante trilateración.', 'RESTful API to determine the location of a distress signal in space through trilateration.', 'https://github.com/BraianTroncoso/quasar-fire', 7),
+  (7, '[Python-FaceRecognition] Validador de Asistencia Facial', '[Python-FaceRecognition] Face Assistance Validator', 'App de verificación facial y control de acceso utilizando Python, OpenCV y Face-recognition.', 'Facial verification and access control app using Python, OpenCV, and Face-recognition.', 'https://github.com/BraianTroncoso/face_assistance_validator', 8),
+  (12, '[R-Shiny] App en Shiny para EDA de Lenguajes de Programación', '[R-Shiny] Programming Languages EDA Shiny App', 'App en R/Shiny para un desafío de Cohen Allados Financieros, realizando un EDA sobre un dataset de tidytuesday.', 'R/Shiny app for a Cohen Allados Financieros challenge, performing an EDA on a tidytuesday dataset.', 'https://github.com/BraianTroncoso/cohen_challenge_shiny_app', 9),
+  (13, '[Kotlin-Spring] Api Rest Trilateración', '[Kotlin-Spring] Api Rest Trilateration', 'Rest Api construida en GCP como parte de un desafío interno en Mercado Libre, utilizando Kotlin y Spring.', 'Rest Api built on GCP as part of an internal challenge at Mercado Libre, using Kotlin and Spring.', 'https://github.com/BraianTroncoso/api_rest_meli_challenge_public', 10),
+  (2, '[Python-Django] Web App para mi proyecto profesional personal', '[Python-Django] Web App for my personal professional project', 'Aplicación web Fullstack creada con Django que combina habilidades de frontend y backend, incluyendo endpoints, administración de bases de datos y conexión con servicios externos.', 'Fullstack Web App created with Django combining front and back skills, including endpoints, database administration, and connection with external services.', 'https://github.com/BraianTroncoso/matrix-global-analytics-webapp', 11),
+  (3, '[Python-Kaggle] Paquete Kaggle Downloader', '[Python-Kaggle] Kaggle Downloader Package', 'Una clase de Python que simplifica la interacción con Kaggle para la búsqueda, descarga y extracción de datasets.', 'A Python class that simplifies interaction with Kaggle for searching, downloading, and extracting datasets.', 'https://github.com/BraianTroncoso/kaggle_downloader_package', 12),
+  (4, '[Python-Package] Paquete PyPi Argendolar', '[Python-Package] Argendolar PyPi package', 'Paquete de Python que facilita la obtención de tasas de cambio del peso argentino usando APIs como DolarApi.', 'Python package that facilitates obtaining exchange rates for the Argentine peso using APIs like DolarApi.', 'https://github.com/BraianTroncoso/argendolar', 14),
+  (6, '[Python-Django] App Web de Lista de Tareas', '[Python-Django] To Do List Web App', 'Aplicación web en Django para gestionar tareas y listas de quehaceres de manera eficiente.', 'Web application in Django to efficiently manage tasks and to-do lists.', 'https://github.com/BraianTroncoso/django_python', 14),
+  (8, '[Python-Pygame] Videojuego Space Invasion', '[Python-Pygame] Space Invasion Videogame', 'Juego ''Space Invasion'' creado 100% con Pygame y Python, aplicando POO y patrones de diseño.', '''Space Invasion'' game created 100% with Pygame and Python, applying OOP and design patterns.', 'https://github.com/BraianTroncoso/pygame_space_invasion', 15),
+  (9, '[Python-Scikit Learn] Predictor de Supervivencia en el Titanic', '[Python-Scikit Learn] Survival Predictor On The Titanic', 'Modelo de Machine Learning y análisis para predecir la supervivencia de pasajeros en el Titanic.', 'Machine Learning model and analysis to predict passenger survival on the Titanic.', 'https://github.com/BraianTroncoso/survival_predictor_on_the_titanic_sci_kit_learn', 16),
+  (10, '[Python - SpeechRecognition] Asistente de Voz', '[Python - SpeechRecognition] Voice Assistant', 'Asistente de voz basado en Python que utiliza librerías de NLP y reconocimiento de voz.', 'Python-based voice assistant using NLP and speech recognition libraries.', 'https://github.com/BraianTroncoso/voice_assistant', 17),
+  (11, '[Python - Tkinter] Software de Escritorio para Restaurante', '[Python - Tkinter] Restaurant Desktop Software', 'Software de escritorio versátil construido con Python y la librería Tkinter GUI.', 'Versatile desktop software built with Python and the Tkinter GUI library.', 'https://github.com/BraianTroncoso/restaurant_desktop_software_tkinter', 18),
+  (14, '[Python-Django] Modelo de App Web', '[Python-Django] Web App Model', 'App en Django que permite registro, login, y gestión de tareas pendientes.', 'Django app that allows registration, login, and to-do list management.', 'https://github.com/BraianTroncoso/django_python', 19),
+  (15, '[Python - Flask] App CRUD', '[Python - Flask] CRUD App', 'Una app hecha con Python y Flask que no es más que un software CRUD.', 'An app made with Python and Flask that is a CRUD software.', 'https://github.com/BraianTroncoso/flask_python', 20),
+  (16, '[Python - Pandas] Datacademy', '[Python - Pandas] Datacademy', 'Proyecto diseñado como parte de una competencia de Análisis Exploratorio de Datos usando Python y sus librerías.', 'Project designed as part of an Exploratory Data Analysis competition using Python and its libraries.', 'https://github.com/BraianTroncoso/datacademy', 21),
+  (22, '[Python-AI Router] ia-router: suscripciones de IA ruteadas', '[Python-AI Router] ia-router: AI subscriptions, routed', 'CLI y panel web open source (Apache-2.0) que reparte cada tarea entre Claude, Codex y Antigravity segun metricas objetivas de Arena y Artificial Analysis. Incluye conectores MCP (Gmail, Calendar...), comparacion de modelos, medidor de cuota y sesiones guardadas. Publicado en PyPI y Homebrew, sin dependencias.', 'Open-source (Apache-2.0) CLI and web panel that splits each task across Claude, Codex and Antigravity using objective metrics from Arena and Artificial Analysis. Includes MCP connectors (Gmail, Calendar...), model comparison, a quota meter and saved sessions. Published on PyPI and Homebrew, with no dependencies.', 'https://github.com/BraianTroncoso/ia-suscription-router', 0);
+
+
+-- project_tags (88 rows)
+INSERT INTO project_tags (id, project_id, tag) VALUES
+  (1, 17, 'JavaScript'),
+  (2, 17, 'HTML'),
+  (3, 17, 'n8n'),
+  (4, 17, 'AI'),
+  (5, 17, 'Python'),
+  (6, 17, 'Git'),
+  (7, 18, 'JavaScript'),
+  (8, 18, 'HTML'),
+  (9, 18, 'CSS'),
+  (10, 18, 'Git'),
+  (11, 19, 'Python'),
+  (12, 19, 'PyPI'),
+  (13, 19, 'n8n'),
+  (14, 19, 'Git'),
+  (15, 20, 'Python'),
+  (16, 20, 'AI'),
+  (17, 20, 'SQLite'),
+  (18, 20, 'Git'),
+  (19, 21, 'Python'),
+  (20, 21, 'AI'),
+  (21, 21, 'RAG'),
+  (22, 21, 'LLM'),
+  (23, 21, 'Git'),
+  (24, 1, 'Python'),
+  (25, 1, 'Pandas'),
+  (26, 1, 'PyPI'),
+  (27, 1, 'Git'),
+  (28, 5, 'Python'),
+  (29, 5, 'FastAPI'),
+  (30, 5, 'Git'),
+  (31, 7, 'Python'),
+  (32, 7, 'OpenCV'),
+  (33, 7, 'Git'),
+  (34, 12, 'R'),
+  (35, 12, 'Shiny'),
+  (36, 12, 'Git'),
+  (37, 13, 'Kotlin'),
+  (38, 13, 'Go'),
+  (39, 13, 'Spring'),
+  (40, 13, 'Google Cloud'),
+  (41, 13, 'Git'),
+  (42, 2, 'Python'),
+  (43, 2, 'Django'),
+  (44, 2, 'SQLite'),
+  (45, 2, 'Git'),
+  (46, 2, 'HTML'),
+  (47, 2, 'CSS'),
+  (48, 3, 'Python'),
+  (49, 3, 'Kaggle API'),
+  (50, 3, 'Git'),
+  (51, 4, 'Python'),
+  (52, 4, 'PyPI'),
+  (53, 4, 'Git'),
+  (54, 6, 'Python'),
+  (55, 6, 'Django'),
+  (56, 6, 'SQLite'),
+  (57, 6, 'Git'),
+  (58, 6, 'HTML'),
+  (59, 6, 'CSS'),
+  (60, 8, 'Python'),
+  (61, 8, 'Pygame'),
+  (62, 8, 'Git'),
+  (63, 9, 'Python'),
+  (64, 9, 'Scikit-learn'),
+  (65, 9, 'Pandas'),
+  (66, 9, 'NumPy'),
+  (67, 9, 'Git'),
+  (68, 10, 'Python'),
+  (69, 10, 'NLP'),
+  (70, 10, 'Git'),
+  (71, 11, 'Python'),
+  (72, 11, 'Git'),
+  (73, 14, 'Python'),
+  (74, 14, 'Django'),
+  (75, 14, 'SQLite'),
+  (76, 14, 'Git'),
+  (77, 14, 'HTML'),
+  (78, 14, 'CSS'),
+  (79, 15, 'Python'),
+  (80, 15, 'Flask'),
+  (81, 15, 'MySQL'),
+  (82, 15, 'Git'),
+  (83, 16, 'Python'),
+  (84, 16, 'Pandas'),
+  (85, 16, 'NumPy'),
+  (86, 16, 'Matplotlib'),
+  (87, 16, 'Seaborn'),
+  (88, 16, 'Git'),
+  (89, 22, 'Python'),
+  (90, 22, 'AI'),
+  (91, 22, 'MCP'),
+  (92, 22, 'PyPI'),
+  (93, 22, 'Homebrew'),
+  (94, 22, 'Git');
+
+
+-- =====================================================================
+-- CONSULTING PACKS & CASE STUDIES
+-- =====================================================================
+
+-- consulting_packs (3 rows)
+INSERT INTO consulting_packs (id, name_es, name_en, subtitle_es, subtitle_en, description_es, description_en, price_es, price_en, highlighted, badge_es, badge_en, sort_order) VALUES
+  ('starter', 'Pack Starter', 'Starter Pack', 'Automatización Básica', 'Basic Automation', 'Para PyMEs que quieren empezar a automatizar sus procesos más repetitivos y ganar tiempo.', 'For SMEs that want to start automating their most repetitive processes and save time.', 'Desde USD 800', 'From USD 800', FALSE, NULL, NULL, 0),
+  ('growth', 'Pack Growth', 'Growth Pack', 'IA & Automatización Avanzada', 'AI & Advanced Automation', 'Para empresas que quieren aprovechar la IA para escalar operaciones y tomar mejores decisiones.', 'For companies that want to leverage AI to scale operations and make better decisions.', 'Desde USD 2.500', 'From USD 2,500', TRUE, 'Más popular', 'Most popular', 1),
+  ('enterprise', 'Pack Enterprise', 'Enterprise Pack', 'Transformación Digital Completa', 'Complete Digital Transformation', 'Solución completa de transformación digital para empresas que quieren liderar con datos e IA.', 'Complete digital transformation solution for companies that want to lead with data and AI.', 'Desde USD 8.000', 'From USD 8,000', FALSE, NULL, NULL, 2);
+
+-- consulting_pack_features (17 rows)
+INSERT INTO consulting_pack_features (id, pack_id, text_es, text_en, sort_order) VALUES
+  (1, 'starter', '1 flujo de automatización completo', '1 complete automation workflow', 0),
+  (2, 'starter', 'Integración con herramientas existentes', 'Integration with existing tools', 1),
+  (3, 'starter', 'Dashboard básico de seguimiento', 'Basic tracking dashboard', 2),
+  (4, 'starter', 'Capacitación del equipo (2h)', 'Team training (2h)', 3),
+  (5, 'starter', '1 mes de soporte post-implementación', '1 month post-implementation support', 4),
+  (6, 'growth', '3 flujos de automatización con IA', '3 AI automation workflows', 0),
+  (7, 'growth', 'Chatbot WhatsApp Business', 'WhatsApp Business Chatbot', 1),
+  (8, 'growth', 'Dashboard BI en tiempo real', 'Real-time BI Dashboard', 2),
+  (9, 'growth', 'Análisis de datos y reportes ejecutivos', 'Data analysis and executive reports', 3),
+  (10, 'growth', 'Capacitación del equipo (8h)', 'Team training (8h)', 4),
+  (11, 'growth', '3 meses de soporte', '3 months support', 5),
+  (12, 'enterprise', 'Automatización de todos los departamentos', 'All department automation', 0),
+  (13, 'enterprise', 'Suite completa de BI y analytics', 'Complete BI and analytics suite', 1),
+  (14, 'enterprise', 'IA generativa personalizada', 'Custom generative AI', 2),
+  (15, 'enterprise', 'Arquitectura de datos escalable', 'Scalable data architecture', 3),
+  (16, 'enterprise', 'Capacitación completa del equipo', 'Complete team training', 4),
+  (17, 'enterprise', '12 meses de soporte prioritario', '12 months priority support', 5);
+
+-- consulting_pack_automations (11 rows)
+INSERT INTO consulting_pack_automations (id, pack_id, text_es, text_en, sort_order) VALUES
+  (1, 'starter', 'Automatización de emails y notificaciones', 'Email and notification automation', 0),
+  (2, 'starter', 'Integración CRM básica', 'Basic CRM integration', 1),
+  (3, 'starter', 'Reportes automáticos semanales', 'Automated weekly reports', 2),
+  (4, 'growth', 'Chatbot IA para atención al cliente', 'AI chatbot for customer service', 0),
+  (5, 'growth', 'Pipeline de ventas automatizado', 'Automated sales pipeline', 1),
+  (6, 'growth', 'Alertas inteligentes de KPIs', 'Smart KPI alerts', 2),
+  (7, 'growth', 'Integración multi-sistema', 'Multi-system integration', 3),
+  (8, 'enterprise', 'Ecosistema completo n8n + IA', 'Complete n8n + AI ecosystem', 0),
+  (9, 'enterprise', 'DataLake y pipelines ETL', 'DataLake and ETL pipelines', 1),
+  (10, 'enterprise', 'Modelos predictivos custom', 'Custom predictive models', 2),
+  (11, 'enterprise', 'RAG corporativo (ChatGPT privado)', 'Corporate RAG (Private ChatGPT)', 3);
+
+-- consulting_case_studies (4 rows)
+INSERT INTO consulting_case_studies (id, title_es, title_en, description_es, description_en, result_es, result_en, image, sort_order) VALUES
+  ('chatbot', 'Chatbot IA para Atención al Cliente', 'AI Chatbot for Customer Service', 'Implementamos un chatbot con IA que responde el 80% de las consultas automáticamente, 24/7, sin intervención humana.', 'We implemented an AI chatbot that automatically answers 80% of inquiries, 24/7, without human intervention.', '−70% tiempo de respuesta, +40% satisfacción del cliente', '−70% response time, +40% customer satisfaction', '/chatbot.jpg', 0),
+  ('ventas', 'Dashboard de Ventas en Tiempo Real', 'Real-time Sales Dashboard', 'Creamos un dashboard centralizado que consolida datos de múltiples fuentes y muestra KPIs en tiempo real para la gerencia.', 'We created a centralized dashboard that consolidates data from multiple sources and shows real-time KPIs for management.', '+60% velocidad en toma de decisiones, −5h reportes semanales', '+60% decision-making speed, −5h weekly reports', '/ventas.jpg', 1),
+  ('inventario', 'Control de Inventario Automatizado', 'Automated Inventory Control', 'Automatizamos el control de stock con alertas inteligentes que predicen rupturas antes de que ocurran.', 'We automated inventory control with smart alerts that predict stockouts before they happen.', '−90% rupturas de stock, −30% costo de inventario', '−90% stockouts, −30% inventory cost', '/inventario.jpg', 2),
+  ('feedback', 'Análisis de Feedback con IA', 'AI-Powered Feedback Analysis', 'Implementamos análisis de sentimiento automático sobre feedback de clientes para detectar problemas críticos en tiempo real.', 'We implemented automatic sentiment analysis on customer feedback to detect critical issues in real time.', '+35% NPS, detección de problemas 4x más rápida', '+35% NPS, 4x faster problem detection', '/feedback.jpg', 3);
+
+-- consulting_case_study_tags (12 rows)
+INSERT INTO consulting_case_study_tags (id, case_study_id, tag) VALUES
+  (1, 'chatbot', 'IA'),
+  (2, 'chatbot', 'WhatsApp'),
+  (3, 'chatbot', 'n8n'),
+  (4, 'ventas', 'Power BI'),
+  (5, 'ventas', 'SQL'),
+  (6, 'ventas', 'Looker Studio'),
+  (7, 'inventario', 'Python'),
+  (8, 'inventario', 'n8n'),
+  (9, 'inventario', 'Automation'),
+  (10, 'feedback', 'AI'),
+  (11, 'feedback', 'Python'),
+  (12, 'feedback', 'NLP');
+

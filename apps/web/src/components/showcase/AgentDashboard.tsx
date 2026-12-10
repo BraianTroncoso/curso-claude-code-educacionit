@@ -91,11 +91,11 @@ export default function AgentDashboard() {
           label: lang === "es" ? "Sesiones" : "Sessions",
           data,
           fill: true,
-          borderColor: "#38bdf8",
+          borderColor: "#6f8bff",
           backgroundColor: "rgba(56, 189, 248, 0.1)",
           tension: 0.4,
           pointRadius: 4,
-          pointBackgroundColor: "#38bdf8",
+          pointBackgroundColor: "#6f8bff",
         },
       ],
     };

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -90,21 +89,6 @@ export default function Hero() {
             </div>
           </dl>
         </div>
-        <figure className="mga-founder-hero__portrait">
-          <div>
-            <Image
-              src="/images/profile.png"
-              alt={es ? "Logo de EducacionIT" : "EducacionIT logo"}
-              fill
-              sizes="(max-width: 560px) 100vw, 35vw"
-              priority
-            />
-          </div>
-          <figcaption>
-            <span>EducacionIT</span>
-            <span>{es ? "Instituto de formación en tecnología" : "Technology training institute"}</span>
-          </figcaption>
-        </figure>
       </section>
       <nav
         className="mga-section-nav mga-container"

@@ -3,26 +3,28 @@
 /**
  * RecursosDataContext
  *
- * Fetches calculator-specific data from Supabase only when the /recursos route
- * is mounted. Keeps this data out of the global SupabaseDataContext so pages
- * like the CV homepage don't load tax brackets, AI models, or plazo fijo rates
- * unnecessarily.
+ * Calculator-specific data (tax brackets, AI models, plazo fijo rates), read
+ * from SQLite at build time by the `/recursos` layout (a Server Component)
+ * and passed in as `initialData` — no client-side fetch.
  */
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { fetchTaxData, fetchAiModels, fetchPlazoFijoRates } from '@/lib/queries/calculatorQueries';
+import React, { createContext, useContext } from 'react';
 import type { TaxParams, TaxScenario, TaxTab, AiModel } from '@/lib/queries/calculatorQueries';
-import { events } from '@/lib/gtag';
 
 export type { TaxParams, TaxScenario, TaxTab, AiModel };
 
-interface RecursosData {
+export interface InitialRecursosData {
   taxParams: TaxParams | null;
   taxScenarios: TaxScenario[];
   taxTabs: TaxTab[];
   aiModels: AiModel[];
   plazoFijoRates: Record<string, number>;
+}
+
+export interface RecursosData extends InitialRecursosData {
+  /** Always false — data is resolved at build time, there is nothing to wait for. */
   loading: boolean;
+  /** Always null — kept for API compatibility with existing consumers. */
   error: Error | null;
 }
 
@@ -32,52 +34,21 @@ const EMPTY: RecursosData = {
   taxTabs: [],
   aiModels: [],
   plazoFijoRates: {},
-  loading: true,
+  loading: false,
   error: null,
 };
 
 const RecursosDataContext = createContext<RecursosData>(EMPTY);
 
-export function RecursosDataProvider({ children }: { children: React.ReactNode }) {
-  const [data, setData] = useState<RecursosData>(EMPTY);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function load() {
-      try {
-        const [taxData, aiModels, plazoFijoRates] = await Promise.all([
-          fetchTaxData(),
-          fetchAiModels(),
-          fetchPlazoFijoRates(),
-        ]);
-
-        if (!cancelled) {
-          setData({
-            taxParams: taxData.params,
-            taxScenarios: taxData.scenarios,
-            taxTabs: taxData.tabs,
-            aiModels,
-            plazoFijoRates,
-            loading: false,
-            error: null,
-          });
-        }
-      } catch (err) {
-        if (!cancelled) {
-          events.appError('recursos_data', 'load', 'data_load_failed', true, 'recursos');
-          setData((prev) => ({ ...prev, loading: false, error: err as Error }));
-        }
-      }
-    }
-
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  return <RecursosDataContext.Provider value={data}>{children}</RecursosDataContext.Provider>;
+export function RecursosDataProvider({
+  initialData,
+  children,
+}: {
+  initialData: InitialRecursosData;
+  children: React.ReactNode;
+}) {
+  const value: RecursosData = { ...initialData, loading: false, error: null };
+  return <RecursosDataContext.Provider value={value}>{children}</RecursosDataContext.Provider>;
 }
 
 export function useRecursosData(): RecursosData {

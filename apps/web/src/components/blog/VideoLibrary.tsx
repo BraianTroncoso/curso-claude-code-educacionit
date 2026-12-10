@@ -4,13 +4,13 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Clock, Play, Search } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useSupabaseData } from '@/contexts/SupabaseDataContext';
+import { useSiteData } from '@/contexts/SiteDataContext';
 import { events } from '@/lib/gtag';
 import EmbeddedVideoModal from './EmbeddedVideoModal';
 
 export default function VideoLibrary() {
   const { lang } = useLanguage();
-  const { videos, loading } = useSupabaseData();
+  const { videos, loading } = useSiteData();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [selectedVideo, setSelectedVideo] = useState<(typeof videos)[number] | null>(null);

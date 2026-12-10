@@ -37,10 +37,9 @@ Web Analytics: Cloudflare Web Analytics (cookieless)
 Search Console: Google Search Console (verified via DNS TXT)
 
 /* TECHNOLOGIES — BACKEND & DATA */
-Database: Supabase (PostgreSQL)
-Content: Markdown files (blog posts) + Supabase (dynamic content)
-ORM/Client: @supabase/supabase-js
-Row Level Security: Supabase RLS (read-only anon access)
+Database: SQLite, compiled at build time (better-sqlite3)
+Content: Markdown files (blog posts) + SQLite (dynamic content)
+Source of truth: infra/sqlite/schema.sql + seed.sql (plain text, no server)
 
 /* TECHNOLOGIES — AUTOMATION */
 Automation Engine: n8n (self-hosted)
@@ -74,7 +73,6 @@ Fonts: Inter by Rasmus Andersson (https://rsms.me/inter/)
 Icons: Lucide (https://lucide.dev/)
 Hosting: Cloudflare Pages (free tier)
 CDN: Google Fonts
-Database: Supabase (free tier)
 Automation: n8n
 
 /* STATS */

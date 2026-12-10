@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "EducacionIT",
+    name: "EducacionIT Claude Academy",
     short_name: "EducacionIT",
     description:
       "Agentes de IA, automatizaciones, software y datos. Ideas claras. Sistemas que funcionan.",

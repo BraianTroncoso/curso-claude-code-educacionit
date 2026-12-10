@@ -3,14 +3,14 @@
 import { motion } from 'framer-motion';
 import { BrainCircuit, ChartNoAxesCombined, CloudCog, Code2, Network } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useSupabaseData } from '@/contexts/SupabaseDataContext';
+import { useSiteData } from '@/contexts/SiteDataContext';
 import { useFilter } from '@/contexts/FilterContext';
 
 const ICONS = [Network, ChartNoAxesCombined, BrainCircuit, CloudCog, Code2];
 
 export default function Skills() {
   const { lang } = useLanguage();
-  const { techStack } = useSupabaseData();
+  const { techStack } = useSiteData();
   const { activeTag, setActiveTag } = useFilter();
   const entries = Object.entries(techStack);
 

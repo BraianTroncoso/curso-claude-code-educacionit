@@ -97,7 +97,7 @@ body {
    ================================================================ */
 
 .gradient-text {
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+  background: linear-gradient(135deg, #6f8bff 0%, #818cf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -129,7 +129,7 @@ body {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, #38bdf8, rgba(56, 189, 248, 0.1));
+  background: linear-gradient(to bottom, #6f8bff, rgba(56, 189, 248, 0.1));
 }
 
 /* ================================================================
@@ -311,7 +311,7 @@ html.light-mode .hero-video-bg .text-gray-400 {
   color: #9ca3af !important;
 }
 html.light-mode .hero-video-bg .text-sky-400 {
-  color: #38bdf8 !important;
+  color: #6f8bff !important;
 }
 html.light-mode .hero-video-bg .text-sky-300 {
   color: #7dd3fc !important;
@@ -329,7 +329,7 @@ html.light-mode .hero-video-bg .glass {
 
 /* gradient-text stays the original sky→indigo gradient */
 html.light-mode .hero-video-bg .gradient-text {
-  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%) !important;
+  background: linear-gradient(135deg, #6f8bff 0%, #818cf8 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
 }
@@ -446,7 +446,7 @@ html.light-mode .report-hl-body strong {
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  background: linear-gradient(90deg, #6f8bff, #818cf8);
   z-index: 9999;
   transform-origin: 0 50%;
   animation: scroll-progress-animation linear;
@@ -473,7 +473,7 @@ html.light-mode .scroll-progress {
 .voice-bar {
   width: 2px;
   height: 100%;
-  background-color: #38bdf8;
+  background-color: #6f8bff;
   border-radius: 9999px;
   animation: voice-pulse 0.8s ease-in-out infinite alternate;
 }

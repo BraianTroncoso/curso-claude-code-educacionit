@@ -1,4 +1,4 @@
-import { supabase } from '@/lib/supabase';
+import { db } from '@/lib/sqlite';
 import type { ProjectItem } from '@/types/content';
 import { groupBy } from './_helpers';
 
@@ -25,16 +25,12 @@ export interface CvAbout {
 export type TechStack = Record<string, string[]>;
 
 export async function fetchProjects(): Promise<ProjectItem[]> {
-  const [{ data: rows, error: e1 }, { data: tagRows, error: e2 }] = await Promise.all([
-    supabase.from('projects').select('*').order('sort_order'),
-    supabase.from('project_tags').select('project_id, tag').order('id'),
-  ]);
+  const rows = db.prepare('SELECT * FROM projects ORDER BY sort_order').all() as any[];
+  const tagRows = db.prepare('SELECT project_id, tag FROM project_tags ORDER BY id').all() as any[];
 
-  if (e1 || e2) throw e1 ?? e2;
+  const tagMap = groupBy(tagRows, (r) => r.project_id as number);
 
-  const tagMap = groupBy(tagRows ?? [], (r) => r.project_id as number);
-
-  return (rows ?? []).map((r) => ({
+  return rows.map((r) => ({
     id: r.id,
     title: { es: r.title_es, en: r.title_en },
     description: { es: r.description_es, en: r.description_en },
@@ -44,8 +40,7 @@ export async function fetchProjects(): Promise<ProjectItem[]> {
 }
 
 export async function fetchCvMeta(): Promise<CvMeta> {
-  const { data, error } = await supabase.from('cv_meta').select('*').single();
-  if (error) throw error;
+  const data = db.prepare('SELECT * FROM cv_meta WHERE id = 1').get() as any;
   return {
     name: data.name,
     titleEs: data.title_es,
@@ -61,8 +56,7 @@ export async function fetchCvMeta(): Promise<CvMeta> {
 }
 
 export async function fetchCvAbout(): Promise<CvAbout> {
-  const { data, error } = await supabase.from('cv_about').select('*').single();
-  if (error) throw error;
+  const data = db.prepare('SELECT * FROM cv_about WHERE id = 1').get() as any;
   return {
     titleEs: data.title_es,
     titleEn: data.title_en,
@@ -72,15 +66,12 @@ export async function fetchCvAbout(): Promise<CvAbout> {
 }
 
 export async function fetchTechStack(): Promise<TechStack> {
-  const [{ data: cats, error: e1 }, { data: items, error: e2 }] = await Promise.all([
-    supabase.from('cv_tech_stack_categories').select('*').order('sort_order'),
-    supabase.from('cv_tech_stack_items').select('*').order('sort_order'),
-  ]);
-  if (e1 || e2) throw e1 ?? e2;
+  const cats = db.prepare('SELECT * FROM cv_tech_stack_categories ORDER BY sort_order').all() as any[];
+  const items = db.prepare('SELECT * FROM cv_tech_stack_items ORDER BY sort_order').all() as any[];
 
-  const itemsByCategory = groupBy(items ?? [], (r) => r.category_id as string);
+  const itemsByCategory = groupBy(items, (r) => r.category_id as number);
   const result: TechStack = {};
-  for (const cat of cats ?? []) {
+  for (const cat of cats) {
     result[cat.name] = (itemsByCategory.get(cat.id) ?? []).map((i) => i.item);
   }
   return result;

@@ -1,6 +1,6 @@
-# EducacionIT web platform
+# EducacionIT Claude Academy
 
-Monorepo para la presencia digital de EducacionIT y dos sitios de clientes. Las tres aplicaciones son exports estáticos de Next.js y comparten toolchain, lockfile y controles de calidad.
+Repo de la clase de **Automatización con Claude y Claude Code** de EducacionIT. Monorepo con el sitio del curso y dos sitios de clientes de ejemplo. Las tres aplicaciones son exports estáticos de Next.js y comparten toolchain, lockfile y controles de calidad.
 
 ## Inicio rápido
 
@@ -35,7 +35,7 @@ npm run deploy
 
 - `apps/`: código, contenido y assets públicos de cada sitio.
 - `automation/n8n/`: workflows exportados y sus assets.
-- `infra/supabase/`: schema y migraciones canónicas.
+- `infra/sqlite/`: contenido del sitio (schema + datos), un único archivo SQLite compilado en build-time.
 - `scripts/`: build, diagnóstico, verificaciones y utilidades.
 - `docs/`: arquitectura, decisiones, runbooks, planes y material histórico.
 - `.github/`: CI, deploy y convenciones de colaboración.
