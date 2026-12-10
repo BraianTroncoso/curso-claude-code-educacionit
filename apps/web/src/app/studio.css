@@ -720,9 +720,11 @@ button {
   font-weight: 800;
   letter-spacing: -0.03em;
 }
-.mga-work-card__visual-top,
-.mga-work-card__floating {
+.mga-work-card__visual-top {
   position: relative;
+  z-index: 1;
+}
+.mga-work-card__floating {
   z-index: 1;
 }
 .mga-henry-type {
