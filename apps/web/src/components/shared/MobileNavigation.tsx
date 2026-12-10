@@ -14,6 +14,7 @@ import {
   UserRound,
   Route,
   Search,
+  Sparkles,
   X,
   ArrowUpRight,
 } from "lucide-react";
@@ -39,6 +40,12 @@ const DESTINATIONS = [
     icon: BookOpen,
   },
   { href: "/recursos/", es: "Herramientas", en: "Tools", icon: Wrench },
+  {
+    href: "/experto-ia/",
+    es: "Experto en IA",
+    en: "AI Expert",
+    icon: Sparkles,
+  },
   { href: "/agenthub/", es: "AgentHub", en: "AgentHub", icon: Bot },
   {
     href: "/servicios/",

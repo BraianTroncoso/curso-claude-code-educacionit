@@ -47,6 +47,10 @@ EducacionIT is a technology consultancy specialized in process automation, appli
   - Source code and docs (English): https://github.com/BraianTroncoso/ia-suscription-router
   - The program's interface and documentation are in English; it classifies tasks written in English or Spanish.
 
+## AI Expert Wiki
+
+- [Experto en IA](https://www.educacionit.com/experto-ia/) (Spanish): short wiki of emerging AI technologies (MCP, A2A, Agent Skills, agents, subagents, computer use, RAG, embeddings, context windows and prompt caching, reasoning models, open-weight models, prompt injection), each with category, adoption status, last review date and official sources.
+
 ## Technical Blog
 
 - [Blog](https://www.educacionit.com/blog/): Technical articles on Data Engineering, Python, GenAI, BigQuery, LLMs — practical, real-world experience.

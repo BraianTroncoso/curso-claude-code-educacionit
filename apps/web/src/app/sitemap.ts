@@ -6,6 +6,7 @@ import path from 'path';
 import { OFFERS } from '@/lib/offers';
 import { SITE_URL } from '@/lib/site';
 import { DASHBOARDS } from '@/lib/indec/types';
+import { getAllEntries } from '@/lib/wikiIa';
 
 function getBlogSlugs(): string[] {
   try {
@@ -190,6 +191,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  // "Experto en IA" wiki: Spanish only, lastModified comes from each entry's frontmatter.
+  const wikiEntries = getAllEntries();
+  const wikiRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${SITE_URL}/experto-ia/`,
+      lastModified: new Date(wikiEntries.reduce((latest, entry) => (entry.updated > latest ? entry.updated : latest), '2026-12-10')),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    ...wikiEntries.map((entry) => ({
+      url: `${SITE_URL}/experto-ia/${entry.slug}/`,
+      lastModified: new Date(entry.updated),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ];
+
   const blogRoutes: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
     url: `${SITE_URL}/blog/${slug}/`,
     lastModified: new Date(),
@@ -197,5 +215,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...blogRoutes];
+  return [...staticRoutes, ...wikiRoutes, ...blogRoutes];
 }

@@ -4,4 +4,5 @@
 - Keep the light and dark themes behaviorally equivalent. The portfolio terminal renders in both.
 - Static files that must exist at the deployed root belong in `public/`, not the repository root.
 - Blog articles belong in `content/posts/`; preserve frontmatter and static generation.
+- "Experto en IA" wiki entries belong in `content/wiki-ia/` (Spanish only, official sources, update `updated`); see its README. The loader fails the build on invalid frontmatter.
 - Validate with `npm run build` from the repository root.

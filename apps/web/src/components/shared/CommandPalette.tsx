@@ -128,6 +128,14 @@ export default function CommandPalette() {
       action: () => navigateTo('/blog/'),
     },
     {
+      id: 'nav-experto-ia',
+      category: 'navigation',
+      labelEs: 'Ir a Experto en IA (wiki de tecnologías de IA)',
+      labelEn: 'Go to AI Expert (AI technologies wiki)',
+      icon: <Bot className="w-4 h-4 text-violet-400" />,
+      action: () => navigateTo('/experto-ia/'),
+    },
+    {
       id: 'nav-recursos',
       category: 'navigation',
       labelEs: 'Ir a Recursos Financieros y Calculadoras',

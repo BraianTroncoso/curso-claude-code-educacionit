@@ -32,6 +32,15 @@ const EXPLORE = [
     },
   },
   {
+    href: "/experto-ia/",
+    es: "Experto en IA",
+    en: "AI Expert",
+    detail: {
+      es: "Wiki de tecnologías de IA",
+      en: "Wiki of AI technologies (Spanish)",
+    },
+  },
+  {
     href: "/agenthub/",
     es: "AgentHub",
     en: "AgentHub",
@@ -72,6 +81,7 @@ function StudioNavbar({ pathname }: { pathname: string }) {
     { href: `${home}#servicios`, label: es ? "Servicios" : "Services" },
     { href: `${home}#proyectos`, label: es ? "Proyectos" : "Work" },
     { href: `${home}#estudio`, label: es ? "Estudio" : "Studio" },
+    { href: "/experto-ia/", label: es ? "Experto en IA" : "AI Expert" },
   ];
 
   useEffect(() => {
