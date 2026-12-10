@@ -84,10 +84,6 @@ export default function Footer() {
               LinkedIn
               <ArrowUpRight size={14} />
             </a>
-            <a href="/cv-braian-troncoso.pdf" target="_blank" rel="noopener noreferrer">
-              {es ? "Descargar CV" : "Download CV"}
-              <ArrowUpRight size={14} />
-            </a>
           </div>
         </div>
         <div className="mga-footer__signature" aria-hidden="true">

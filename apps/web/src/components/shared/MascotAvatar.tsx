@@ -6,6 +6,8 @@
  */
 
 const PALETTE = ['#0A2FF1', '#6F8BFF', '#2D4FC9', '#5B6EF5', '#F2A65A', '#F2766E'];
+/** Claude's brand orange — reserved for the "this isn't a person" AI variant. */
+const CLAUDE_ORANGE = '#DA7756';
 
 function colorForSeed(seed: string): string {
   let hash = 0;
@@ -16,8 +18,17 @@ function colorForSeed(seed: string): string {
   return PALETTE[Math.abs(hash) % PALETTE.length];
 }
 
-export default function MascotAvatar({ seed, size = 64 }: { seed: string; size?: number }) {
-  const fill = colorForSeed(seed);
+export default function MascotAvatar({
+  seed,
+  size = 64,
+  variant = 'auto',
+}: {
+  seed: string;
+  size?: number;
+  /** 'claude' forces the Claude-orange fill instead of a hash-derived color. */
+  variant?: 'auto' | 'claude';
+}) {
+  const fill = variant === 'claude' ? CLAUDE_ORANGE : colorForSeed(seed);
 
   return (
     <svg

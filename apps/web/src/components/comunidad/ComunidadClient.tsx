@@ -10,6 +10,12 @@ import type { ProyectoAlumno } from '@/lib/proyectosAlumnos';
 const formatDate = (value: string) =>
   new Date(`${value}T12:00:00`).toLocaleDateString('es-AR', { year: 'numeric', month: 'short', day: 'numeric' });
 
+/** GitHub auto-generates a social-preview image for every public repo — no asset to upload. */
+function githubPreview(repoLink: string): string | null {
+  const match = repoLink.match(/^https?:\/\/github\.com\/([^/]+)\/([^/#?]+)/);
+  return match ? `https://opengraph.githubassets.com/1/${match[1]}/${match[2]}` : null;
+}
+
 export default function ComunidadClient({
   colaboradores,
   proyectos,
@@ -50,7 +56,11 @@ export default function ComunidadClient({
                     style={{ width: 56, height: 56 }}
                   />
                 ) : (
-                  <MascotAvatar seed={persona.slug} size={56} />
+                  <MascotAvatar
+                    seed={persona.slug}
+                    size={56}
+                    variant={persona.slug === 'claude' ? 'claude' : 'auto'}
+                  />
                 )}
                 <div>
                   <h3 className="!mb-0">{persona.name}</h3>
@@ -91,14 +101,28 @@ export default function ComunidadClient({
         </div>
 
         <div className="signal-post-grid">
-          {proyectos.map((proyecto) => (
+          {proyectos.map((proyecto) => {
+            const preview = githubPreview(proyecto.repoLink);
+            return (
             <a
               key={proyecto.slug}
               href={proyecto.repoLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="signal-post-card"
+              className={`signal-post-card${preview ? ' signal-post-card--preview' : ''}`}
             >
+              {preview && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  className="signal-post-card__preview"
+                  src={preview}
+                  alt=""
+                  loading="lazy"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = 'none';
+                  }}
+                />
+              )}
               <div className="signal-post-card__meta">
                 <span>{proyecto.claudeFeature}</span>
                 <span>{proyecto.author}</span>
@@ -114,7 +138,8 @@ export default function ComunidadClient({
                 <ArrowUpRight size={17} />
               </div>
             </a>
-          ))}
+            );
+          })}
         </div>
 
         {!proyectos.length && <p className="signal-empty-state">Todavía no hay proyectos de alumnos cargados.</p>}

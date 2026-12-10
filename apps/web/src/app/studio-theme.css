@@ -9,17 +9,18 @@
   --signal-subtle: #a4b1b4;
   --signal-line: #34424d;
   --signal-line-strong: #4d606d;
-  --signal-blue: #7e96f2;
+  --signal-blue: #6f8bff;
   --signal-cyan: #6f8bff;
-  --signal-lime: #aacb62;
-  --signal-lime-text: #aacb62;
+  --signal-lime: #da7756;
+  --signal-lime-text: #da7756;
   --signal-amber: #d8bb76;
   --signal-coral: #e4a1a4;
   --signal-success: #8bc6aa;
-  --signal-primary: #7e96f2;
-  --signal-primary-hover: #98abf5;
+  --signal-primary: #6f8bff;
+  --signal-primary-hover: #8fa3ff;
   --signal-on-primary: #11161d;
   --signal-on-lime: #11161d;
+  --signal-dmeter-flash: #d6409f;
   --signal-blue-soft: color-mix(
     in srgb,
     var(--signal-blue) 8%,
@@ -46,7 +47,7 @@
     var(--signal-surface)
   );
   --signal-shadow: 0 12px 32px #0000001a;
-  --mga-accent-text: #aacb62;
+  --mga-accent-text: #da7756;
   --bg: var(--signal-bg);
   --bg-card: var(--signal-surface);
   --text: var(--signal-text);
@@ -82,19 +83,20 @@ html.light-mode {
   --signal-subtle: #53615d;
   --signal-line: #cdd5cf;
   --signal-line-strong: #9eada4;
-  --signal-blue: #3652bb;
+  --signal-blue: #0a2ff1;
   --signal-cyan: #0a2ff1;
-  --signal-lime: #9cbf4b;
-  --signal-lime-text: #486626;
+  --signal-lime: #b35a3d;
+  --signal-lime-text: #7a3419;
   --signal-amber: #755309;
   --signal-coral: #903944;
   --signal-success: #2d7153;
-  --signal-primary: #3d59c7;
-  --signal-primary-hover: #3048a9;
+  --signal-primary: #0a2ff1;
+  --signal-primary-hover: #0824c7;
   --signal-on-primary: #f4f5f1;
-  --signal-on-lime: #1b2523;
+  --signal-on-lime: #f4f5f1;
+  --signal-dmeter-flash: #a21c7a;
   --signal-shadow: 0 12px 32px #1b252308;
-  --mga-accent-text: #3652bb;
+  --mga-accent-text: #b35a3d;
   --bg: var(--signal-bg);
   --bg-card: var(--signal-surface);
   --text: var(--signal-text);

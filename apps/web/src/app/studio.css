@@ -142,7 +142,7 @@ html.light-mode .mga-brand > svg {
   letter-spacing: -0.08em;
 }
 .mga-brand__dot {
-  color: var(--mga-accent-text);
+  color: var(--signal-dmeter-flash);
 }
 .mga-brand__descriptor {
   margin-left: 8px;
@@ -705,9 +705,33 @@ html.light-mode .mga-brand > svg {
 .mga-work-card__visual--takeclass .mga-work-card__visual-top > span:first-child,
 .mga-work-card__visual--aura-agent .mga-work-card__visual-top > span:first-child,
 .mga-work-card__visual--fracarg .mga-work-card__visual-top > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+.mga-work-card__preview {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  mix-blend-mode: luminosity;
+}
+.mga-work-card__visual--myjarbis .mga-work-card__preview,
+.mga-work-card__visual--takeclass .mga-work-card__preview,
+.mga-work-card__visual--aura-agent .mga-work-card__preview,
+.mga-work-card__visual--fracarg .mga-work-card__preview {
+  mask-image: linear-gradient(180deg, transparent, #000 55%, #000);
+}
+.mga-work-card__visual-top,
+.mga-work-card__floating {
+  position: relative;
+  z-index: 1;
 }
 .mga-henry-type {
   padding-top: 30px;
