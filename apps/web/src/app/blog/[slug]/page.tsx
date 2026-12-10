@@ -7,7 +7,6 @@ import ScrollTracker from "@/components/shared/ScrollTracker";
 import JsonLd from "@/components/shared/JsonLd";
 import { getPostBySlug, getAllSlugs } from "@/lib/blog";
 import ArticleMobileActions from "@/components/blog/ArticleMobileActions";
-import ArticleServiceCTA from "@/components/commerce/ArticleServiceCTA";
 import ContentEngagementTracker from "@/components/shared/ContentEngagementTracker";
 
 const SITE_URL = "https://www.educacionit.com";
@@ -199,7 +198,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <span>{post.readTime}</span>
             <span>{post.category.replaceAll("-", " ")}</span>
             <Link href="/blog/">Explorar otras ideas ↗</Link>
-            <Link href="/servicios/">Llevalo a tu proyecto ↗</Link>
+            <Link href="/comunidad/">Sumá tu proyecto ↗</Link>
           </aside>
           <div
             className="prose prose-invert prose-sky max-w-none
@@ -219,7 +218,6 @@ export default async function BlogPostPage({ params }: PageProps) {
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
         </div>
-        <ArticleServiceCTA category={post.category} />
 
         {/* Footer */}
         <div className="mt-12 pt-8 border-t border-white/10">

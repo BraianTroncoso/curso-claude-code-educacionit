@@ -121,25 +121,7 @@ INSERT INTO cv_tech_stack_items (id, category_id, item, sort_order) VALUES
   (87, 9, 'Emotional Intelligence', 11),
   (88, 10, 'Blockchain', 0);
 
--- cv_consulting_meta
-INSERT INTO cv_consulting_meta (id, headline_es, headline_en, subheadline_es, subheadline_en) VALUES
-  (1, 'Tecnología que impulsa tu negocio', 'Technology that drives your business',
-   'Automatización IA, Business Intelligence y transformación digital para PyMEs argentinas', 'AI Automation, Business Intelligence and digital transformation for Argentine SMEs');
-
-
--- cv_consulting_stats
-INSERT INTO cv_consulting_stats (value, label_es, label_en, sort_order) VALUES
-  ('−80%', 'Reducción costos operativos', 'Operational cost reduction', 0),
-  ('×3', 'Aumento en conversión', 'Conversion increase', 1),
-  ('$0', 'Costo de infraestructura', 'Infrastructure cost', 2),
-  ('6+', 'Años en MercadoLibre', 'Years at MercadoLibre', 3);
-
--- cv_consulting_process_steps
-INSERT INTO cv_consulting_process_steps (number, title_es, title_en, description_es, description_en, sort_order) VALUES
-  ('01', 'Diagnóstico Gratuito', 'Free Diagnosis', 'Analizamos tu negocio, identificamos cuellos de botella y oportunidades de automatización en una reunión de 30 minutos.', 'We analyze your business, identify bottlenecks and automation opportunities in a 30-minute meeting.', 0),
-  ('02', 'Propuesta Personalizada', 'Custom Proposal', 'Diseñamos una solución a medida con ROI estimado, timeline realista y tecnologías específicas para tu caso.', 'We design a custom solution with estimated ROI, realistic timeline, and specific technologies for your case.', 1),
-  ('03', 'Implementación Ágil', 'Agile Implementation', 'Ejecutamos en sprints cortos para que veas resultados rápidos. Entregamos MVPs funcionales en 2-4 semanas.', 'We execute in short sprints so you see quick results. We deliver functional MVPs in 2-4 weeks.', 2),
-  ('04', 'Soporte Continuo', 'Continuous Support', 'Capacitamos a tu equipo y te acompañamos post-lanzamiento para garantizar el éxito a largo plazo.', 'We train your team and support you post-launch to ensure long-term success.', 3);
+-- (cv_consulting_meta/stats/process_steps removed with the consulting business)
 
 
 -- blog_posts
@@ -1448,69 +1430,6 @@ INSERT INTO project_tags (id, project_id, tag) VALUES
   (94, 22, 'Git');
 
 
--- =====================================================================
--- CONSULTING PACKS & CASE STUDIES
--- =====================================================================
-
--- consulting_packs (3 rows)
-INSERT INTO consulting_packs (id, name_es, name_en, subtitle_es, subtitle_en, description_es, description_en, price_es, price_en, highlighted, badge_es, badge_en, sort_order) VALUES
-  ('starter', 'Pack Starter', 'Starter Pack', 'Automatización Básica', 'Basic Automation', 'Para PyMEs que quieren empezar a automatizar sus procesos más repetitivos y ganar tiempo.', 'For SMEs that want to start automating their most repetitive processes and save time.', 'Desde USD 800', 'From USD 800', FALSE, NULL, NULL, 0),
-  ('growth', 'Pack Growth', 'Growth Pack', 'IA & Automatización Avanzada', 'AI & Advanced Automation', 'Para empresas que quieren aprovechar la IA para escalar operaciones y tomar mejores decisiones.', 'For companies that want to leverage AI to scale operations and make better decisions.', 'Desde USD 2.500', 'From USD 2,500', TRUE, 'Más popular', 'Most popular', 1),
-  ('enterprise', 'Pack Enterprise', 'Enterprise Pack', 'Transformación Digital Completa', 'Complete Digital Transformation', 'Solución completa de transformación digital para empresas que quieren liderar con datos e IA.', 'Complete digital transformation solution for companies that want to lead with data and AI.', 'Desde USD 8.000', 'From USD 8,000', FALSE, NULL, NULL, 2);
-
--- consulting_pack_features (17 rows)
-INSERT INTO consulting_pack_features (id, pack_id, text_es, text_en, sort_order) VALUES
-  (1, 'starter', '1 flujo de automatización completo', '1 complete automation workflow', 0),
-  (2, 'starter', 'Integración con herramientas existentes', 'Integration with existing tools', 1),
-  (3, 'starter', 'Dashboard básico de seguimiento', 'Basic tracking dashboard', 2),
-  (4, 'starter', 'Capacitación del equipo (2h)', 'Team training (2h)', 3),
-  (5, 'starter', '1 mes de soporte post-implementación', '1 month post-implementation support', 4),
-  (6, 'growth', '3 flujos de automatización con IA', '3 AI automation workflows', 0),
-  (7, 'growth', 'Chatbot WhatsApp Business', 'WhatsApp Business Chatbot', 1),
-  (8, 'growth', 'Dashboard BI en tiempo real', 'Real-time BI Dashboard', 2),
-  (9, 'growth', 'Análisis de datos y reportes ejecutivos', 'Data analysis and executive reports', 3),
-  (10, 'growth', 'Capacitación del equipo (8h)', 'Team training (8h)', 4),
-  (11, 'growth', '3 meses de soporte', '3 months support', 5),
-  (12, 'enterprise', 'Automatización de todos los departamentos', 'All department automation', 0),
-  (13, 'enterprise', 'Suite completa de BI y analytics', 'Complete BI and analytics suite', 1),
-  (14, 'enterprise', 'IA generativa personalizada', 'Custom generative AI', 2),
-  (15, 'enterprise', 'Arquitectura de datos escalable', 'Scalable data architecture', 3),
-  (16, 'enterprise', 'Capacitación completa del equipo', 'Complete team training', 4),
-  (17, 'enterprise', '12 meses de soporte prioritario', '12 months priority support', 5);
-
--- consulting_pack_automations (11 rows)
-INSERT INTO consulting_pack_automations (id, pack_id, text_es, text_en, sort_order) VALUES
-  (1, 'starter', 'Automatización de emails y notificaciones', 'Email and notification automation', 0),
-  (2, 'starter', 'Integración CRM básica', 'Basic CRM integration', 1),
-  (3, 'starter', 'Reportes automáticos semanales', 'Automated weekly reports', 2),
-  (4, 'growth', 'Chatbot IA para atención al cliente', 'AI chatbot for customer service', 0),
-  (5, 'growth', 'Pipeline de ventas automatizado', 'Automated sales pipeline', 1),
-  (6, 'growth', 'Alertas inteligentes de KPIs', 'Smart KPI alerts', 2),
-  (7, 'growth', 'Integración multi-sistema', 'Multi-system integration', 3),
-  (8, 'enterprise', 'Ecosistema completo n8n + IA', 'Complete n8n + AI ecosystem', 0),
-  (9, 'enterprise', 'DataLake y pipelines ETL', 'DataLake and ETL pipelines', 1),
-  (10, 'enterprise', 'Modelos predictivos custom', 'Custom predictive models', 2),
-  (11, 'enterprise', 'RAG corporativo (ChatGPT privado)', 'Corporate RAG (Private ChatGPT)', 3);
-
--- consulting_case_studies (4 rows)
-INSERT INTO consulting_case_studies (id, title_es, title_en, description_es, description_en, result_es, result_en, image, sort_order) VALUES
-  ('chatbot', 'Chatbot IA para Atención al Cliente', 'AI Chatbot for Customer Service', 'Implementamos un chatbot con IA que responde el 80% de las consultas automáticamente, 24/7, sin intervención humana.', 'We implemented an AI chatbot that automatically answers 80% of inquiries, 24/7, without human intervention.', '−70% tiempo de respuesta, +40% satisfacción del cliente', '−70% response time, +40% customer satisfaction', '/chatbot.jpg', 0),
-  ('ventas', 'Dashboard de Ventas en Tiempo Real', 'Real-time Sales Dashboard', 'Creamos un dashboard centralizado que consolida datos de múltiples fuentes y muestra KPIs en tiempo real para la gerencia.', 'We created a centralized dashboard that consolidates data from multiple sources and shows real-time KPIs for management.', '+60% velocidad en toma de decisiones, −5h reportes semanales', '+60% decision-making speed, −5h weekly reports', '/ventas.jpg', 1),
-  ('inventario', 'Control de Inventario Automatizado', 'Automated Inventory Control', 'Automatizamos el control de stock con alertas inteligentes que predicen rupturas antes de que ocurran.', 'We automated inventory control with smart alerts that predict stockouts before they happen.', '−90% rupturas de stock, −30% costo de inventario', '−90% stockouts, −30% inventory cost', '/inventario.jpg', 2),
-  ('feedback', 'Análisis de Feedback con IA', 'AI-Powered Feedback Analysis', 'Implementamos análisis de sentimiento automático sobre feedback de clientes para detectar problemas críticos en tiempo real.', 'We implemented automatic sentiment analysis on customer feedback to detect critical issues in real time.', '+35% NPS, detección de problemas 4x más rápida', '+35% NPS, 4x faster problem detection', '/feedback.jpg', 3);
-
--- consulting_case_study_tags (12 rows)
-INSERT INTO consulting_case_study_tags (id, case_study_id, tag) VALUES
-  (1, 'chatbot', 'IA'),
-  (2, 'chatbot', 'WhatsApp'),
-  (3, 'chatbot', 'n8n'),
-  (4, 'ventas', 'Power BI'),
-  (5, 'ventas', 'SQL'),
-  (6, 'ventas', 'Looker Studio'),
-  (7, 'inventario', 'Python'),
-  (8, 'inventario', 'n8n'),
-  (9, 'inventario', 'Automation'),
-  (10, 'feedback', 'AI'),
-  (11, 'feedback', 'Python'),
-  (12, 'feedback', 'NLP');
+-- (consulting_packs/features/automations/case_studies removed with the
+-- consulting business)
 

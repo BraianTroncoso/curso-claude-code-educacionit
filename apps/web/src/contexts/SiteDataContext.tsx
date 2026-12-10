@@ -9,28 +9,20 @@
  */
 
 import React, { createContext, useContext } from 'react';
-import type {
-  ProjectItem,
-  ConsultingPack,
-  CaseStudy,
-} from '@/types/content';
+import type { ProjectItem } from '@/types/content';
 import type {
   CvMeta,
   CvAbout,
   TechStack,
-  ConsultingMeta,
   BlogPostMeta,
   VideoItem,
 } from '@/lib/queries';
 
 export interface InitialSiteData {
   projects: ProjectItem[];
-  consultingPacks: ConsultingPack[];
-  caseStudies: CaseStudy[];
   cvMeta: CvMeta | null;
   cvAbout: CvAbout | null;
   techStack: TechStack;
-  consultingMeta: ConsultingMeta | null;
   blogPosts: BlogPostMeta[];
   blogCategories: string[];
   videos: VideoItem[];
@@ -45,12 +37,9 @@ export interface SiteData extends InitialSiteData {
 
 const EMPTY: SiteData = {
   projects: [],
-  consultingPacks: [],
-  caseStudies: [],
   cvMeta: null,
   cvAbout: null,
   techStack: {},
-  consultingMeta: null,
   blogPosts: [],
   blogCategories: [],
   videos: [],

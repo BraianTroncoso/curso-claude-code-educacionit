@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   Home,
-  Layers3,
   Briefcase,
   Compass,
   MessageSquareText,
@@ -12,9 +11,9 @@ import {
   Wrench,
   Bot,
   UserRound,
-  Route,
   Search,
   Sparkles,
+  Users,
   X,
   ArrowUpRight,
 } from "lucide-react";
@@ -46,13 +45,13 @@ const DESTINATIONS = [
     en: "AI Expert",
     icon: Sparkles,
   },
-  { href: "/agenthub/", es: "AgentHub", en: "AgentHub", icon: Bot },
   {
-    href: "/servicios/",
-    es: "Servicios a demanda",
-    en: "On-demand services",
-    icon: Layers3,
+    href: "/comunidad/",
+    es: "Comunidad",
+    en: "Community",
+    icon: Users,
   },
+  { href: "/agenthub/", es: "AgentHub", en: "AgentHub", icon: Bot },
   {
     href: "/portfolio/",
     es: "Portfolio",
@@ -78,14 +77,11 @@ export default function MobileNavigation({
   const trigger = useRef<HTMLButtonElement>(null);
   const active = open
     ? "explore"
-    : path.startsWith("/servicios/") || (path === "/" && hash === "#servicios")
-      ? "services"
-      : path.startsWith("/trabajos/") ||
-          (path === "/" && hash.startsWith("#proyectos"))
-        ? "work"
-        : path === "/"
-          ? "home"
-          : "explore";
+    : path === "/" && hash.startsWith("#proyectos")
+      ? "work"
+      : path === "/"
+        ? "home"
+        : "explore";
 
   const close = (returnFocus = false) => {
     setOpen(false);
@@ -197,14 +193,6 @@ export default function MobileNavigation({
               </button>
             </nav>
             <div className="mga-mobile-sheet__footer">
-              <Link
-                className="mga-mobile-sheet__process"
-                href="/como-trabajamos/"
-                onClick={() => close()}
-              >
-                <Route size={16} />
-                {es ? "Cómo trabajamos" : "Our process"}
-              </Link>
               <button
                 className="mga-mobile-sheet__search"
                 type="button"
@@ -236,15 +224,13 @@ export default function MobileNavigation({
           <span>{es ? "Inicio" : "Home"}</span>
         </a>
         <a
-          href={`${home}#servicios`}
-          onClick={() =>
-            follow(`${home}#servicios`, es ? "Servicios" : "Services")
-          }
-          className={active === "services" ? "is-active" : ""}
-          aria-current={active === "services" ? "location" : undefined}
+          href={localizePath("/comunidad/", lang)}
+          onClick={() => follow("/comunidad/", es ? "Comunidad" : "Community")}
+          className={path.startsWith("/comunidad/") ? "is-active" : ""}
+          aria-current={path.startsWith("/comunidad/") ? "location" : undefined}
         >
-          <Layers3 size={21} />
-          <span>{es ? "Servicios" : "Services"}</span>
+          <Users size={21} />
+          <span>{es ? "Comunidad" : "Community"}</span>
         </a>
         <a
           href={`${home}#proyectos`}

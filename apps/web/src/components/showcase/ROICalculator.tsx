@@ -395,14 +395,15 @@ export default function ROICalculator() {
                     : "Includes maintenance and licensing"}
                 </p>
               </div>
-              <Link
-                href="/servicios/diagnostico-automatizacion/"
-                onClick={() => gtag.events.selectItem('diagnostico-automatizacion', 'Diagnóstico de Automatización', 99)}
+              <a
+                href="https://www.educacionit.com/curso-de-claude-ai-y-claude-code"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-5 min-h-12 flex items-center justify-center gap-2 rounded-xl bg-sky-500 text-slate-950 font-bold hover:bg-sky-400 transition-colors"
               >
-                {lang === 'es' ? 'Convertir esta estimación en un plan real' : 'Turn this estimate into a real plan'}
+                {lang === 'es' ? 'Aprendé a construir esto en el curso' : 'Learn to build this in the course'}
                 <ArrowRight size={17} />
-              </Link>
+              </a>
             </div>
           </div>
         </div>

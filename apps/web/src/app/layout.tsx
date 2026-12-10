@@ -11,12 +11,9 @@ import RouteProgress from "@/components/shared/RouteProgress";
 import Script from "next/script";
 import {
   fetchProjects,
-  fetchConsultingPacks,
-  fetchCaseStudies,
   fetchCvMeta,
   fetchCvAbout,
   fetchTechStack,
-  fetchConsultingMeta,
   fetchBlogPosts,
   fetchBlogCategories,
   fetchVideos,
@@ -157,23 +154,17 @@ export default async function RootLayout({
 }) {
   const [
     projects,
-    consultingPacks,
-    caseStudies,
     cvMeta,
     cvAbout,
     techStack,
-    consultingMeta,
     blogPosts,
     blogCategories,
     videos,
   ] = await Promise.all([
     fetchProjects(),
-    fetchConsultingPacks(),
-    fetchCaseStudies(),
     fetchCvMeta(),
     fetchCvAbout(),
     fetchTechStack(),
-    fetchConsultingMeta(),
     fetchBlogPosts(),
     fetchBlogCategories(),
     fetchVideos(),
@@ -182,12 +173,6 @@ export default async function RootLayout({
   return (
     <html lang="es" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        {/* Domain redirect — raw <script> in <head> so it fires before any React code */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){if(window.location.hostname!=='www.educacionit.com')return;var p=window.location.pathname,s=window.location.search,t;if(p==='/'||p===''||p==='/index.html')t='/portfolio/';else if(/^\\/consulting(\\/|$|\\?)/.test(p))t='/';else t=p;window.location.replace('https://www.educacionit.com'+t+s);})();`,
-          }}
-        />
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var s=localStorage.getItem('theme');var l=s==='light'||(s!=='dark'&&s!=='terminal'&&window.matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.classList.add(l?'light':'dark');if(l)document.documentElement.classList.add('light-mode')}catch(e){}})();` }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -220,12 +205,9 @@ export default async function RootLayout({
               <SiteDataProvider
                 initialData={{
                   projects,
-                  consultingPacks,
-                  caseStudies,
                   cvMeta,
                   cvAbout,
                   techStack,
-                  consultingMeta,
                   blogPosts,
                   blogCategories,
                   videos,

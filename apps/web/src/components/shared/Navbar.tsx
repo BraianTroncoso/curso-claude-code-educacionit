@@ -41,21 +41,21 @@ const EXPLORE = [
     },
   },
   {
+    href: "/comunidad/",
+    es: "Comunidad",
+    en: "Community",
+    detail: {
+      es: "Colaboradores y proyectos de alumnos",
+      en: "Collaborators and student projects",
+    },
+  },
+  {
     href: "/agenthub/",
     es: "AgentHub",
     en: "AgentHub",
     detail: {
       es: "Agentes y flujos para explorar",
       en: "Explore agents and workflows",
-    },
-  },
-  {
-    href: "/servicios/",
-    es: "Servicios a demanda",
-    en: "On-demand services",
-    detail: {
-      es: "Diagnósticos, auditorías y mentorías",
-      en: "Diagnostics, audits and mentoring",
     },
   },
 ];
@@ -78,10 +78,9 @@ function StudioNavbar({ pathname }: { pathname: string }) {
     setExploreOpen(false);
   };
   const links = [
-    { href: `${home}#servicios`, label: es ? "Servicios" : "Services" },
     { href: `${home}#proyectos`, label: es ? "Proyectos" : "Work" },
-    { href: `${home}#estudio`, label: es ? "Estudio" : "Studio" },
     { href: "/experto-ia/", label: es ? "Experto en IA" : "AI Expert" },
+    { href: "/comunidad/", label: es ? "Comunidad" : "Community" },
   ];
 
   useEffect(() => {

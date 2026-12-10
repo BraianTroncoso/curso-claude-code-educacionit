@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
-import ConsultingPageClient from "../consulting/ConsultingPageClient";
-import JsonLd from "@/components/shared/JsonLd";
+import HomePageClient from "@/components/home/HomePageClient";
 import { buildLocalizedMetadata } from "@/lib/localizedMetadata";
-import { getConsultingSchema } from "@/lib/consultingSchema";
 
 export const metadata: Metadata = buildLocalizedMetadata({
   path: "/",
   locale: "en",
-  title: "AI agents, automation and software",
+  title: "EducacionIT Claude Academy | Automation with Claude and Claude Code",
   description:
-    "AI agents, automation, software development and data for your business. An independent studio connecting strategy, design and implementation.",
-  openGraphTitle: "EducacionIT — Less busywork. More possibilities.",
+    "Living repo for EducacionIT's Automation with Claude and Claude Code class. Examples, agents, skills and projects built in class and by students.",
+  openGraphTitle: "EducacionIT Claude Academy",
   openGraphDescription:
-    "AI agents, automation and custom software to help your business take its next step. Explore real projects and tell us your idea.",
+    "Every class adds something new: examples, student-built features and tools made with Claude.",
 });
 
 export default function EnglishHomePage() {
-  return (
-    <>
-      <JsonLd data={getConsultingSchema("en")} />
-      <ConsultingPageClient />
-    </>
-  );
+  return <HomePageClient />;
 }

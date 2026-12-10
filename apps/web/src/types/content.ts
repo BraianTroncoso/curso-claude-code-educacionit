@@ -32,40 +32,6 @@ export interface TechStack {
   [category: string]: string[];
 }
 
-export interface ConsultingPack {
-  id: string;
-  name: Bilingual;
-  subtitle: Bilingual;
-  description: Bilingual;
-  price: Bilingual;
-  features: Bilingual[];
-  automations: Bilingual[];
-  badge?: Bilingual;
-  highlighted?: boolean;
-}
-
-export interface CaseStudy {
-  id: string;
-  title: Bilingual;
-  description: Bilingual;
-  result: Bilingual;
-  image: string;
-  tags: string[];
-}
-
-export interface ProcessStep {
-  number: string;
-  title: Bilingual;
-  description: Bilingual;
-}
-
-export interface ConsultingSection {
-  headline: Bilingual;
-  subheadline: Bilingual;
-  stats: { value: string; label: Bilingual }[];
-  processSteps: ProcessStep[];
-}
-
 export interface BlogPost {
   slug: string;
   file: string;

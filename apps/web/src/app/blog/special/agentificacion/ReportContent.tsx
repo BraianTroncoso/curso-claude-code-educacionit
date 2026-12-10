@@ -439,19 +439,19 @@ export default function ReportContent() {
             </Analysis>
           </Card>
 
-          <Link href="/servicios/agentificacion/" className="block glass rounded-2xl p-6 border border-emerald-500/25 hover:border-emerald-500/50 transition-colors group">
+          <Link href="/experto-ia/" className="block glass rounded-2xl p-6 border border-emerald-500/25 hover:border-emerald-500/50 transition-colors group">
             <div className="flex items-center gap-4">
               <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/25 shrink-0 group-hover:bg-emerald-500/20 transition-colors">
                 <Bot size={22} className="text-emerald-400" />
               </div>
               <div className="flex-1">
                 <h3 className="text-base font-bold report-heading mb-1">
-                  {t('¿Querés esto en tu ecosistema?', 'Want this in your ecosystem?')}
+                  {t('¿Querés entender más sobre esto?', 'Want to learn more about this?')}
                 </h3>
                 <p className="text-xs text-gray-500 leading-relaxed">
                   {t(
-                    'El servicio de Agentificación de Repositorios & Apps aplica este kit a tu código: punto de entrada para agentes, memoria de continuidad, puentes multi-agente y guardas de seguridad, con verificación. Alcance y presupuesto a medida.',
-                    'The Repository & App Agentification service applies this kit to your code: agent entrypoint, continuity memory, multi-agent bridges and security guardrails, with verification. Scope and quote based on your case.'
+                    'Explorá la wiki "Experto en IA": agentes, MCP, subagentes, skills y el resto de las tecnologías detrás de este kit, explicadas en lenguaje claro.',
+                    'Explore the "AI Expert" wiki: agents, MCP, subagents, skills and the rest of the technologies behind this kit, explained in plain language.'
                   )}
                 </p>
               </div>

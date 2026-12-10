@@ -14,12 +14,10 @@ import {
   BookOpen, 
   User, 
   X,
-  Sparkles,
-  ShoppingBag
+  Sparkles
 } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { localizePath } from '@/lib/i18n-routes';
 import { openContactModal } from './ContactModal';
 import { events } from '@/lib/gtag';
 
@@ -96,20 +94,12 @@ export default function CommandPalette() {
   const commands: CommandItem[] = [
     // Navigation
     {
-      id: 'nav-consulting',
+      id: 'nav-home',
       category: 'navigation',
-      labelEs: 'Ver soluciones de consultoría',
-      labelEn: 'View consulting solutions',
+      labelEs: 'Ir al inicio',
+      labelEn: 'Go home',
       icon: <Sparkles className="w-4 h-4 text-sky-400" />,
       action: () => navigateTo('/'),
-    },
-    {
-      id: 'nav-services',
-      category: 'navigation',
-      labelEs: 'Ver servicios y precios',
-      labelEn: 'View services and pricing',
-      icon: <ShoppingBag className="w-4 h-4 text-cyan-400" />,
-      action: () => navigateTo(localizePath('/servicios/', lang)),
     },
     {
       id: 'nav-portfolio',

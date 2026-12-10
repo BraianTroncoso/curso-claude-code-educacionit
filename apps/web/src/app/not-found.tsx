@@ -12,11 +12,13 @@ import { localizePath } from "@/lib/i18n-routes";
 const KNOWN_REDIRECTS = [
   { pattern: /\/consulting/i, target: "/" },
   { pattern: /\/consultoria/i, target: "/" },
+  { pattern: /\/servicios/i, target: "/" },
   { pattern: /\/cv\b/i, target: "/portfolio/" },
 ];
 const PAGES = [
-  { href: "/", es: "El estudio", en: "The studio" },
-  { href: "/servicios/", es: "Servicios", en: "Services" },
+  { href: "/", es: "Inicio", en: "Home" },
+  { href: "/experto-ia/", es: "Experto en IA", en: "AI Expert" },
+  { href: "/comunidad/", es: "Comunidad", en: "Community" },
   { href: "/blog/", es: "Ideas y artículos", en: "Ideas & articles" },
   { href: "/recursos/", es: "Herramientas abiertas", en: "Open tools" },
 ];

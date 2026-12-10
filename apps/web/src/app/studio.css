@@ -689,6 +689,26 @@ html.light-mode .mga-brand > svg {
 .mga-work-card__visual--henry {
   background: #3d59c7;
 }
+.mga-work-card__visual--myjarbis {
+  background: linear-gradient(135deg, #0a2ff1, #172a52);
+}
+.mga-work-card__visual--takeclass {
+  background: linear-gradient(135deg, #3d59c7, #0a2ff1);
+}
+.mga-work-card__visual--aura-agent {
+  background: linear-gradient(135deg, #172a52, #4a6cff);
+}
+.mga-work-card__visual--fracarg {
+  background: linear-gradient(135deg, #0a2ff1, #6f8bff);
+}
+.mga-work-card__visual--myjarbis .mga-work-card__visual-top > span:first-child,
+.mga-work-card__visual--takeclass .mga-work-card__visual-top > span:first-child,
+.mga-work-card__visual--aura-agent .mga-work-card__visual-top > span:first-child,
+.mga-work-card__visual--fracarg .mga-work-card__visual-top > span:first-child {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
 .mga-henry-type {
   padding-top: 30px;
   color: #fff;

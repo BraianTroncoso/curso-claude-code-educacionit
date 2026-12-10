@@ -3,7 +3,6 @@ import { MetadataRoute } from 'next';
 export const dynamic = 'force-static';
 import fs from 'fs';
 import path from 'path';
-import { OFFERS } from '@/lib/offers';
 import { SITE_URL } from '@/lib/site';
 import { DASHBOARDS } from '@/lib/indec/types';
 import { getAllEntries } from '@/lib/wikiIa';
@@ -52,47 +51,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.95,
       alternates: { languages: { es: SITE_URL, en: `${SITE_URL}/en/` } },
     },
-    {
-      url: `${SITE_URL}/servicios/`,
-      lastModified: new Date('2026-08-05'),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-      alternates: { languages: { es: `${SITE_URL}/servicios/`, en: `${SITE_URL}/en/servicios/` } },
-    },
-    {
-      url: `${SITE_URL}/como-trabajamos/`,
-      lastModified: new Date('2026-10-20'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    ...OFFERS.map((offer) => ({
-      url: `${SITE_URL}/servicios/${offer.slug}/`,
-      lastModified: new Date('2026-08-05'),
-      changeFrequency: 'monthly' as const,
-      priority: 0.85,
-      alternates: { languages: { es: `${SITE_URL}/servicios/${offer.slug}/`, en: `${SITE_URL}/en/servicios/${offer.slug}/` } },
-    })),
-    // Client work case studies (Unicorn Academy stays out while it is in progress).
-    {
-      url: `${SITE_URL}/trabajos/racing/`,
-      lastModified: new Date('2026-11-07'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/trabajos/henry/`,
-      lastModified: new Date('2026-09-24'),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    // English counterparts of the on-demand services pages.
-    {
-      url: `${SITE_URL}/en/servicios/`,
-      lastModified: new Date('2026-08-05'),
-      changeFrequency: 'monthly',
-      priority: 0.85,
-      alternates: { languages: { es: `${SITE_URL}/servicios/`, en: `${SITE_URL}/en/servicios/` } },
-    },
     // English counterpart of the ia-router page.
     {
       url: `${SITE_URL}/en/recursos/ia-router/`,
@@ -108,13 +66,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
       alternates: { languages: { es: `${SITE_URL}/recursos/pypi-stats/`, en: `${SITE_URL}/en/recursos/pypi-stats/` } },
     },
-    ...OFFERS.map((offer) => ({
-      url: `${SITE_URL}/en/servicios/${offer.slug}/`,
-      lastModified: new Date('2026-08-05'),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-      alternates: { languages: { es: `${SITE_URL}/servicios/${offer.slug}/`, en: `${SITE_URL}/en/servicios/${offer.slug}/` } },
-    })),
     {
       url: `${SITE_URL}/portfolio/`,
       lastModified: new Date(),

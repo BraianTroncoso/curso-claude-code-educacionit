@@ -49,35 +49,7 @@ CREATE TABLE IF NOT EXISTS cv_tech_stack_items (
     REFERENCES cv_tech_stack_categories (id) ON DELETE CASCADE
 );
 
--- cv_consulting_meta — single-row
-CREATE TABLE IF NOT EXISTS cv_consulting_meta (
-  id               INT  PRIMARY KEY DEFAULT 1,
-  headline_es      TEXT NOT NULL,
-  headline_en      TEXT NOT NULL,
-  subheadline_es   TEXT NOT NULL,
-  subheadline_en   TEXT NOT NULL
-
-);
-
--- cv_consulting_stats
-CREATE TABLE IF NOT EXISTS cv_consulting_stats (
-  id               INTEGER PRIMARY KEY,
-  value            TEXT NOT NULL,
-  label_es         TEXT NOT NULL,
-  label_en         TEXT NOT NULL,
-  sort_order       INT  NOT NULL DEFAULT 0
-);
-
--- cv_consulting_process_steps
-CREATE TABLE IF NOT EXISTS cv_consulting_process_steps (
-  id               INTEGER PRIMARY KEY,
-  number           TEXT NOT NULL,
-  title_es         TEXT NOT NULL,
-  title_en         TEXT NOT NULL,
-  description_es   TEXT NOT NULL,
-  description_en   TEXT NOT NULL,
-  sort_order       INT  NOT NULL DEFAULT 0
-);
+-- (cv_consulting_meta/stats/process_steps removed with the consulting business)
 
 -- =====================================================================
 -- 2. BLOG POSTS INDEX
@@ -367,76 +339,9 @@ CREATE TABLE IF NOT EXISTS project_tags (
 CREATE INDEX IF NOT EXISTS idx_project_tags_proj ON project_tags (project_id);
 
 -- =====================================================================
--- 9. CONSULTING PACKS & CASE STUDIES (cv)
+-- (consulting_packs/features/automations/case_studies removed with the
+-- consulting business)
 -- =====================================================================
-
--- ---------------------------------------------------------------------------
--- 5. CONSULTING PACKS
--- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS consulting_packs (
-  id             TEXT PRIMARY KEY,
-  name_es        TEXT    NOT NULL,
-  name_en        TEXT    NOT NULL,
-  subtitle_es    TEXT    NOT NULL,
-  subtitle_en    TEXT    NOT NULL,
-  description_es TEXT    NOT NULL,
-  description_en TEXT    NOT NULL,
-  price_es       TEXT    NOT NULL,
-  price_en       TEXT    NOT NULL,
-  highlighted    INTEGER NOT NULL DEFAULT FALSE,
-  badge_es       TEXT,
-  badge_en       TEXT,
-  sort_order     INT     NOT NULL DEFAULT 0
-);
-
-CREATE TABLE IF NOT EXISTS consulting_pack_features (
-  id         INTEGER PRIMARY KEY,
-  pack_id    TEXT NOT NULL,
-  text_es    TEXT NOT NULL,
-  text_en    TEXT NOT NULL,
-  sort_order INT  NOT NULL DEFAULT 0,
-  CONSTRAINT fk_pack_features FOREIGN KEY (pack_id)
-    REFERENCES consulting_packs (id) ON DELETE CASCADE
-);
-
-CREATE INDEX IF NOT EXISTS idx_pack_features_pack ON consulting_pack_features (pack_id);
-
-CREATE TABLE IF NOT EXISTS consulting_pack_automations (
-  id         INTEGER PRIMARY KEY,
-  pack_id    TEXT NOT NULL,
-  text_es    TEXT NOT NULL,
-  text_en    TEXT NOT NULL,
-  sort_order INT  NOT NULL DEFAULT 0,
-  CONSTRAINT fk_pack_automations FOREIGN KEY (pack_id)
-    REFERENCES consulting_packs (id) ON DELETE CASCADE
-);
-
-CREATE INDEX IF NOT EXISTS idx_pack_automations_pack ON consulting_pack_automations (pack_id);
-
--- ---------------------------------------------------------------------------
--- 6. CONSULTING CASE STUDIES
--- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS consulting_case_studies (
-  id             TEXT PRIMARY KEY,
-  title_es       TEXT NOT NULL,
-  title_en       TEXT NOT NULL,
-  description_es TEXT NOT NULL,
-  description_en TEXT NOT NULL,
-  result_es      TEXT NOT NULL,
-  result_en      TEXT NOT NULL,
-  image          TEXT NOT NULL DEFAULT '',
-  sort_order     INT  NOT NULL DEFAULT 0
-);
-
-CREATE TABLE IF NOT EXISTS consulting_case_study_tags (
-  id            INTEGER PRIMARY KEY,
-  case_study_id TEXT NOT NULL,
-  tag           TEXT NOT NULL,
-  CONSTRAINT fk_case_study_tags FOREIGN KEY (case_study_id)
-    REFERENCES consulting_case_studies (id) ON DELETE CASCADE
-);
-
-CREATE INDEX IF NOT EXISTS idx_cs_tags_cs ON consulting_case_study_tags (case_study_id);
 
 -- =====================================================================
 -- INDEXES

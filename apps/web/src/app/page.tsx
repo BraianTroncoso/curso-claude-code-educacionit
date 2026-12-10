@@ -1,26 +1,23 @@
 import type { Metadata } from "next";
-import ConsultingPageClient from "./consulting/ConsultingPageClient";
-import JsonLd from "@/components/shared/JsonLd";
+import HomePageClient from "@/components/home/HomePageClient";
 import { buildLocalizedMetadata } from "@/lib/localizedMetadata";
-import { getConsultingSchema } from "@/lib/consultingSchema";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
 export const metadata: Metadata = buildLocalizedMetadata({
   path: "/",
   locale: "es",
-  title: "EducacionIT | Agentes de IA, automatización y software",
+  title: "EducacionIT Claude Academy | Automatización con Claude y Claude Code",
   description:
-    "Agentes de IA, automatizaciones, desarrollo de software y datos para tu negocio. Un estudio independiente que conecta estrategia, diseño e implementación.",
-  openGraphTitle: "EducacionIT — Menos tareas. Más posibilidades.",
+    "Repo vivo de la clase de Automatización con Claude y Claude Code de EducacionIT. Ejemplos, agentes, skills y proyectos construidos en clase y por los alumnos.",
+  openGraphTitle: "EducacionIT Claude Academy",
   openGraphDescription:
-    "Agentes de IA, automatizaciones y software a medida para que tu negocio dé el próximo paso. Explorá proyectos reales y contanos tu idea.",
+    "Cada clase suma algo nuevo: ejemplos, features hechas por alumnos y herramientas construidas con Claude.",
 });
 
 export default function HomePage() {
   return (
     <LanguageProvider initialLang="es" authoritative>
-      <JsonLd data={getConsultingSchema("es")} />
-      <ConsultingPageClient />
+      <HomePageClient />
     </LanguageProvider>
   );
 }

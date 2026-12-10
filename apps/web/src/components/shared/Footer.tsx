@@ -36,14 +36,8 @@ export default function Footer() {
             </p>
           </div>
           <div>
-            <span>{es ? "El estudio" : "The studio"}</span>
-            <Link href={`${home}#servicios`}>
-              {es ? "Qué hacemos" : "What we do"}
-            </Link>
+            <span>{es ? "La clase" : "The class"}</span>
             <Link href={`${home}#proyectos`}>{es ? "Proyectos" : "Work"}</Link>
-            <Link href="/como-trabajamos/">
-              {es ? "Cómo trabajamos" : "Our process"}
-            </Link>
             <Link href="/portfolio/">
               {es ? "Sobre EducacionIT" : "About EducacionIT"}
             </Link>
@@ -60,9 +54,6 @@ export default function Footer() {
               {es ? "Experto en IA" : "AI Expert"}
             </Link>
             <Link href={localizePath("/agenthub/", lang)}>AgentHub</Link>
-            <Link href={localizePath("/servicios/", lang)}>
-              {es ? "Servicios a demanda" : "On-demand services"}
-            </Link>
           </div>
           <div>
             <span>{es ? "Conversemos" : "Get in touch"}</span>
