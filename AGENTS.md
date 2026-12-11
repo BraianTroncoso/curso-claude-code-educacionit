@@ -31,6 +31,7 @@ This repository contains three statically exported Next.js applications. Treat t
 - Application behavior: edit the relevant `apps/*` workspace and follow its local `AGENTS.md`.
 - Shared build or verification: edit `scripts/`, the root package files and CI together.
 - Content database: edit `infra/sqlite/schema.sql`/`seed.sql` directly and run `node scripts/build-sqlite-db.mjs`; there's no migration history to protect (see `infra/sqlite/README.md`).
+- Course community: students and instructors add themselves and the features they built with Claude under `apps/web/content/colaboradores/` and `apps/web/content/proyectos-alumnos/` (rendered on `/comunidad/`); see each folder's README for the template.
 - n8n workflows: keep exports and referenced assets under `automation/n8n/`; scrub credentials before commit.
 - Durable knowledge: update `docs/`. Historical artifacts belong under `docs/archive/`.
 

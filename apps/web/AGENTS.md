@@ -1,7 +1,8 @@
 # Main web application
 
-- This workspace owns the domain root, portfolio, consulting pages, blog and tools.
+- This workspace owns the domain root: the course home page, portfolio, blog, wiki, and community pages.
 - Keep the light and dark themes behaviorally equivalent. The portfolio terminal renders in both.
+- `Brand.tsx` embeds EducacionIT's real logo unmodified (same paths/fill as served on educacionit.com) — never recolor it, merge it with other text, or redraw it. Any Claude-branded asset (e.g. the "Claude" entry in `content/colaboradores/`) should use Anthropic's real public icon, not an invented one. Dmeter's accent color (`--signal-dmeter-flash`, the real `#F73D8F` from their own codebase) is scoped to things that are actually Braian Troncoso's or Dmeter's (the "Proyectos destacados" section, his bio) — don't spread it sitewide as a general accent.
 - Static files that must exist at the deployed root belong in `public/`, not the repository root.
 - Blog articles belong in `content/posts/`; preserve frontmatter and static generation.
 - "Experto en IA" wiki entries belong in `content/wiki-ia/` (Spanish only, official sources, update `updated`); see its README. The loader fails the build on invalid frontmatter.
