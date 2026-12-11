@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T17:05:40.807Z",
+  "generatedAt": "2026-12-11T00:34:54.373Z",
   "sourceUpdatedAt": "2026-12-10",
   "sources": {
     "mortgages": "https://api.bcra.gob.ar/transparencia/v1.0/Prestamos/Hipotecarios",
@@ -10,12 +10,12 @@
     "mepMethodology": "https://www.byma.com.ar/newsroom/byma-presenta-dos-nuevos-ndices-para-el-mercado-argentino"
   },
   "uva": {
-    "date": "2026-12-10",
-    "value": 2237.4
+    "date": "2026-12-11",
+    "value": 2239.02
   },
   "mep": {
-    "date": "2026-12-10T16:05:00.000Z",
-    "value": 1659
+    "date": "2026-12-10T21:02:00.000Z",
+    "value": 1659.1
   },
   "marketContext": {
     "methodologyVersion": 1,
@@ -17812,8 +17812,8 @@
       {
         "date": "2026-12-10",
         "uvaArs": 2237.4,
-        "mepArs": 1659,
-        "uvaPerUsd": 0.741486
+        "mepArs": 1659.1,
+        "uvaPerUsd": 0.74153
       }
     ]
   },
@@ -21597,11 +21597,11 @@
       "id": "ca1cc51f6e3ae8c7e21f",
       "bankCode": 268,
       "bankName": "BANCO PROVINCIA DE TIERRA DEL FUEGO",
-      "updatedAt": "2026-11-12",
+      "updatedAt": "2026-12-10",
       "productName": "CON GARANTIA HIPOTECARIA ADQUISICION DE VIVIENDA UNICA C/AH C/CUDH",
       "shortName": "HIPOTECARIO",
       "denomination": "UVA",
-      "maxLoanAmount": 219345000,
+      "maxLoanAmount": 223740000,
       "maxTermMonths": 360,
       "minimumIncome": 100000,
       "minimumJobMonths": 0,
