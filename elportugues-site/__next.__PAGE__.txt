@@ -1,0 +1,22 @@
+2:"$Sreact.fragment"
+3:"/curso-claude-code-educacionit/elportugues-site/_next/static/chunks/0umf92h1sb77c.js"
+4:"/curso-claude-code-educacionit/elportugues-site/_next/static/chunks/06m8gfbl6k5ni.js"
+5:"/curso-claude-code-educacionit/elportugues-site/_next/static/chunks/2h2qfavgq4_n-.js"
+6:I[81240,["$3","$4","$5"],"default"]
+7:I[97367,["$3","$4"],"OutletBoundary"]
+8:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[97367,["$3","$4"],"$c"]
+e:"MetadataBoundary"
+f:I[97367,["$3","$4"],"$e"]
+10:I[27201,["$3","$4"],"IconMark"]
+b:X
+1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[["$","$L6",null,{}],[["$","script","script-0",{"src":"/curso-claude-code-educacionit/elportugues-site/_next/static/chunks/2h2qfavgq4_n-.js","async":true}]],["$","$L7",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@9"}]}]]}],"p":"$@a","v":null,"s":"$b"}}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$Ld",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$Lf",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$8",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"El Portugués S.A. | Logística y Distribución"}],["$","meta","1",{"name":"description","content":"Transporte El Portugués Logística y Distribución S.A. — Más de 80 años de experiencia en logística, distribución y almacenamiento. Certificados ISO 9001:2015."}],["$","meta","2",{"name":"keywords","content":"logística, distribución, almacenamiento, transporte, AMBA, Argentina, ISO 9001"}],["$","meta","3",{"property":"og:title","content":"El Portugués S.A. | Logística y Distribución"}],["$","meta","4",{"property":"og:description","content":"Transporte El Portugués Logística y Distribución S.A. — Más de 80 años de experiencia en logística, distribución y almacenamiento. Certificados ISO 9001:2015."}],["$","meta","5",{"property":"og:locale","content":"es_AR"}],["$","meta","6",{"property":"og:image","content":"https://elportuguessa.com.ar/wp-content/uploads/2024/07/EP-Home-1-scaled.jpg"}],["$","meta","7",{"property":"og:image:width","content":"1200"}],["$","meta","8",{"property":"og:image:height","content":"630"}],["$","meta","9",{"property":"og:image:alt","content":"El Portugués S.A."}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"El Portugués S.A. | Logística y Distribución"}],["$","meta","13",{"name":"twitter:description","content":"Transporte El Portugués Logística y Distribución S.A. — Más de 80 años de experiencia en logística, distribución y almacenamiento. Certificados ISO 9001:2015."}],["$","meta","14",{"name":"twitter:image","content":"https://elportuguessa.com.ar/wp-content/uploads/2024/07/EP-Home-1-scaled.jpg"}],["$","meta","15",{"name":"twitter:image:alt","content":"El Portugués S.A."}],["$","meta","16",{"name":"twitter:image:width","content":"1200"}],["$","meta","17",{"name":"twitter:image:height","content":"630"}],["$","link","18",{"rel":"shortcut icon","href":"/elportugues-site/favicon.png"}],["$","link","19",{"rel":"icon","href":"/elportugues-site/favicon.png"}],["$","link","20",{"rel":"apple-touch-icon","href":"/elportugues-site/favicon.png"}],["$","$L10","21",{}]]}]}],null]}],null]}],"p":"$@11","v":null,"s":"$b"}},"a":"$@12","u":"$@13","b":"8loDRPt-cUD1_p_rSpObO"}
+9:null
+13:true
+b:300
+b:C
+12:0
+11:"$undefined"
+a:"$undefined"

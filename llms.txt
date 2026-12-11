@@ -1,0 +1,89 @@
+# EducacionIT Claude Academy
+
+> Living repo for EducacionIT's "Automation with Claude and Claude Code" class | Buenos Aires, Argentina
+
+## About
+
+EducacionIT Claude Academy is the teaching repository for EducacionIT's course on Automation with Claude and Claude Code, instructed by Braian Troncoso. It grows class by class: examples, agents, skills and MCP integrations built live, plus features and tools contributed by students via pull requests. It also hosts a technical blog, an open "AI Expert" wiki, and a few free financial/data tools for Argentina.
+
+## Expertise
+
+- AI Agents & Claude Code: agentic loop, Plan Mode, custom skills, specialized subagents, hooks, Model Context Protocol (MCP)
+- Data Engineering: BigQuery, Apache Airflow, Apache Kafka, dbt, Python (pandas, polars, asyncio)
+- Machine Learning & AI: GenAI, LLMs, LangChain, LlamaIndex, vector databases, embeddings, prompt engineering
+- Business Intelligence: Looker Studio, real-time dashboards, automated reports
+- Process Automation: n8n, RPA, Python scripts, AI chatbots
+- Cloud: Google Cloud Platform (GCP), GitHub Actions CI/CD
+
+## The course
+
+- [Automatización con Claude y Claude Code](https://www.educacionit.com/curso-de-claude-ai-y-claude-code): EducacionIT's live course this repo is built for.
+- [GitHub repo](https://github.com/BraianTroncoso/curso-claude-code-educacionit): fork it, open a PR with your own feature.
+- [Community](https://www.educacionit.com/comunidad/): collaborators and student-built projects.
+
+## Financial Tools (Argentina)
+
+- [Recursos Financieros](https://www.educacionit.com/recursos/): Free financial calculators and tools for Argentina
+  - Income Tax Calculator (Impuesto Ganancias 2026)
+  - Net/Gross Salary Simulator
+  - Real-time USD Exchange Rates (official, blue, MEP, CCL)
+  - Investment Dashboard (fixed term vs USD comparison)
+  - Economic Indicators (CPI, UVA)
+
+## Open Source Tools
+
+- [PyPI packages in numbers](https://www.educacionit.com/en/recursos/pypi-stats/) ([Spanish](https://www.educacionit.com/recursos/pypi-stats/)): daily downloads, version and GitHub activity of the Python packages published on PyPI (ia-router, n8n-flow-manager, kaggle-downloader-package, argendolar, missing-mga). Open data from pypistats.org, refreshed daily.
+- [ia-router](https://www.educacionit.com/en/recursos/ia-router/) ([Spanish](https://www.educacionit.com/recursos/ia-router/)): free, Apache-2.0 command-line router that splits tasks across the official AI CLIs (claude, codex, agy) using objective metrics from Arena and Artificial Analysis. Python 3.9+, no dependencies; available for macOS, Linux and Windows (with WSL 2).
+  - Install with Homebrew: `brew install BraianTroncoso/tap/ia-router` ([tap](https://github.com/BraianTroncoso/homebrew-tap))
+  - Install with pip/pipx: `pipx install ia-router` ([PyPI](https://pypi.org/project/ia-router/))
+  - Browser UI: `ia-router ui` opens a local tab (127.0.0.1 only) with the same identity as the CLI and everything the CLI does: chat with streaming, attachments, compare, routing preview, scores, priorities, metrics, usage, logins, a connector manager (templates, free commands with confirmation, URLs) and saved conversations
+  - v0.6: piped input and `--json` for scripts, `ask --compare`, `ia-router usage` (quota meter), saved sessions (`--continue`), streaming answers, connectors attached per task, connector templates
+  - First-run onboarding (v0.5): the chat checks which official CLIs are installed and logged in and gives the exact step for each missing one; repeat with `/setup` or `ia-router setup`
+  - Connectors (v0.4): register MCP servers (Gmail, Calendar, Slack, GitHub…) once and any model uses them through one proxy; `ia-router connectors add NAME -- COMMAND`
+  - Source code and docs (English): https://github.com/BraianTroncoso/ia-suscription-router
+  - The program's interface and documentation are in English; it classifies tasks written in English or Spanish.
+
+## AI Expert Wiki
+
+- [Experto en IA](https://www.educacionit.com/experto-ia/) (Spanish): short wiki of emerging AI technologies (MCP, A2A, Agent Skills, agents, subagents, computer use, RAG, embeddings, context windows and prompt caching, reasoning models, open-weight models, prompt injection), each with category, adoption status, last review date and official sources.
+
+## Technical Blog
+
+- [Blog](https://www.educacionit.com/blog/): Technical articles on Data Engineering, Python, GenAI, BigQuery, LLMs — practical, real-world experience.
+
+### Recent Articles
+
+- How to optimize BigQuery queries at scale (at scale)
+- Automating income tax calculations with Python in Argentina
+- Common errors in data pipelines and how to fix them
+- IT salary negotiation in Argentina 2026
+- BigQuery cost optimization strategies
+- GenAI in production: a practical checklist
+- Airflow vs Prefect 2026: comprehensive comparison
+- Python async for data pipelines
+- Vector databases: a practical guide
+- dbt for analytics engineering
+- LangChain vs LlamaIndex: which to choose
+- Pandas vs Polars performance comparison
+- Streamlit for rapid dashboard development
+- Kafka basics for data engineers
+- Advanced ChatGPT API tips
+- Docker for data engineers
+- SQL window functions complete guide
+- Prompt engineering for productivity
+- Data quality with Great Expectations
+- Automating reports with Python
+- Embeddings explained simply
+
+## Contact & Social
+
+- Website: https://www.educacionit.com
+- LinkedIn: https://www.linkedin.com/company/educacionit
+- GitHub: https://github.com/BraianTroncoso
+- Email: hola@educacionit.com
+- Location: Buenos Aires, Argentina
+- Direct contact (WhatsApp or email): Contact form available on every page via the floating CTA
+
+## Technical Sitemap
+
+Full sitemap: https://www.educacionit.com/sitemap.xml

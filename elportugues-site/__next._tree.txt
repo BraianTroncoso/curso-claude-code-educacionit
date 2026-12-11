@@ -1,0 +1,3 @@
+:HL["/curso-claude-code-educacionit/elportugues-site/_next/static/chunks/0u2xuc3veefn9.css","style"]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"8loDRPt-cUD1_p_rSpObO","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

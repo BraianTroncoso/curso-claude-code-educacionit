@@ -1,0 +1,36 @@
+3:"$Sreact.fragment"
+4:"/curso-claude-code-educacionit/_next/static/chunks/1j9eupmox5b01.js"
+5:"/curso-claude-code-educacionit/_next/static/chunks/292hko0s4w7w1.js"
+6:"/curso-claude-code-educacionit/_next/static/chunks/0fp070xa653gp.js"
+7:I[39756,["$4","$5","$6"],"default"]
+8:I[37457,["$4","$5","$6"],"default"]
+d:"/curso-claude-code-educacionit/_next/static/chunks/06xcw4lfcsrk4.js"
+e:"/curso-claude-code-educacionit/_next/static/chunks/31uykvqwbav9g.js"
+f:"/curso-claude-code-educacionit/_next/static/chunks/1l59pabx9jpjy.js"
+10:I[40464,["$4","$5","$6","$d","$e","$f"],"default"]
+11:I[78208,["$4","$5","$6","$d","$e","$f"],"default"]
+12:I[22016,["$4","$5","$6","$d","$e","$f"],""]
+13:I[59358,["$4","$5","$6","$d","$e","$f"],"default"]
+14:I[21686,["$4","$5","$6","$d","$e","$f"],"default"]
+15:I[97367,["$4","$5","$6"],"OutletBoundary"]
+16:"$Sreact.suspense"
+19:"ViewportBoundary"
+1a:I[97367,["$4","$5","$6"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$4","$5","$6"],"$1b"]
+1d:I[27201,["$4","$5","$6"],"IconMark"]
+a:X
+a:C
+b:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","main",null,{"id":"main-content","className":"min-h-screen signal-tools-page signal-mortgage-standalone","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"WebApplication\",\"name\":\"Comparador Hipotecario UVA\",\"applicationCategory\":\"FinanceApplication\",\"operatingSystem\":\"Web\",\"url\":\"https://www.educacionit.com/recursos/hipotecarios/\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"ARS\"},\"description\":\"Herramienta informativa para comparar líneas hipotecarias UVA, estimar la primera cuota y calcular los fondos iniciales de la operación.\"}"}}],["$","$L10",null,{}],["$","$L11",null,{}],["$","header",null,{"className":"mga-page-intro mga-container ","children":[["$","span",null,{"className":"mga-kicker","children":"EducacionIT / Herramientas financieras"}],["$","div",null,{"className":"mga-page-intro__grid","children":[["$","div",null,{"children":[["$","h1",null,{"children":["Tu próximo hogar.",["$","br",null,{}],["$","em",null,{"children":"Con los números claros."}]]}],["$","div",null,{"className":"mga-page-intro__description","children":"Compará líneas hipotecarias UVA, estimá tu primera cuota y explorá los fondos iniciales y la evolución de la relación entre cuota e ingreso."}],["$","div",null,{"className":"mga-page-intro__actions","children":["$","$L12",null,{"className":"mga-text-link","href":"/recursos/","children":"← Volver a herramientas"}]}]]}],"$undefined"]}]]}],["$","section",null,{"children":["$","$L13",null,{}]}],["$","$L14",null,{}]]}],[["$","script","script-0",{"src":"/curso-claude-code-educacionit/_next/static/chunks/31uykvqwbav9g.js","async":true}],["$","script","script-1",{"src":"/curso-claude-code-educacionit/_next/static/chunks/1l59pabx9jpjy.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}],"p":"$@18","v":null,"s":"$b"}}]]
+2:[["children",{"s":"hipotecarios","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L8",null,{}]}]]}],"p":"$@9","v":"$a","s":"$b"},"c":"$Qc"}]]
+1:[["children",{"s":"recursos","c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#11161d","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#e9ece7","media":"(prefers-color-scheme: light)"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Comparador de Créditos Hipotecarios UVA | Cuota y Bancos | EducacionIT"}],["$","meta","1",{"name":"description","content":"Compará créditos hipotecarios UVA, calculá la primera cuota, el anticipo, la comisión inmobiliaria y los gastos de escritura con datos oficiales del BCRA."}],["$","meta","2",{"name":"application-name","content":"EducacionIT"}],["$","link","3",{"rel":"author","href":"https://www.educacionit.com"}],["$","meta","4",{"name":"author","content":"EducacionIT"}],["$","link","5",{"rel":"manifest","href":"/curso-claude-code-educacionit/manifest.webmanifest"}],["$","meta","6",{"name":"keywords","content":"comparador créditos hipotecarios UVA,calculadora primera cuota UVA,tasas hipotecarias bancos Argentina,simulador crédito hipotecario,gastos escrituración Argentina,comisión inmobiliaria comprador"}],["$","meta","7",{"name":"creator","content":"EducacionIT"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow"}],["$","link","10",{"rel":"canonical","href":"https://www.educacionit.com/recursos/hipotecarios/"}],["$","meta","11",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","12",{"name":"apple-mobile-web-app-title","content":"EducacionIT"}],["$","meta","13",{"name":"apple-mobile-web-app-status-bar-style","content":"black-translucent"}],["$","meta","14",{"property":"og:title","content":"Comparador Hipotecario UVA — EducacionIT"}],["$","meta","15",{"property":"og:description","content":"Primera cuota, bancos compatibles y escenarios explícitos de cuota/ingreso."}],["$","meta","16",{"property":"og:url","content":"https://www.educacionit.com/recursos/hipotecarios/"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"Comparador Hipotecario UVA — EducacionIT"}],["$","meta","19",{"name":"twitter:description","content":"Primera cuota, bancos compatibles y escenarios explícitos de cuota/ingreso."}],["$","meta","20",{"name":"twitter:image","content":"https://www.educacionit.com/og.png"}],["$","link","21",{"rel":"apple-touch-icon","href":"/images/favicon-192.png"}],["$","$L1d","22",{}]]}]}],null]}],null]}],"p":"$@1e","v":null,"s":"$b"}},"a":"$@1f","u":"$@20","b":"gEFfF18Dw06OTBCjX5KbC"}
+17:null
+20:true
+b:300
+b:C
+1f:0
+9:"$undefined"
+1e:"$undefined"
+18:"$undefined"
