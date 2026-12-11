@@ -681,23 +681,17 @@ button {
   left: 30px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border: 1px solid color-mix(in srgb, var(--signal-dmeter-flash) 40%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, #05070c 55%, transparent);
-  backdrop-filter: blur(14px) saturate(160%);
-  padding: 8px 14px;
-  color: #fff;
+  gap: 7px;
+  color: color-mix(in srgb, var(--signal-dmeter-flash) 55%, white);
   font: 600 10px/1 var(--signal-mono);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .mga-work-card__floating-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--signal-dmeter-flash);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal-dmeter-flash) 18%, transparent);
 }
 .mga-work-card__visual--henry {
   background: #3d59c7;
