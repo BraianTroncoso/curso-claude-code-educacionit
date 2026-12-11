@@ -45,16 +45,3 @@ export interface BlogPost {
   author: string;
 }
 
-export interface Video {
-  id: string;
-  youtubeId: string;
-  title: Bilingual;
-  description: Bilingual;
-  category: string;
-  duration: string;
-  date: string;
-  channel: string;
-  featured: boolean;
-  tags: string[];
-}
-

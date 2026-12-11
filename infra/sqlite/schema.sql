@@ -89,44 +89,6 @@ CREATE TABLE IF NOT EXISTS blog_categories (
 );
 
 -- =====================================================================
--- 3. VIDEOS
--- =====================================================================
-
--- videos
-CREATE TABLE IF NOT EXISTS videos (
-  id               TEXT   PRIMARY KEY,
-  youtube_id       TEXT   NOT NULL,
-  title_es         TEXT   NOT NULL,
-  title_en         TEXT   NOT NULL,
-  description_es   TEXT,
-  description_en   TEXT,
-  category         TEXT,
-  duration         TEXT,
-  date             TEXT,
-  channel          TEXT,
-  featured         INTEGER   NOT NULL DEFAULT FALSE,
-  sort_order       INT    NOT NULL DEFAULT 0
-);
-
--- video_tags
-CREATE TABLE IF NOT EXISTS video_tags (
-  id               INTEGER PRIMARY KEY,
-  video_id         TEXT   NOT NULL,
-  tag              TEXT   NOT NULL,
-  CONSTRAINT fk_vt_video FOREIGN KEY (video_id)
-    REFERENCES videos (id) ON DELETE CASCADE
-);
-
--- video_playlists
-CREATE TABLE IF NOT EXISTS video_playlists (
-  id               TEXT   PRIMARY KEY,
-  name             TEXT   NOT NULL,
-  description      TEXT,
-  thumbnail        TEXT,
-  video_count      INT    NOT NULL DEFAULT 0
-);
-
--- =====================================================================
 -- 4. TAX CALCULATOR (AFIP params, scale, scenarios)
 -- =====================================================================
 
@@ -351,7 +313,6 @@ CREATE INDEX IF NOT EXISTS idx_cv_ts_items_cat   ON cv_tech_stack_items (categor
 CREATE INDEX IF NOT EXISTS idx_blog_post_tags_post ON blog_post_tags (post_id);
 CREATE INDEX IF NOT EXISTS idx_blog_posts_date     ON blog_posts (date DESC);
 CREATE INDEX IF NOT EXISTS idx_blog_posts_cat      ON blog_posts (category);
-CREATE INDEX IF NOT EXISTS idx_video_tags_vid      ON video_tags (video_id);
 CREATE INDEX IF NOT EXISTS idx_tax_brackets_param  ON tax_scale_brackets (params_id);
 CREATE INDEX IF NOT EXISTS idx_neil_translations   ON neil_translations (lang, key);
 CREATE INDEX IF NOT EXISTS idx_neil_prod_models    ON neil_product_models (category_id);

@@ -249,8 +249,7 @@
     :is(
       .signal-offer-hero,
       .signal-work-hero,
-      .signal-pypi-hero,
-      .signal-video-library-hero
+      .signal-pypi-hero
     ) {
     padding-top: 96px;
   }

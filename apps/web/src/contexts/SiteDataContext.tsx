@@ -15,7 +15,6 @@ import type {
   CvAbout,
   TechStack,
   BlogPostMeta,
-  VideoItem,
 } from '@/lib/queries';
 
 export interface InitialSiteData {
@@ -25,7 +24,6 @@ export interface InitialSiteData {
   techStack: TechStack;
   blogPosts: BlogPostMeta[];
   blogCategories: string[];
-  videos: VideoItem[];
 }
 
 export interface SiteData extends InitialSiteData {
@@ -42,7 +40,6 @@ const EMPTY: SiteData = {
   techStack: {},
   blogPosts: [],
   blogCategories: [],
-  videos: [],
   loading: false,
   error: null,
 };

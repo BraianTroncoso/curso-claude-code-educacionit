@@ -7,7 +7,6 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import PostCard from '@/components/blog/PostCard';
 import StudioPageIntro from '@/components/shared/StudioPageIntro';
 import SpecialReportsSection from '@/components/blog/SpecialReportsSection';
-import VideoSection from '@/components/blog/VideoSection';
 import type { PostMeta } from '@/lib/blog';
 import { events } from '@/lib/gtag';
 
@@ -71,7 +70,6 @@ export default function BlogClientPage({ posts, categories }: { posts: PostMeta[
       <nav className="signal-blog-nav mga-section-nav" aria-label={lang === 'es' ? 'Secciones del blog' : 'Blog sections'}>
         <a href="#latest">{lang === 'es' ? 'Últimas notas' : 'Latest'}</a>
         <a href="#research">{lang === 'es' ? 'Investigaciones' : 'Research'}</a>
-        <a href="#videos">{lang === 'es' ? 'Videos' : 'Videos'}</a>
         <a href="#posts">{lang === 'es' ? 'Archivo' : 'Archive'}</a>
       </nav>
 
@@ -93,11 +91,9 @@ export default function BlogClientPage({ posts, categories }: { posts: PostMeta[
 
       <SpecialReportsSection />
 
-      <VideoSection />
-
       <section id="posts" className="signal-editorial-index">
         <div className="signal-editorial-index__top">
-          <div><span className="signal-eyebrow">04 / {lang === 'es' ? 'Archivo' : 'Archive'}</span><h2>{lang === 'es' ? 'Todas las notas.' : 'All notes.'}</h2></div>
+          <div><span className="signal-eyebrow">03 / {lang === 'es' ? 'Archivo' : 'Archive'}</span><h2>{lang === 'es' ? 'Todas las notas.' : 'All notes.'}</h2></div>
           <label className="signal-blog-search">
             <Search size={18} />
             <span className="sr-only">{lang === 'es' ? 'Buscar artículos' : 'Search articles'}</span>

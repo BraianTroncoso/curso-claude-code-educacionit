@@ -74,7 +74,6 @@ function getPageContext(rawPathname: string): { site_section: string; page_type:
   if (pathname.startsWith('/blog/special/')) {
     return { site_section: 'blog', page_type: pathname.includes('/methodology') ? 'methodology' : 'special_report' };
   }
-  if (pathname.startsWith('/blog/videos')) return { site_section: 'blog', page_type: 'video_library' };
   if (pathname.startsWith('/blog/')) return { site_section: 'blog', page_type: 'article' };
   if (pathname === '/blog' || pathname === '/blog/') return { site_section: 'blog', page_type: 'content_hub' };
   if (pathname.startsWith('/recursos/hipotecarios')) return { site_section: 'recursos', page_type: 'mortgage_tool' };
@@ -298,7 +297,7 @@ export const events = {
   pwaInstalled: () => keyEvent('pwa_installed'),
   pwaLaunch: () => event('pwa_launch'),
 
-  uiLayerClose: (layer: 'contact' | 'assistant' | 'video', method: string, site_section: string) =>
+  uiLayerClose: (layer: 'contact' | 'assistant', method: string, site_section: string) =>
     event('ui_layer_close', { layer, close_method: method, site_section }),
 
   contentAction: (action: 'save' | 'unsave' | 'share', content_type: string, content_id: string, method?: string) =>
@@ -321,18 +320,6 @@ export const events = {
 
   contentSearch: (content_type: string, query_length: number, results_count: number) =>
     event('content_search', { content_type, query_length, results_count }),
-
-  videoSelect: (video_id: string, source: string) =>
-    event('video_select', { video_id, source, site_section: 'blog' }),
-
-  videoStart: (video_id: string, source: string) =>
-    event('video_start', { video_id, source, site_section: 'blog' }),
-
-  videoProgress: (video_id: string, progress_percent: 25 | 50 | 75, source: string) =>
-    event('video_progress', { video_id, progress_percent, source, site_section: 'blog' }),
-
-  videoComplete: (video_id: string, source: string) =>
-    event('video_complete', { video_id, source, site_section: 'blog' }),
 
   toolSelect: (tool_id: string, category: string) =>
     event('tool_select', { tool_id, category, site_section: 'recursos' }),
@@ -539,10 +526,6 @@ export const events = {
 
   blogPostRead: (slug: string, title: string) =>
     event('blog_post_read', { slug, post_title: title, site_section: 'blog' }),
-
-  // Video selection is engagement; video completion can be promoted in GA4 if needed.
-  youtubeVideoClick: (video_title: string, video_id: string) =>
-    event('video_select', { video_title, video_id, source: 'video_card', site_section: 'blog' }),
 
   // Outbound link tracking (social/external links in footer)
   outboundClick: (url: string, label: string, site_section = 'cv') =>

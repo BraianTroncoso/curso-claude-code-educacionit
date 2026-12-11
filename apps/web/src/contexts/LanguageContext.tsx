@@ -44,7 +44,6 @@ const translations: Record<string, Record<Language, string>> = {
   blog_title: { es: 'Blog Técnico', en: 'Technical Blog' },
   blog_subtitle: { es: 'Data Engineering en las Trincheras', en: 'Data Engineering in the Trenches' },
   blog_read_more: { es: 'Leer más', en: 'Read more' },
-  blog_videos_title: { es: 'Videos & Masterclasses', en: 'Videos & Masterclasses' },
   blog_filter_all: { es: 'Todos', en: 'All' },
   recursos_title: { es: 'Recursos Útiles', en: 'Useful Resources' },
   recursos_subtitle: { es: 'Herramientas financieras y calculadoras para Argentina', en: 'Financial tools and calculators for Argentina' },

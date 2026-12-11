@@ -1,9 +1,8 @@
 # Content database
 
-Todo el contenido dinámico de las 3 apps (CV, consultoría, blog, videoteca,
-calculadoras, catálogo de Neil, config de El Portugués) vive acá como un único
-archivo SQLite, generado en build-time a partir de dos archivos de texto plano
-versionados en git:
+Todo el contenido dinámico de las 3 apps (CV, blog, calculadoras, catálogo de
+Neil, config de El Portugués) vive acá como un único archivo SQLite, generado
+en build-time a partir de dos archivos de texto plano versionados en git:
 
 - `schema.sql` — todos los `CREATE TABLE` (incluye foreign keys reales con
   `ON DELETE CASCADE`).
@@ -33,9 +32,8 @@ completo en cada build. Para agregar o cambiar algo:
 
 Cada dominio tiene su prefijo para evitar colisiones en el archivo único:
 
-- `cv_*`, `blog_*`, `videos`/`video_tags`/`video_playlists`, `tax_*`,
-  `plazo_fijo_rates`, `ai_models`, `projects`/`project_tags`,
-  `consulting_*` → consumidos por `apps/web`.
+- `cv_*`, `blog_*`, `tax_*`, `plazo_fijo_rates`, `ai_models`,
+  `projects`/`project_tags` → consumidos por `apps/web`.
 - `neil_*` → consumidos por `apps/neil`.
 - `ep_*` → consumidos por `apps/el-portugues`.
 

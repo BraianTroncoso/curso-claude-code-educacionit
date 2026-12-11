@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { ArrowUpRight, Github, Linkedin, Globe } from 'lucide-react';
 import StudioPageIntro from '@/components/shared/StudioPageIntro';
 import MascotAvatar from '@/components/shared/MascotAvatar';
@@ -9,6 +8,17 @@ import type { ProyectoAlumno } from '@/lib/proyectosAlumnos';
 
 const formatDate = (value: string) =>
   new Date(`${value}T12:00:00`).toLocaleDateString('es-AR', { year: 'numeric', month: 'short', day: 'numeric' });
+
+/**
+ * `next/image` doesn't prefix a manual `/public`-rooted src with basePath
+ * when `images.unoptimized` is set (required for static export) — see
+ * apps/web/next.config.js. A plain <img> with this manual prefix is the
+ * same thing next/image would render anyway in unoptimized mode.
+ */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+function assetPath(src: string): string {
+  return `${BASE_PATH}${src}`;
+}
 
 /** GitHub auto-generates a social-preview image for every public repo — no asset to upload. */
 function githubPreview(repoLink: string): string | null {
@@ -47,8 +57,9 @@ export default function ComunidadClient({
             <article key={persona.slug} className="signal-post-card">
               <div className="flex items-center gap-3 mb-3">
                 {persona.photo ? (
-                  <Image
-                    src={persona.photo}
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={assetPath(persona.photo)}
                     alt={persona.name}
                     width={56}
                     height={56}

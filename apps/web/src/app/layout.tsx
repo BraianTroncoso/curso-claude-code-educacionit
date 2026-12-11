@@ -16,7 +16,6 @@ import {
   fetchTechStack,
   fetchBlogPosts,
   fetchBlogCategories,
-  fetchVideos,
 } from "@/lib/queries";
 import "./globals.css";
 import "./signal.css";
@@ -159,7 +158,6 @@ export default async function RootLayout({
     techStack,
     blogPosts,
     blogCategories,
-    videos,
   ] = await Promise.all([
     fetchProjects(),
     fetchCvMeta(),
@@ -167,7 +165,6 @@ export default async function RootLayout({
     fetchTechStack(),
     fetchBlogPosts(),
     fetchBlogCategories(),
-    fetchVideos(),
   ]);
 
   return (
@@ -210,7 +207,6 @@ export default async function RootLayout({
                   techStack,
                   blogPosts,
                   blogCategories,
-                  videos,
                 }}
               >
                 <div className="scroll-progress" />
