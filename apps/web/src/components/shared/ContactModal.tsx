@@ -2,20 +2,13 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Send, MessageSquare, Mail, Loader2, Phone } from "lucide-react";
+import { X, Send, Mail, Loader2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { events } from "@/lib/gtag";
 
 export const CONTACT_MODAL_EVENT = "open-contact-modal";
 
-const CONTACT_EMAIL = "hola@educacionit.com";
-const CONTACT_PHONE_E164 = "5491127475569"; // wa.me format (no +)
-const CONTACT_PHONE_DISPLAY = "+54 9 11 2747 5569";
-
-const WEBHOOK_URL =
-  "https://educacionit.app.n8n.cloud/webhook/contacto-webhook";
-
-type Channel = "whatsapp" | "email";
+const CONTACT_EMAIL = "troncosobraianaxel@gmail.com";
 
 interface ContactModalEventDetail {
   source?: string;
@@ -27,7 +20,7 @@ export default function ContactModal() {
   const [open, setOpen] = useState(false);
   const [source, setSource] = useState<string>("cv");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sending, setSending] = useState<Channel | null>(null);
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [started, setStarted] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -35,7 +28,7 @@ export default function ContactModal() {
   const reset = useCallback(() => {
     setForm({ name: "", email: "", message: "" });
     setSubmitted(false);
-    setSending(null);
+    setSending(false);
     setStarted(false);
   }, []);
 
@@ -138,41 +131,7 @@ export default function ContactModal() {
     };
   }, [open, close]);
 
-  const postToWebhook = async (channel: Channel): Promise<boolean> => {
-    try {
-      const response = await fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          message: form.message,
-          channel,
-          source,
-          form_type: "contact_modal",
-          page: typeof window !== "undefined" ? window.location.pathname : "/",
-          timestamp: new Date().toISOString(),
-          language:
-            typeof document !== "undefined"
-              ? document.documentElement.lang
-              : "es",
-        }),
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
-      events.leadDelivery("success", source, "contact_modal");
-      events.leadFormSent(source, "contact_modal");
-      if (source === "post_payment_onboarding") {
-        events.serviceOnboardingComplete("post_payment");
-      }
-      return true;
-    } catch {
-      events.leadDelivery("error", source, "contact_modal");
-      return false;
-    }
-  };
-
-  const openWhatsApp = async () => {
+  const openEmail = () => {
     if (sending) return;
     if (!form.message.trim()) {
       events.formValidationError(
@@ -183,37 +142,10 @@ export default function ContactModal() {
       );
       return;
     }
-    setSending("whatsapp");
+    setSending(true);
     events.formSubmitAttempt("contact_modal", source);
-    events.contactChannelSelect("whatsapp", source);
-    await postToWebhook("whatsapp");
-    const greeting = form.name.trim()
-      ? `Hola equipo de EducacionIT, soy ${form.name.trim()}.`
-      : "Hola equipo de EducacionIT,";
-    const text = encodeURIComponent(`${greeting} ${form.message.trim()}`);
-    const url = `https://wa.me/${CONTACT_PHONE_E164}?text=${text}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setSubmitted(true);
-    setSending(null);
-  };
-
-  const openEmail = async () => {
-    if (sending) return;
-    if (!form.message.trim()) {
-      events.formValidationError(
-        "contact_modal",
-        "message",
-        "required",
-        source
-      );
-      return;
-    }
-    setSending("email");
-    events.formSubmitAttempt("contact_modal", source);
-    events.contactChannelSelect("email", source);
-    await postToWebhook("email");
     const subject = encodeURIComponent(
-      lang === "es" ? "Contacto desde educacionit.com" : "Contact from educacionit.com"
+      lang === "es" ? "Contacto desde Claude Academy" : "Contact from Claude Academy"
     );
     const bodyLines = [
       form.name.trim()
@@ -227,7 +159,7 @@ export default function ContactModal() {
     const url = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     window.location.href = url;
     setSubmitted(true);
-    setSending(null);
+    setSending(false);
   };
 
   const t = (es: string, en: string) => (lang === "es" ? es : en);
@@ -391,69 +323,40 @@ export default function ContactModal() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 sm:gap-3 mt-3">
-                    <button
-                      type="button"
-                      onClick={openWhatsApp}
-                      disabled={!messageValid || !!sending}
-                      className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-green-500 hover:bg-green-400 text-white font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {sending === "whatsapp" ? (
-                        <Loader2 size={16} className="animate-spin" />
-                      ) : (
-                        <MessageSquare size={16} />
-                      )}
-                      <span className="hidden sm:inline">
-                        {t("Enviar por WhatsApp", "Send via WhatsApp")}
-                      </span>
-                      <span className="sm:hidden">WhatsApp</span>
-                    </button>
+                  <div className="mt-3">
                     <button
                       type="button"
                       onClick={openEmail}
-                      disabled={!messageValid || !!sending}
-                      className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                      disabled={!messageValid || sending}
+                      className="flex w-full items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      {sending === "email" ? (
+                      {sending ? (
                         <Loader2 size={16} className="animate-spin" />
                       ) : (
                         <Mail size={16} />
                       )}
-                      <span className="hidden sm:inline">
-                        {t("Enviar por Email", "Send via Email")}
-                      </span>
-                      <span className="sm:hidden">Email</span>
+                      {t("Enviar por Email", "Send via Email")}
                     </button>
                   </div>
 
                   <div className="hidden sm:block mt-4 pt-4 border-t border-white/10">
                     <p className="text-[11px] uppercase tracking-wider text-gray-500 font-semibold mb-2">
-                      {t("O contactanos directo", "Or reach us directly")}
+                      {t("O escribime directo", "Or reach me directly")}
                     </p>
-                    <div className="flex flex-col sm:flex-row gap-2 text-xs text-gray-400">
-                      <a
-                        href={`mailto:${CONTACT_EMAIL}`}
-                        className="flex items-center gap-2 hover:text-sky-400 transition-colors"
-                      >
-                        <Mail size={14} />
-                        {CONTACT_EMAIL}
-                      </a>
-                      <span className="hidden sm:inline text-gray-700">·</span>
-                      <a
-                        href={`tel:+${CONTACT_PHONE_E164}`}
-                        className="flex items-center gap-2 hover:text-green-400 transition-colors"
-                      >
-                        <Phone size={14} />
-                        {CONTACT_PHONE_DISPLAY}
-                      </a>
-                    </div>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="flex items-center gap-2 text-xs text-gray-400 hover:text-sky-400 transition-colors"
+                    >
+                      <Mail size={14} />
+                      {CONTACT_EMAIL}
+                    </a>
                   </div>
 
                   <div className="flex items-center gap-1 mt-3 text-[11px] text-gray-600">
                     <Send size={11} />
                     {t(
-                      "Tu mensaje se registra para hacer seguimiento.",
-                      "Your message is logged so I can follow up."
+                      "Se abre tu cliente de email para enviar el mensaje.",
+                      "This opens your email client to send the message."
                     )}
                   </div>
                 </>

@@ -8,7 +8,7 @@ import Brand from "./Brand";
 import MobileNavigation from "./MobileNavigation";
 import { openContactModal } from "./ContactModal";
 import { useTheme } from "@/contexts/ThemeContext";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { localizePath, splitLocale } from "@/lib/i18n-routes";
 import { events } from "@/lib/gtag";
 
@@ -17,47 +17,63 @@ const EXPLORE = [
     href: "/blog/",
     es: "Ideas y artículos",
     en: "Ideas & articles",
+    pt: "Ideias e artigos",
     detail: {
       es: "Lo que aprendemos al construir",
       en: "What we learn by building",
+      pt: "O que aprendemos ao construir",
     },
   },
   {
     href: "/recursos/",
     es: "Herramientas abiertas",
     en: "Open tools",
+    pt: "Ferramentas abertas",
     detail: {
       es: "Datos y recursos para usar",
       en: "Data and resources you can use",
+      pt: "Dados e recursos para usar",
     },
   },
   {
     href: "/experto-ia/",
     es: "Experto en IA",
     en: "AI Expert",
+    pt: "Especialista em IA",
     detail: {
       es: "Wiki de tecnologías de IA",
       en: "Wiki of AI technologies (Spanish)",
+      pt: "Wiki de tecnologias de IA (em espanhol)",
     },
   },
   {
     href: "/comunidad/",
     es: "Comunidad",
     en: "Community",
+    pt: "Comunidade",
     detail: {
       es: "Colaboradores y proyectos de alumnos",
       en: "Collaborators and student projects",
+      pt: "Colaboradores e projetos dos alunos",
     },
   },
   {
     href: "/agenthub/",
     es: "AgentHub",
     en: "AgentHub",
+    pt: "AgentHub",
     detail: {
       es: "Agentes y flujos para explorar",
       en: "Explore agents and workflows",
+      pt: "Agentes e fluxos para explorar",
     },
   },
+];
+
+const LANGUAGE_OPTIONS = [
+  { code: "es" as const, label: "ES" },
+  { code: "en" as const, label: "EN" },
+  { code: "pt" as const, label: "PT" },
 ];
 
 export default function Navbar() {
@@ -72,15 +88,19 @@ function StudioNavbar({ pathname }: { pathname: string }) {
   const exploreRef = useRef<HTMLDivElement>(null);
   const exploreButton = useRef<HTMLButtonElement>(null);
   const home = localizePath("/", lang);
-  const es = lang === "es";
+  const tr = (esText: string, enText: string, ptText: string) =>
+    lang === "es" ? esText : lang === "en" ? enText : ptText;
   const basePath = splitLocale(pathname).pathname;
   const closeMenus = () => {
     setExploreOpen(false);
   };
   const links = [
-    { href: `${home}#proyectos`, label: es ? "Proyectos" : "Work" },
-    { href: "/experto-ia/", label: es ? "Experto en IA" : "AI Expert" },
-    { href: "/comunidad/", label: es ? "Comunidad" : "Community" },
+    { href: `${home}#proyectos`, label: tr("Proyectos", "Work", "Projetos") },
+    {
+      href: "/experto-ia/",
+      label: tr("Experto en IA", "AI Expert", "Especialista em IA"),
+    },
+    { href: "/comunidad/", label: tr("Comunidad", "Community", "Comunidade") },
   ];
 
   useEffect(() => {
@@ -108,14 +128,23 @@ function StudioNavbar({ pathname }: { pathname: string }) {
     events.contactClick("studio_navigation");
     openContactModal(
       "studio_navigation",
-      es
-        ? "Quiero conversar sobre un proyecto para mi negocio."
-        : "I would like to discuss a project for my business."
+      tr(
+        "Quiero conversar sobre un proyecto para mi negocio.",
+        "I would like to discuss a project for my business.",
+        "Quero conversar sobre um projeto para o meu negócio."
+      )
     );
   };
 
-  const switchLanguage = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    const next = es ? "en" : "es";
+  const switchLanguage = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    next: Language
+  ) => {
+    if (next === lang) {
+      event.preventDefault();
+      closeMenus();
+      return;
+    }
     events.languageSwitch(lang, next);
     const target = localizePath(pathname, next);
     closeMenus();
@@ -135,7 +164,11 @@ function StudioNavbar({ pathname }: { pathname: string }) {
       <header className="mga-nav">
         <nav
           className="mga-nav__inner"
-          aria-label={es ? "Navegación principal" : "Main navigation"}
+          aria-label={tr(
+            "Navegación principal",
+            "Main navigation",
+            "Navegação principal"
+          )}
         >
           <Link
             href={home}
@@ -165,7 +198,7 @@ function StudioNavbar({ pathname }: { pathname: string }) {
                 aria-expanded={exploreOpen}
                 aria-controls="mga-explore"
               >
-                {es ? "Explorar" : "Explore"}
+                {tr("Explorar", "Explore", "Explorar")}
                 <ChevronDown size={13} />
               </button>
               {exploreOpen && (
@@ -195,7 +228,7 @@ function StudioNavbar({ pathname }: { pathname: string }) {
                     }}
                   >
                     <Search size={15} />
-                    {es ? "Buscar en el sitio" : "Search the site"}
+                    {tr("Buscar en el sitio", "Search the site", "Buscar no site")}
                     <kbd>⌘ K</kbd>
                   </button>
                 </div>
@@ -203,27 +236,42 @@ function StudioNavbar({ pathname }: { pathname: string }) {
             </div>
           </div>
           <div className="mga-nav__actions">
-            <a
-              className="mga-nav__utility"
-              href={localizePath(pathname, es ? "en" : "es")}
-              onClick={switchLanguage}
-              aria-label={es ? "Cambiar a inglés" : "Switch to Spanish"}
+            <div
+              className="mga-nav__lang"
+              role="group"
+              aria-label={tr("Cambiar idioma", "Change language", "Mudar idioma")}
             >
-              {lang.toUpperCase()}
-            </a>
+              {LANGUAGE_OPTIONS.map(({ code, label }, index) => (
+                <span key={code} className="mga-nav__lang-item">
+                  {index > 0 && (
+                    <span aria-hidden="true" className="mga-nav__lang-sep">
+                      ·
+                    </span>
+                  )}
+                  <a
+                    href={localizePath(pathname, code)}
+                    onClick={(event) => switchLanguage(event, code)}
+                    aria-current={lang === code ? "true" : undefined}
+                    className={lang === code ? "is-active" : undefined}
+                  >
+                    {label}
+                  </a>
+                </span>
+              ))}
+            </div>
             <button
               className="mga-nav__utility"
               onClick={cycleTheme}
-              aria-label={
-                es
-                  ? `Activar tema ${theme === "dark" ? "claro" : "oscuro"}`
-                  : `Switch to ${theme === "dark" ? "light" : "dark"} theme`
-              }
+              aria-label={tr(
+                `Activar tema ${theme === "dark" ? "claro" : "oscuro"}`,
+                `Switch to ${theme === "dark" ? "light" : "dark"} theme`,
+                `Ativar tema ${theme === "dark" ? "claro" : "escuro"}`
+              )}
             >
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
             <button className="mga-nav__cta" onClick={contact}>
-              {es ? "Hablemos" : "Let’s talk"}
+              {tr("Hablemos", "Let’s talk", "Vamos falar")}
               <ArrowUpRight size={17} />
             </button>
           </div>

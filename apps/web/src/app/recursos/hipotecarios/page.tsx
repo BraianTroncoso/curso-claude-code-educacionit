@@ -6,8 +6,9 @@ import ScrollTracker from "@/components/shared/ScrollTracker";
 import JsonLd from "@/components/shared/JsonLd";
 import MortgageUvaCalculator from "@/components/recursos/MortgageUvaCalculator";
 import StudioPageIntro from "@/components/shared/StudioPageIntro";
+import { SITE_URL } from "@/lib/site";
 
-const PAGE_URL = "https://www.educacionit.com/recursos/hipotecarios/";
+const PAGE_URL = `${SITE_URL}/recursos/hipotecarios/`;
 
 export const metadata: Metadata = {
   title: "Comparador de Créditos Hipotecarios UVA | Cuota y Bancos",

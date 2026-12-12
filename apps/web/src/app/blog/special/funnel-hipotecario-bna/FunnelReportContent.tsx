@@ -18,8 +18,8 @@ import { useLanguage, type Language } from '@/contexts/LanguageContext';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Tooltip, Legend);
 
-type Bi = { es: string; en: string };
-const bi = (es: string, en: string): Bi => ({ es, en });
+type Bi = { es: string; en: string; pt: string };
+const bi = (es: string, en: string, pt: string): Bi => ({ es, en, pt });
 const pick = (b: Bi, l: Language) => b[l];
 
 const C = {
@@ -102,105 +102,113 @@ interface FunnelStage {
 
 const FUNNEL_STAGES: FunnelStage[] = [
   {
-    label: bi('Familias con necesidad habitacional', 'Families with housing needs'),
+    label: bi('Familias con necesidad habitacional', 'Families with housing needs', 'Famílias com necessidade habitacional'),
     value: 3200000, display: '3.200.000', widthPct: 100, color: C.indigo, type: 'dato',
-    dropLabel: bi('', ''), dropValue: '',
+    dropLabel: bi('', '', ''), dropValue: '',
     details: {
-      title: bi('Déficit Habitacional Estructural', 'Structural Housing Deficit'),
+      title: bi('Déficit Habitacional Estructural', 'Structural Housing Deficit', 'Déficit Habitacional Estrutural'),
       desc: bi(
         'Argentina tiene un déficit de más de 3.2 millones de viviendas. El 31% de la población no accede a vivienda propia. El 17.4% (~8M personas) alquila. El 40% de jóvenes de 25-35 años vive con padres o abuelos.',
-        'Argentina has a deficit of over 3.2 million homes. 31% of the population lacks homeownership. 17.4% (~8M people) rent. 40% of 25-35 year-olds live with parents or grandparents.'
+        'Argentina has a deficit of over 3.2 million homes. 31% of the population lacks homeownership. 17.4% (~8M people) rent. 40% of 25-35 year-olds live with parents or grandparents.',
+        'A Argentina tem um déficit de mais de 3,2 milhões de moradias. 31% da população não tem casa própria. 17,4% (~8M de pessoas) aluga. 40% dos jovens de 25 a 35 anos mora com os pais ou avós.'
       ),
       tags: ['INDEC', 'Hábitat', 'Dato oficial'], tagVariant: 'green',
     },
   },
   {
-    label: bi('Podrían acceder (empleo formal)', 'Could access (formal employment)'),
+    label: bi('Podrían acceder (empleo formal)', 'Could access (formal employment)', 'Poderiam acessar (emprego formal)'),
     value: 1824000, display: '~1.824.000', widthPct: 82, color: 'var(--chart-4)', type: 'estimado',
-    dropLabel: bi('43% informales excluidos', '43% informal workers excluded'), dropValue: '-1.376.000',
+    dropLabel: bi('43% informales excluidos', '43% informal workers excluded', '43% de informais excluídos'), dropValue: '-1.376.000',
     details: {
-      title: bi('Barrera: Informalidad Laboral (43%)', 'Barrier: Labor Informality (43%)'),
+      title: bi('Barrera: Informalidad Laboral (43%)', 'Barrier: Labor Informality (43%)', 'Barreira: Informalidade Trabalhista (43%)'),
       desc: bi(
         'Con el 43% de informalidad laboral (INDEC Q4 2025), ~1.37M de familias con necesidad habitacional quedan automáticamente fuera del sistema. Los bancos exigen relación de dependencia formal (85% de los créditos se otorgan a empleados registrados), o monotributista/autónomo con facturación demostrable.',
-        'With 43% labor informality (INDEC Q4 2025), ~1.37M families with housing needs are automatically excluded. Banks require formal employment (85% of loans go to registered employees), or self-employment with provable billing.'
+        'With 43% labor informality (INDEC Q4 2025), ~1.37M families with housing needs are automatically excluded. Banks require formal employment (85% of loans go to registered employees), or self-employment with provable billing.',
+        'Com 43% de informalidade trabalhista (INDEC, 4º trim. de 2025), ~1,37M de famílias com necessidade habitacional ficam automaticamente fora do sistema. Os bancos exigem vínculo empregatício formal (85% dos créditos vão para funcionários registrados) ou trabalho autônomo com faturamento comprovável.'
       ),
       tags: ['INDEC Q4 2025', '43% informalidad', '5.8M informales'], tagVariant: 'red',
     },
   },
   {
-    label: bi('Con ingreso suficiente', 'With sufficient income'),
+    label: bi('Con ingreso suficiente', 'With sufficient income', 'Com renda suficiente'),
     value: 550000, display: '~550.000', widthPct: 62, color: 'var(--chart-10)', type: 'estimado',
-    dropLabel: bi('Ingreso < $2M/mes', 'Income < $2M/month'), dropValue: '-1.274.000',
+    dropLabel: bi('Ingreso < $2M/mes', 'Income < $2M/month', 'Renda < $2M/mês'), dropValue: '-1.274.000',
     details: {
-      title: bi('Barrera: Ingreso Insuficiente', 'Barrier: Insufficient Income'),
+      title: bi('Barrera: Ingreso Insuficiente', 'Barrier: Insufficient Income', 'Barreira: Renda Insuficiente'),
       desc: bi(
         'Para un crédito de ~USD 75.000 en BNA se necesitan ingresos familiares de ~$2M/mes. El salario mediano de Argentina ronda los $800K-$1M mensuales, excluyendo a la mayoría. La cuota no puede superar el 25% del ingreso neto.',
-        'For a ~USD 75,000 loan at BNA, household income of ~$2M/month is needed. Argentina\'s median salary is ~$800K-$1M/month, excluding most. Monthly payment cannot exceed 25% of net income.'
+        'For a ~USD 75,000 loan at BNA, household income of ~$2M/month is needed. Argentina\'s median salary is ~$800K-$1M/month, excluding most. Monthly payment cannot exceed 25% of net income.',
+        'Para um crédito de ~USD 75.000 no BNA são necessários rendimentos familiares de ~$2M/mês. O salário mediano da Argentina fica em torno de $800K-$1M mensais, excluindo a maioria. A parcela não pode superar 25% da renda líquida.'
       ),
       tags: ['Cuota/Ingreso 25%', 'Salario mediano ~$900K', 'Estimación cruzada'], tagVariant: 'orange',
     },
   },
   {
-    label: bi('Interesados activos (consultan/simulan)', 'Active prospects (inquire/simulate)'),
+    label: bi('Interesados activos (consultan/simulan)', 'Active prospects (inquire/simulate)', 'Interessados ativos (consultam/simulam)'),
     value: 350000, display: '~350.000', widthPct: 50, color: 'var(--chart-12)', type: 'estimado',
-    dropLabel: bi('No buscan activamente', 'Not actively searching'), dropValue: '-200.000',
+    dropLabel: bi('No buscan activamente', 'Not actively searching', 'Não buscam ativamente'), dropValue: '-200.000',
     details: {
-      title: bi('Interesados que Consultan Activamente', 'Actively Inquiring Prospects'),
+      title: bi('Interesados que Consultan Activamente', 'Actively Inquiring Prospects', 'Interessados que Consultam Ativamente'),
       desc: bi(
         'De quienes podrían calificar por ingresos, no todos buscan activamente. Muchos no tienen el 25% de ahorro previo para el anticipo, o priorizan alquiler. BNA reportó 3.500 turnos solicitados solo el primer día de lanzamiento (mayo 2024). Estimamos ~350K personas que realizaron alguna consulta activa durante 2025.',
-        'Of those who could qualify by income, not all actively search. Many lack the 25% down payment savings, or prioritize renting. BNA reported 3,500 appointments requested on launch day alone (May 2024). We estimate ~350K people made active inquiries during 2025.'
+        'Of those who could qualify by income, not all actively search. Many lack the 25% down payment savings, or prioritize renting. BNA reported 3,500 appointments requested on launch day alone (May 2024). We estimate ~350K people made active inquiries during 2025.',
+        'Entre quem poderia se qualificar pela renda, nem todos buscam ativamente. Muitos não têm os 25% de entrada guardados, ou priorizam o aluguel. O BNA reportou 3.500 agendamentos solicitados somente no primeiro dia de lançamento (maio de 2024). Estimamos ~350 mil pessoas que fizeram alguma consulta ativa durante 2025.'
       ),
       tags: ['3.500 turnos día 1', 'Estimación', 'Todos los bancos'], tagVariant: 'orange',
     },
   },
   {
-    label: bi('Solicitudes formales (BNA)', 'Formal applications (BNA)'),
+    label: bi('Solicitudes formales (BNA)', 'Formal applications (BNA)', 'Solicitações formais (BNA)'),
     value: 192600, display: '192.600', widthPct: 40, color: C.blue, type: 'dato',
-    dropLabel: bi('No formalizan / otro banco', "Don't formalize / other bank"), dropValue: '-157.400',
+    dropLabel: bi('No formalizan / otro banco', "Don't formalize / other bank", 'Não formalizam / outro banco'), dropValue: '-157.400',
     details: {
-      title: bi('Solicitudes Formales en Banco Nación', 'Formal Applications at Banco Nación'),
+      title: bi('Solicitudes Formales en Banco Nación', 'Formal Applications at Banco Nación', 'Solicitações Formais no Banco Nación'),
       desc: bi(
         'El BNA reportó 192.600 solicitudes de crédito hipotecario recibidas hasta julio de 2025. Este es el dato más concreto del funnel sobre demanda real. Nótese que es solo hasta julio — el acumulado anual sería mayor. BNA concentra solicitudes por tener la tasa más baja (4.5% → 6% UVA).',
-        'BNA reported 192,600 mortgage applications received through July 2025. This is the funnel\'s most concrete demand data point. Note this is only through July — the annual total would be higher. BNA concentrates applications due to the lowest rate (4.5% → 6% UVA).'
+        'BNA reported 192,600 mortgage applications received through July 2025. This is the funnel\'s most concrete demand data point. Note this is only through July — the annual total would be higher. BNA concentrates applications due to the lowest rate (4.5% → 6% UVA).',
+        'O BNA reportou 192.600 solicitações de crédito hipotecário recebidas até julho de 2025. Este é o dado mais concreto do funil sobre a demanda real. Note que é apenas até julho — o acumulado anual seria maior. O BNA concentra solicitações por ter a taxa mais baixa (4,5% → 6% UVA).'
       ),
       tags: ['BNA oficial', 'Julio 2025', 'Dato duro'], tagVariant: 'green',
     },
   },
   {
-    label: bi('Pre-aprobados (scoring + ingresos)', 'Pre-approved (scoring + income)'),
+    label: bi('Pre-aprobados (scoring + ingresos)', 'Pre-approved (scoring + income)', 'Pré-aprovados (scoring + renda)'),
     value: 65000, display: '~65.000', widthPct: 30, color: 'var(--chart-2)', type: 'estimado',
-    dropLabel: bi('Score < 909 / ratio cuota-ingreso', 'Score < 909 / payment-to-income ratio'), dropValue: '-127.600',
+    dropLabel: bi('Score < 909 / ratio cuota-ingreso', 'Score < 909 / payment-to-income ratio', 'Score < 909 / relação parcela-renda'), dropValue: '-127.600',
     details: {
-      title: bi('Barrera: Evaluación Crediticia', 'Barrier: Credit Assessment'),
+      title: bi('Barrera: Evaluación Crediticia', 'Barrier: Credit Assessment', 'Barreira: Avaliação de Crédito'),
       desc: bi(
         'El BNA subió el score requerido de 400-700 a 909 puntos en el segundo semestre 2025. Esto, sumado a ratio cuota-ingreso (25%), historial BCRA limpio (12 meses), y análisis de sobreendeudamiento, genera una caída masiva. Los bancos revisan tarjetas al límite, créditos activos, juicios. Estimamos ~66% de solicitudes rechazadas en esta etapa.',
-        'BNA raised the required score from 400-700 to 909 points in H2 2025. Combined with payment-to-income ratio (25%), clean BCRA history (12 months), and over-indebtedness analysis, this causes massive drop-off. Banks check maxed cards, active loans, lawsuits. We estimate ~66% rejection at this stage.'
+        'BNA raised the required score from 400-700 to 909 points in H2 2025. Combined with payment-to-income ratio (25%), clean BCRA history (12 months), and over-indebtedness analysis, this causes massive drop-off. Banks check maxed cards, active loans, lawsuits. We estimate ~66% rejection at this stage.',
+        'O BNA elevou o score exigido de 400-700 para 909 pontos no segundo semestre de 2025. Isso, somado à relação parcela-renda (25%), ao histórico limpo no BCRA (12 meses) e à análise de superendividamento, gera uma queda massiva. Os bancos verificam cartões no limite, créditos ativos, processos judiciais. Estimamos ~66% de solicitações rejeitadas nesta etapa.'
       ),
       tags: ['Score 909+', 'Ratio 25%', '12 meses limpios BCRA'], tagVariant: 'red',
     },
   },
   {
-    label: bi('Encuentran propiedad apta', 'Find eligible property'),
+    label: bi('Encuentran propiedad apta', 'Find eligible property', 'Encontram imóvel elegível'),
     value: 45000, display: '~45.000', widthPct: 24, color: C.cyan, type: 'estimado',
-    dropLabel: bi('Propiedad no apta / desisten', 'Property not eligible / give up'), dropValue: '-20.000',
+    dropLabel: bi('Propiedad no apta / desisten', 'Property not eligible / give up', 'Imóvel não elegível / desistem'), dropValue: '-20.000',
     details: {
-      title: bi('Barrera: Propiedad Apta Crédito', 'Barrier: Loan-Eligible Property'),
+      title: bi('Barrera: Propiedad Apta Crédito', 'Barrier: Loan-Eligible Property', 'Barreira: Imóvel Elegível para Crédito'),
       desc: bi(
         'El 90% de los rechazos en esta etapa son por problemas documentales: títulos observados, planos desactualizados, herencias sin declarar, ampliaciones irregulares. El banco exige cadena de titularidad perfecta, planos que reflejen la realidad, y tasación bancaria (que suele ser menor al precio de venta).',
-        '90% of rejections at this stage are due to documentation issues: contested titles, outdated blueprints, undeclared inheritances, irregular expansions. Banks require perfect title chain, blueprints matching reality, and bank appraisal (usually below asking price).'
+        '90% of rejections at this stage are due to documentation issues: contested titles, outdated blueprints, undeclared inheritances, irregular expansions. Banks require perfect title chain, blueprints matching reality, and bank appraisal (usually below asking price).',
+        '90% das rejeições nesta etapa são por problemas documentais: títulos com ressalvas, plantas desatualizadas, herenças não declaradas, ampliações irregulares. O banco exige uma cadeia de titularidade perfeita, plantas que reflitam a realidade e avaliação bancária (geralmente inferior ao preço de venda).'
       ),
       tags: ['90% problemas documentales', 'Planos desactualizados', 'Tasación bancaria'], tagVariant: 'red',
     },
   },
   {
-    label: bi('Crédito aprobado + escriturado (BNA)', 'Approved + executed mortgage (BNA)'),
+    label: bi('Crédito aprobado + escriturado (BNA)', 'Approved + executed mortgage (BNA)', 'Crédito aprovado + escriturado (BNA)'),
     value: 33700, display: '~33.700', widthPct: 19, color: C.green, type: 'estimado',
-    dropLabel: bi('Tasación baja / demoras / desistimiento', 'Low appraisal / delays / withdrawal'), dropValue: '-11.300',
+    dropLabel: bi('Tasación baja / demoras / desistimiento', 'Low appraisal / delays / withdrawal', 'Avaliação baixa / atrasos / desistência'), dropValue: '-11.300',
     details: {
-      title: bi('Créditos Efectivamente Otorgados (BNA)', 'Effectively Granted Mortgages (BNA)'),
+      title: bi('Créditos Efectivamente Otorgados (BNA)', 'Effectively Granted Mortgages (BNA)', 'Créditos Efetivamente Concedidos (BNA)'),
       desc: bi(
         'Del total de 44.305 créditos hipotecarios otorgados en el sistema financiero durante 2025, el BNA concentró el 76% del mercado. Esto implica ~33.700 créditos para BNA. El flujo total fue de USD 3.679 millones con ticket promedio de USD 102.000 (en PBA). Tasa de mora: ~1%.',
-        'Of the 44,305 total mortgage loans granted by the financial system in 2025, BNA held 76% market share. This implies ~33,700 loans for BNA. Total flow was USD 3.679 billion with average ticket of USD 102,000 (in PBA). Default rate: ~1%.'
+        'Of the 44,305 total mortgage loans granted by the financial system in 2025, BNA held 76% market share. This implies ~33,700 loans for BNA. Total flow was USD 3.679 billion with average ticket of USD 102,000 (in PBA). Default rate: ~1%.',
+        'Do total de 44.305 créditos hipotecários concedidos pelo sistema financeiro em 2025, o BNA concentrou 76% do mercado. Isso implica ~33.700 créditos para o BNA. O fluxo total foi de USD 3,679 bilhões, com ticket médio de USD 102.000 (na PBA). Taxa de inadimplência: ~1%.'
       ),
       tags: ['76% market share', '44.305 total mercado', '~1% mora'], tagVariant: 'green',
     },
@@ -212,13 +220,13 @@ const FUNNEL_STAGES: FunnelStage[] = [
    ================================================================ */
 
 const BARRIERS = [
-  { icon: '👷', label: bi('Informalidad laboral', 'Labor informality'), pct: 43, color: C.red, desc: bi('43% de trabajadores sin empleo registrado', '43% of workers without formal employment') },
-  { icon: '💰', label: bi('Ingreso insuficiente', 'Insufficient income'), pct: 70, color: C.orange, desc: bi('~70% de formales no llega al mínimo requerido', '~70% of formal workers don\'t reach the minimum') },
-  { icon: '📊', label: bi('Score crediticio < 909', 'Credit score < 909'), pct: 66, color: C.red, desc: bi('~66% de solicitantes no pasan el filtro crediticio', '~66% of applicants don\'t pass credit check') },
-  { icon: '🏠', label: bi('Propiedad no apta crédito', 'Property not loan-eligible'), pct: 30, color: C.orange, desc: bi('~30% de propiedades tienen problemas documentales', '~30% of properties have documentation issues') },
-  { icon: '💵', label: bi('Sin ahorro previo (25%)', 'No prior savings (25%)'), pct: 55, color: C.red, desc: bi('~55% no tiene el anticipo mínimo del 25%', '~55% lack the 25% minimum down payment') },
-  { icon: '📋', label: bi('Tasación bancaria baja', 'Low bank appraisal'), pct: 20, color: C.orange, desc: bi('~20% se caen por diferencia precio/tasación', '~20% fall through due to price/appraisal gap') },
-  { icon: '⏳', label: bi('Demora / desistimiento', 'Delay / withdrawal'), pct: 15, color: C.indigo, desc: bi('~15% desisten durante el proceso de ~60 días', '~15% withdraw during the ~60 day process') },
+  { icon: '👷', label: bi('Informalidad laboral', 'Labor informality', 'Informalidade trabalhista'), pct: 43, color: C.red, desc: bi('43% de trabajadores sin empleo registrado', '43% of workers without formal employment', '43% dos trabalhadores sem emprego registrado') },
+  { icon: '💰', label: bi('Ingreso insuficiente', 'Insufficient income', 'Renda insuficiente'), pct: 70, color: C.orange, desc: bi('~70% de formales no llega al mínimo requerido', '~70% of formal workers don\'t reach the minimum', '~70% dos formais não atinge o mínimo exigido') },
+  { icon: '📊', label: bi('Score crediticio < 909', 'Credit score < 909', 'Score de crédito < 909'), pct: 66, color: C.red, desc: bi('~66% de solicitantes no pasan el filtro crediticio', '~66% of applicants don\'t pass credit check', '~66% dos solicitantes não passam pelo filtro de crédito') },
+  { icon: '🏠', label: bi('Propiedad no apta crédito', 'Property not loan-eligible', 'Imóvel não elegível para crédito'), pct: 30, color: C.orange, desc: bi('~30% de propiedades tienen problemas documentales', '~30% of properties have documentation issues', '~30% dos imóveis têm problemas documentais') },
+  { icon: '💵', label: bi('Sin ahorro previo (25%)', 'No prior savings (25%)', 'Sem entrada prévia guardada (25%)'), pct: 55, color: C.red, desc: bi('~55% no tiene el anticipo mínimo del 25%', '~55% lack the 25% minimum down payment', '~55% não tem a entrada mínima de 25%') },
+  { icon: '📋', label: bi('Tasación bancaria baja', 'Low bank appraisal', 'Avaliação bancária baixa'), pct: 20, color: C.orange, desc: bi('~20% se caen por diferencia precio/tasación', '~20% fall through due to price/appraisal gap', '~20% caem por diferença entre preço e avaliação') },
+  { icon: '⏳', label: bi('Demora / desistimiento', 'Delay / withdrawal', 'Atraso / desistência'), pct: 15, color: C.indigo, desc: bi('~15% desisten durante el proceso de ~60 días', '~15% withdraw during the ~60 day process', '~15% desistem durante o processo de ~60 dias') },
 ];
 
 /* ================================================================
@@ -302,11 +310,11 @@ const SOURCES = [
    ================================================================ */
 
 const KPIS = [
-  { value: '3.2M', label: bi('Déficit Habitacional', 'Housing Deficit'), sub: bi('familias con problemas de vivienda', 'families with housing problems'), color: C.indigo },
-  { value: '192.6K', label: bi('Solicitudes BNA', 'BNA Applications'), sub: bi('recibidas a julio 2025', 'received through July 2025'), color: C.blue },
-  { value: '44.305', label: bi('Créditos Otorgados', 'Loans Granted'), sub: bi('total sistema 2025', 'total system 2025'), color: C.green },
-  { value: '76%', label: bi('Share BNA', 'BNA Share'), sub: bi('del mercado hipotecario', 'of the mortgage market'), color: C.cyan },
-  { value: '~17%', label: bi('Conversión Solicitud→Crédito', 'Application→Loan Conversion'), sub: bi('estimada BNA', 'estimated BNA'), color: C.orange },
+  { value: '3.2M', label: bi('Déficit Habitacional', 'Housing Deficit', 'Déficit Habitacional'), sub: bi('familias con problemas de vivienda', 'families with housing problems', 'famílias com problemas de moradia'), color: C.indigo },
+  { value: '192.6K', label: bi('Solicitudes BNA', 'BNA Applications', 'Solicitações BNA'), sub: bi('recibidas a julio 2025', 'received through July 2025', 'recebidas até julho de 2025'), color: C.blue },
+  { value: '44.305', label: bi('Créditos Otorgados', 'Loans Granted', 'Créditos Concedidos'), sub: bi('total sistema 2025', 'total system 2025', 'total do sistema 2025'), color: C.green },
+  { value: '76%', label: bi('Share BNA', 'BNA Share', 'Participação do BNA'), sub: bi('del mercado hipotecario', 'of the mortgage market', 'do mercado hipotecário'), color: C.cyan },
+  { value: '~17%', label: bi('Conversión Solicitud→Crédito', 'Application→Loan Conversion', 'Conversão Solicitação→Crédito'), sub: bi('estimada BNA', 'estimated BNA', 'estimativa BNA'), color: C.orange },
 ];
 
 /* ================================================================

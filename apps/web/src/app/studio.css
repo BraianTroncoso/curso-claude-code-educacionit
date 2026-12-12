@@ -253,6 +253,32 @@ button {
 .mga-nav__utility:hover {
   color: var(--signal-text);
 }
+.mga-nav__lang {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  gap: 4px;
+  color: var(--signal-muted);
+  font: 500 10px/1 var(--signal-mono);
+}
+.mga-nav__lang-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mga-nav__lang-sep {
+  color: var(--signal-line-strong);
+}
+.mga-nav__lang a {
+  color: var(--signal-muted);
+}
+.mga-nav__lang a:hover {
+  color: var(--signal-text);
+}
+.mga-nav__lang a.is-active {
+  color: var(--signal-text);
+  font-weight: 700;
+}
 .mga-nav__cta {
   display: flex;
   align-items: center;
@@ -1649,6 +1675,9 @@ button {
   }
   .mga-nav__utility {
     min-width: 32px;
+  }
+  .mga-nav__lang {
+    gap: 3px;
   }
   .mga-nav__cta {
     display: none;

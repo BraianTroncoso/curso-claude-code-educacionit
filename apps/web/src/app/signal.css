@@ -883,7 +883,9 @@ html.light-mode footer.glass { background: #e9eef6 !important; }
   box-shadow: var(--signal-shadow);
   backdrop-filter: blur(18px);
 }
-.signal-assistant-trigger__icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--signal-cyan); color: #041014; }
+.signal-assistant-trigger__icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--signal-cyan); color: #041014; overflow: hidden; }
+.signal-assistant-trigger__icon--claude { background: transparent; }
+.signal-assistant-trigger__icon--claude img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .signal-assistant-trigger span { color: inherit !important; font-size: 13px; font-weight: 700; }
 .signal-assistant-trigger.is-open { z-index: 90; }
 

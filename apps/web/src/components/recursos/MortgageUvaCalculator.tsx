@@ -23,7 +23,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import { useLanguage } from '@/contexts/LanguageContext';
+import { useLanguage, type Language } from '@/contexts/LanguageContext';
 import { events } from '@/lib/gtag';
 import {
   annualEffectiveToMonthlyRate,
@@ -124,13 +124,14 @@ const PROFILE_OPTIONS: Array<{
   value: ApplicantProfile;
   es: string;
   en: string;
+  pt: string;
 }> = [
-  { value: 'salary', es: 'Acredito sueldo', en: 'Salary deposited' },
-  { value: 'account', es: 'Tengo cuenta en el banco', en: 'Bank account holder' },
-  { value: 'public', es: 'Empleado público', en: 'Public employee' },
-  { value: 'employee', es: 'Relación de dependencia', en: 'Salaried employee' },
-  { value: 'monotributo', es: 'Monotributista', en: 'Self-employed taxpayer' },
-  { value: 'any', es: 'Mostrar todas las condiciones', en: 'Show every condition' },
+  { value: 'salary', es: 'Acredito sueldo', en: 'Salary deposited', pt: 'Recebo salário na conta' },
+  { value: 'account', es: 'Tengo cuenta en el banco', en: 'Bank account holder', pt: 'Tenho conta no banco' },
+  { value: 'public', es: 'Empleado público', en: 'Public employee', pt: 'Funcionário público' },
+  { value: 'employee', es: 'Relación de dependencia', en: 'Salaried employee', pt: 'Empregado assalariado (CLT)' },
+  { value: 'monotributo', es: 'Monotributista', en: 'Self-employed taxpayer', pt: 'Monotributista (autônomo)' },
+  { value: 'any', es: 'Mostrar todas las condiciones', en: 'Show every condition', pt: 'Mostrar todas as condições' },
 ];
 
 function finite(value: unknown, fallback = 0): number {
@@ -229,9 +230,9 @@ function formatPercentile(value: number): string {
   return formatNumber(value, 0);
 }
 
-function formatDate(value: string, lang: 'es' | 'en'): string {
+function formatDate(value: string, lang: Language): string {
   if (!value || Number.isNaN(Date.parse(value))) return '—';
-  return new Intl.DateTimeFormat(lang === 'es' ? 'es-AR' : 'en-US', {
+  return new Intl.DateTimeFormat(lang === 'es' ? 'es-AR' : lang === 'pt' ? 'pt-BR' : 'en-US', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -290,7 +291,7 @@ function getEffortTone(ratio: number): 'green' | 'yellow' | 'orange' | 'red' {
   return 'red';
 }
 
-function EffortChart({ points, lang }: { points: MortgageProjectionPoint[]; lang: 'es' | 'en' }) {
+function EffortChart({ points, lang }: { points: MortgageProjectionPoint[]; lang: Language }) {
   if (points.length < 2) return null;
   const width = 720;
   const height = 250;
@@ -339,7 +340,7 @@ function UvaDollarChart({
 }: {
   points: UvaDollarPoint[];
   statistics: UvaDollarStatistics;
-  lang: 'es' | 'en';
+  lang: Language;
 }) {
   if (points.length < 2) return null;
   const width = 900;
@@ -365,7 +366,7 @@ function UvaDollarChart({
   }).join(' ');
   const dateTicks = [0, Math.floor((points.length - 1) / 2), points.length - 1];
   const formatTickDate = (date: string) => new Intl.DateTimeFormat(
-    lang === 'es' ? 'es-AR' : 'en-US',
+    lang === 'es' ? 'es-AR' : lang === 'pt' ? 'pt-BR' : 'en-US',
     { month: 'short', year: 'numeric', timeZone: 'UTC' },
   ).format(new Date(`${date}T00:00:00Z`));
 

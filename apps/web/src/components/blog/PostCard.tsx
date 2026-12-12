@@ -8,7 +8,8 @@ import { events } from '@/lib/gtag';
 
 export default function PostCard({ post }: { post: PostMeta; index: number }) {
   const { lang } = useLanguage();
-  const date = new Date(post.date).toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  const locale = lang === 'es' ? 'es-AR' : lang === 'pt' ? 'pt-BR' : 'en-US';
+  const date = new Date(post.date).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' });
 
   return (
     <Link href={`/blog/${post.slug}/`} className="signal-post-card" onClick={() => events.blogPostCardClick(post.slug, post.title[lang], post.category)}>

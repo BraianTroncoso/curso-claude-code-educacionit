@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Search } from 'lucide-react';
 import StudioPageIntro from '@/components/shared/StudioPageIntro';
 import type { WikiCategory, WikiEntryMeta, WikiStatus } from '@/lib/wikiIa';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const formatDate = (value: string) =>
   new Date(`${value}T12:00:00`).toLocaleDateString('es-AR', { year: 'numeric', month: 'short', day: 'numeric' });
@@ -18,6 +19,7 @@ export default function WikiIndexClient({
   categories: Record<WikiCategory, string>;
   statuses: Record<WikiStatus, string>;
 }) {
+  const { lang } = useLanguage();
   const [category, setCategory] = useState<WikiCategory | 'all'>('all');
   const [query, setQuery] = useState('');
 
@@ -29,10 +31,10 @@ export default function WikiIndexClient({
     const normalized = query.trim().toLowerCase();
     return entries.filter((entry) => {
       const matchesCategory = category === 'all' || entry.category === category;
-      const searchable = `${entry.title} ${entry.summary} ${categories[entry.category]}`.toLowerCase();
+      const searchable = `${entry.title[lang]} ${entry.summary[lang]} ${categories[entry.category]}`.toLowerCase();
       return matchesCategory && (!normalized || searchable.includes(normalized));
     });
-  }, [entries, category, query, categories]);
+  }, [entries, category, query, categories, lang]);
 
   const lastUpdate = entries.reduce((latest, entry) => (entry.updated > latest ? entry.updated : latest), '');
 
@@ -76,8 +78,8 @@ export default function WikiIndexClient({
           {filtered.map((entry) => (
             <Link key={entry.slug} href={`/experto-ia/${entry.slug}/`} className="signal-post-card">
               <div className="signal-post-card__meta"><span>{categories[entry.category]}</span><span>{statuses[entry.status]}</span></div>
-              <h3>{entry.title}</h3>
-              <p>{entry.summary}</p>
+              <h3>{entry.title[lang]}</h3>
+              <p>{entry.summary[lang]}</p>
               <div className="signal-post-card__footer"><span>Revisado {formatDate(entry.updated)}</span><span /><ArrowUpRight size={17} /></div>
             </Link>
           ))}

@@ -28,8 +28,10 @@ CREATE TABLE IF NOT EXISTS cv_about (
   id               INT  PRIMARY KEY DEFAULT 1,
   title_es         TEXT NOT NULL,
   title_en         TEXT NOT NULL,
+  title_pt         TEXT NOT NULL,
   text_es          TEXT NOT NULL,
-  text_en          TEXT NOT NULL
+  text_en          TEXT NOT NULL,
+  text_pt          TEXT NOT NULL
 );
 
 -- cv_tech_stack_categories
@@ -284,8 +286,10 @@ CREATE TABLE IF NOT EXISTS projects (
   id             INT PRIMARY KEY,
   title_es       TEXT NOT NULL,
   title_en       TEXT NOT NULL,
+  title_pt       TEXT NOT NULL,
   description_es TEXT NOT NULL,
   description_en TEXT NOT NULL,
+  description_pt TEXT NOT NULL,
   link           TEXT NOT NULL DEFAULT '',
   sort_order     INT  NOT NULL DEFAULT 0
 );

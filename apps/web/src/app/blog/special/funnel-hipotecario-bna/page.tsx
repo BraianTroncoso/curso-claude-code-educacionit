@@ -6,8 +6,9 @@ import JsonLd from '@/components/shared/JsonLd';
 import FloatingCTA from '@/components/shared/FloatingCTA';
 import FunnelReportContent from './FunnelReportContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
+import { SITE_URL } from '@/lib/site';
 
-const REPORT_URL = 'https://www.educacionit.com/blog/special/funnel-hipotecario-bna/';
+const REPORT_URL = `${SITE_URL}/blog/special/funnel-hipotecario-bna/`;
 
 export const metadata: Metadata = {
   title: 'Funnel de Acceso al Crédito Hipotecario — Banco Nación Argentina 2025 | EducacionIT',
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     authors: ['EducacionIT'],
     images: [
       {
-        url: 'https://www.educacionit.com/images/logo.png',
+        url: `${SITE_URL}/images/logo.png`,
         width: 1200,
         height: 630,
         alt: 'Funnel Hipotecario BNA — Data-Driven Report',
@@ -75,12 +76,12 @@ const articleSchema = {
   author: {
     '@type': 'Person',
     name: 'EducacionIT',
-    url: 'https://www.educacionit.com',
+    url: SITE_URL,
   },
   publisher: {
     '@type': 'Person',
     name: 'EducacionIT',
-    url: 'https://www.educacionit.com',
+    url: SITE_URL,
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': REPORT_URL },
   inLanguage: ['es', 'en'],

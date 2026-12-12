@@ -234,10 +234,10 @@ export default function InvestmentDashboard() {
   }, [fetchData]);
 
   const METRICS = [
-    { label: { es: 'Plazo Fijo 30d', en: 'Fixed Term 30d' }, value: `${liveData.plazoFijoNow.toFixed(2)}%`, sub: { es: 'mensual (est.)', en: 'monthly (est.)' }, color: 'text-sky-400', icon: '🏦' },
-    { label: { es: 'Inflación mensual', en: 'Monthly inflation' }, value: liveData.inflacionNow != null ? `${liveData.inflacionNow.toFixed(1)}%` : '—', sub: { es: 'IPC (INDEC)', en: 'CPI (INDEC)' }, color: 'text-red-400', icon: '📈' },
-    { label: { es: 'Dólar MEP', en: 'MEP Dollar' }, value: liveData.mepNow != null ? `$${liveData.mepNow.toLocaleString('es-AR')}` : '—', sub: { es: 'precio de venta', en: 'selling price' }, color: 'text-green-400', icon: '💵' },
-    { label: { es: 'Variación UVA', en: 'UVA change' }, value: liveData.uvaMonthlyNow != null ? `${liveData.uvaMonthlyNow.toFixed(2)}%` : '—', sub: { es: 'mensual (BCRA)', en: 'monthly (BCRA)' }, color: 'text-purple-400', icon: '🏠' },
+    { label: { es: 'Plazo Fijo 30d', en: 'Fixed Term 30d', pt: 'Prazo Fixo 30d' }, value: `${liveData.plazoFijoNow.toFixed(2)}%`, sub: { es: 'mensual (est.)', en: 'monthly (est.)', pt: 'mensal (est.)' }, color: 'text-sky-400', icon: '🏦' },
+    { label: { es: 'Inflación mensual', en: 'Monthly inflation', pt: 'Inflação mensal' }, value: liveData.inflacionNow != null ? `${liveData.inflacionNow.toFixed(1)}%` : '—', sub: { es: 'IPC (INDEC)', en: 'CPI (INDEC)', pt: 'IPC (INDEC)' }, color: 'text-red-400', icon: '📈' },
+    { label: { es: 'Dólar MEP', en: 'MEP Dollar', pt: 'Dólar MEP' }, value: liveData.mepNow != null ? `$${liveData.mepNow.toLocaleString('es-AR')}` : '—', sub: { es: 'precio de venta', en: 'selling price', pt: 'preço de venda' }, color: 'text-green-400', icon: '💵' },
+    { label: { es: 'Variación UVA', en: 'UVA change', pt: 'Variação UVA' }, value: liveData.uvaMonthlyNow != null ? `${liveData.uvaMonthlyNow.toFixed(2)}%` : '—', sub: { es: 'mensual (BCRA)', en: 'monthly (BCRA)', pt: 'mensal (BCRA)' }, color: 'text-purple-400', icon: '🏠' },
   ];
 
   return (

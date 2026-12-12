@@ -1,6 +1,7 @@
 export interface Bilingual {
   es: string;
   en: string;
+  pt: string;
 }
 
 export interface CVMeta {

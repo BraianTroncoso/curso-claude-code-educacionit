@@ -8,84 +8,95 @@ import type { Language } from '@/contexts/LanguageContext';
 const IMG = '/images/ia-router';
 const REPO = 'https://github.com/BraianTroncoso/ia-suscription-router';
 
-type Pair = { es: string; en: string };
+type Pair = { es: string; en: string; pt: string };
 
 const FAQ: { question: Pair; answer: Pair }[] = [
   {
-    question: { es: '¿Cuesta algo?', en: 'Does it cost anything?' },
+    question: { es: '¿Cuesta algo?', en: 'Does it cost anything?', pt: 'Custa algo?' },
     answer: {
       es: 'No. ia-router es software gratuito y de código abierto (Apache-2.0). Usás tus propias suscripciones de Claude, Codex y Antigravity; el router no agrega ningún costo.',
       en: 'No. ia-router is free, open-source software (Apache-2.0). You use your own Claude, Codex and Antigravity subscriptions; the router adds no cost.',
+      pt: 'Não. O ia-router é um software gratuito e de código aberto (Apache-2.0). Você usa suas próprias assinaturas de Claude, Codex e Antigravity; o router não adiciona nenhum custo.',
     },
   },
   {
-    question: { es: '¿Mis prompts pasan por algún servidor tuyo?', en: 'Do my prompts go through any of your servers?' },
+    question: { es: '¿Mis prompts pasan por algún servidor tuyo?', en: 'Do my prompts go through any of your servers?', pt: 'Meus prompts passam por algum servidor seu?' },
     answer: {
       es: 'No. Cada tarea se ejecuta en el CLI oficial que ya tenés logueado. El router solo lee páginas públicas de Arena y, si activás la clave gratuita, consulta la API de Artificial Analysis. El log de uso no guarda tus prompts; las conversaciones guardadas para retomarlas sí, pero solo en tu máquina, con permisos solo para vos, y podés apagarlas o borrarlas.',
       en: 'No. Each task runs in the official CLI you are already logged into. The router only reads public Arena pages and, if you turn on the free key, queries the Artificial Analysis API. The usage log does not store your prompts; the saved conversations you can resume do, but only on your machine, readable just by you, and you can turn them off or delete them.',
+      pt: 'Não. Cada tarefa é executada no CLI oficial em que você já está logado. O router só lê páginas públicas do Arena e, se você ativar a chave gratuita, consulta a API da Artificial Analysis. O log de uso não guarda seus prompts; as conversas salvas para retomar sim, mas só na sua máquina, com permissões apenas para você, e você pode desativá-las ou excluí-las.',
     },
   },
   {
-    question: { es: '¿En qué sistemas operativos funciona?', en: 'Which operating systems does it run on?' },
+    question: { es: '¿En qué sistemas operativos funciona?', en: 'Which operating systems does it run on?', pt: 'Em quais sistemas operacionais funciona?' },
     answer: {
       es: 'En macOS y Linux, y en Windows a través de WSL 2 (el Linux que trae Windows). En Windows se instala una vez WSL con wsl --install -d Ubuntu y, dentro de Ubuntu, se siguen los pasos de Linux; los CLIs oficiales (claude, codex, agy) también se instalan dentro de WSL. Abajo están los pasos de cada sistema.',
       en: 'On macOS and Linux, and on Windows through WSL 2 (the Linux that ships with Windows). On Windows you install WSL once with wsl --install -d Ubuntu and, inside Ubuntu, follow the Linux steps; the official CLIs (claude, codex, agy) are installed inside WSL as well. The steps for each system are below.',
+      pt: 'No macOS e no Linux, e no Windows através do WSL 2 (o Linux que vem com o Windows). No Windows você instala o WSL uma vez com wsl --install -d Ubuntu e, dentro do Ubuntu, segue os passos do Linux; os CLIs oficiais (claude, codex, agy) também são instalados dentro do WSL. Abaixo estão os passos de cada sistema.',
     },
   },
   {
-    question: { es: '¿Lo instalo con Homebrew o con pip?', en: 'Should I install it with Homebrew or pip?' },
+    question: { es: '¿Lo instalo con Homebrew o con pip?', en: 'Should I install it with Homebrew or pip?', pt: 'Instalo com Homebrew ou com pip?' },
     answer: {
       es: 'Si usás macOS con Homebrew, brew install BraianTroncoso/tap/ia-router es lo más simple. En Linux y en Windows (WSL), pipx install ia-router. Los dos instalan el mismo programa y se actualizan y desinstalan de forma independiente.',
       en: 'If you use macOS with Homebrew, brew install BraianTroncoso/tap/ia-router is the simplest. On Linux and on Windows (WSL), pipx install ia-router. Both install the same program and are updated and uninstalled independently.',
+      pt: 'Se você usa macOS com Homebrew, brew install BraianTroncoso/tap/ia-router é o mais simples. No Linux e no Windows (WSL), pipx install ia-router. Os dois instalam o mesmo programa e são atualizados e desinstalados de forma independente.',
     },
   },
   {
-    question: { es: '¿Qué modelos soporta?', en: 'Which models does it support?' },
+    question: { es: '¿Qué modelos soporta?', en: 'Which models does it support?', pt: 'Quais modelos ele suporta?' },
     answer: {
       es: 'Los tres CLIs oficiales: claude (Claude Code), codex (OpenAI Codex) y agy (Antigravity, de Google). Alcanza con tener uno instalado, aunque reparte mejor con varios. Se pueden agregar otros editando un archivo de configuración.',
       en: 'The three official CLIs: claude (Claude Code), codex (OpenAI Codex) and agy (Antigravity, from Google). One installed is enough, although it splits work better with several. Others can be added by editing a configuration file.',
+      pt: 'Os três CLIs oficiais: claude (Claude Code), codex (OpenAI Codex) e agy (Antigravity, do Google). Basta ter um instalado, embora reparta melhor com vários. É possível adicionar outros editando um arquivo de configuração.',
     },
   },
   {
-    question: { es: '¿Qué tan confiables son las métricas?', en: 'How reliable are the metrics?' },
+    question: { es: '¿Qué tan confiables son las métricas?', en: 'How reliable are the metrics?', pt: 'Quão confiáveis são as métricas?' },
     answer: {
       es: 'La precisión sale de Arena (preferencia humana en comparaciones a ciegas, con control de estilo y margen de error) y, con clave, de benchmarks con respuesta correcta de Artificial Analysis. Las diferencias que caen dentro del margen de error no premian a nadie, y cada puntaje muestra sus fuentes.',
       en: 'Accuracy comes from Arena (human preference in blind comparisons, with style control and a margin of error) and, with a key, from correct-answer benchmarks by Artificial Analysis. Differences that fall within the margin of error reward nobody, and every score shows its sources.',
+      pt: 'A precisão vem do Arena (preferência humana em comparações às ciegas, com controle de estilo e margem de erro) e, com chave, de benchmarks com resposta correta da Artificial Analysis. As diferenças que ficam dentro da margem de erro não premiam ninguém, e cada pontuação mostra suas fontes.',
     },
   },
   {
-    question: { es: '¿Cómo se mantienen al día?', en: 'How are they kept up to date?' },
+    question: { es: '¿Cómo se mantienen al día?', en: 'How are they kept up to date?', pt: 'Como elas se mantêm atualizadas?' },
     answer: {
       es: 'El software trae incluida la última foto de Arena, así que funciona sin red. Al iniciar, si las métricas tienen más de 7 días, te ofrece actualizarlas y te muestra cada paso y qué cambió en el ruteo. Nada se consulta sin que lo pidas.',
       en: 'The software ships with the latest Arena snapshot, so it works offline. On startup, if the metrics are more than 7 days old, it offers to update them and shows you every step and what changed in the routing. Nothing is queried unless you ask.',
+      pt: 'O software já vem com a última foto do Arena, então funciona sem rede. Ao iniciar, se as métricas tiverem mais de 7 dias, ele oferece atualizá-las e mostra cada passo e o que mudou no roteamento. Nada é consultado sem que você peça.',
     },
   },
   {
-    question: { es: '¿Qué pasa si no tengo instalados los tres CLIs?', en: 'What if I do not have all three CLIs installed?' },
+    question: { es: '¿Qué pasa si no tengo instalados los tres CLIs?', en: 'What if I do not have all three CLIs installed?', pt: 'E se eu não tiver os três CLIs instalados?' },
     answer: {
       es: 'Funciona con uno solo, aunque todo irá a ese modelo. La primera vez que abrís el chat, si falta algún CLI o no iniciaste sesión, te muestra una tabla y el paso exacto para cada uno (instalar e iniciar sesión). Podés repetirlo cuando quieras con /setup o con ia-router setup, y opcionalmente verificar las sesiones (una consulta mínima por CLI, siempre preguntando antes). El router no instala nada ni inicia sesión por vos.',
       en: 'It works with just one, although everything will go to that model. The first time you open the chat, if a CLI is missing or you are not logged in, it shows a table and the exact step for each one (install and log in). You can repeat it any time with /setup or ia-router setup, and optionally check the logins (one minimal query per CLI, always asking first). The router installs nothing and never logs in for you.',
+      pt: 'Funciona com apenas um, embora tudo vá para esse modelo. Na primeira vez que você abrir o chat, se faltar algum CLI ou você não tiver feito login, ele mostra uma tabela e o passo exato para cada um (instalar e fazer login). Você pode repetir isso quando quiser com /setup ou com ia-router setup, e opcionalmente verificar os logins (uma consulta mínima por CLI, sempre perguntando antes). O router não instala nada nem faz login por você.',
     },
   },
   {
-    question: { es: '¿Hay una interfaz gráfica o solo terminal?', en: 'Is there a graphical interface, or only the terminal?' },
+    question: { es: '¿Hay una interfaz gráfica o solo terminal?', en: 'Is there a graphical interface, or only the terminal?', pt: 'Existe uma interface gráfica ou só terminal?' },
     answer: {
       es: 'Las dos. Con ia-router ui se abre una pestaña del navegador con la misma identidad que la terminal: chat con respuestas en vivo, adjuntos, comparar modelos, vista previa del ruteo, puntajes, prioridades, métricas, uso y un administrador de conectores. Todo lo que hace el CLI se puede hacer ahí y al revés. Corre solo en tu máquina (127.0.0.1) y cada pedido necesita un token aleatorio; no hay nada que instalar ni dependencias nuevas.',
       en: 'Both. ia-router ui opens a browser tab with the same identity as the terminal: chat with live answers, attachments, compare models, a routing preview, scores, priorities, metrics, usage and a connector manager. Everything the CLI does can be done there and the other way round. It runs only on your machine (127.0.0.1) and every request needs a random token; there is nothing to install and no new dependencies.',
+      pt: 'As duas. Com ia-router ui abre-se uma aba do navegador com a mesma identidade do terminal: chat com respostas em tempo real, anexos, comparar modelos, pré-visualização do roteamento, pontuações, prioridades, métricas, uso e um gerenciador de conectores. Tudo o que o CLI faz pode ser feito ali e vice-versa. Roda apenas na sua máquina (127.0.0.1) e cada pedido precisa de um token aleatório; não há nada para instalar nem dependências novas.',
     },
   },
   {
-    question: { es: '¿Qué son los conectores y es seguro darle acceso a mi mail?', en: 'What are connectors, and is it safe to give it access to my email?' },
+    question: { es: '¿Qué son los conectores y es seguro darle acceso a mi mail?', en: 'What are connectors, and is it safe to give it access to my email?', pt: 'O que são os conectores e é seguro dar acesso ao meu e-mail?' },
     answer: {
       es: 'Los conectores son servidores MCP (Gmail, Calendar, Slack, GitHub…) que el router le da a cualquier modelo. Cada servidor hace su propio login: el router nunca toca tus tokens. Por defecto pueden leer y escribir, así que un modelo podría enviar un mail si se lo pedís; podés ocultar herramientas con listas allow/deny o apagarlos con /connectors off. Cada llamada queda en un log local sin argumentos ni resultados.',
       en: 'Connectors are MCP servers (Gmail, Calendar, Slack, GitHub…) that the router hands to any model. Each server does its own login: the router never touches your tokens. By default they can read and write, so a model could send an email if you ask it to; you can hide tools with allow/deny lists or turn them off with /connectors off. Every call is recorded in a local log without arguments or results.',
+      pt: 'Os conectores são servidores MCP (Gmail, Calendar, Slack, GitHub…) que o router dá a qualquer modelo. Cada servidor faz seu próprio login: o router nunca toca nos seus tokens. Por padrão eles podem ler e escrever, então um modelo poderia enviar um e-mail se você pedir; você pode ocultar ferramentas com listas allow/deny ou desativá-los com /connectors off. Cada chamada fica registrada em um log local sem argumentos nem resultados.',
     },
   },
   {
-    question: { es: '¿Está en inglés o en español?', en: 'Is it in English or Spanish?' },
+    question: { es: '¿Está en inglés o en español?', en: 'Is it in English or Spanish?', pt: 'Está em inglês ou em espanhol?' },
     answer: {
       es: 'La interfaz y la documentación del programa están en inglés. El clasificador de tareas entiende tareas escritas en inglés y en español.',
       en: 'The interface and the documentation of the program are in English. The task classifier understands tasks written in English and in Spanish.',
+      pt: 'A interface e a documentação do programa estão em inglês. O classificador de tarefas entende tarefas escritas em inglês e em espanhol.',
     },
   },
 ];
@@ -98,118 +109,129 @@ export function getIarFaq(lang: Language): { question: string; answer: string }[
 const USE_CASES: { icon: React.ReactNode; title: Pair; text: Pair }[] = [
   {
     icon: <GitBranch size={20} aria-hidden="true" />,
-    title: { es: 'Desarrollo diario con varias suscripciones', en: 'Daily development with several subscriptions' },
+    title: { es: 'Desarrollo diario con varias suscripciones', en: 'Daily development with several subscriptions', pt: 'Desenvolvimento diário com várias assinaturas' },
     text: {
       es: 'El código va al modelo más preciso según Arena y los benchmarks de coding; las tareas rápidas, al más veloz. Dejás de decidir por costumbre.',
       en: 'Code goes to the most accurate model according to Arena and the coding benchmarks; quick tasks go to the fastest one. You stop deciding out of habit.',
+      pt: 'O código vai para o modelo mais preciso segundo o Arena e os benchmarks de coding; as tarefas rápidas, para o mais veloz. Você deixa de decidir por costume.',
     },
   },
   {
     icon: <Wallet size={20} aria-hidden="true" />,
-    title: { es: 'Cuidar la cuota', en: 'Looking after your quota' },
+    title: { es: 'Cuidar la cuota', en: 'Looking after your quota', pt: 'Cuidar da cota' },
     text: {
       es: 'Para tareas repetitivas priorizás costo. El router reparte para que no se agote siempre el mismo modelo mientras los otros sobran.',
       en: 'For repetitive tasks you prioritize cost. The router spreads the work so the same model does not always run out while the others sit idle.',
+      pt: 'Para tarefas repetitivas você prioriza custo. O router distribui o trabalho para que não se esgote sempre o mesmo modelo enquanto os outros ficam de sobra.',
     },
   },
   {
     icon: <Paperclip size={20} aria-hidden="true" />,
-    title: { es: 'Analizar archivos', en: 'Analyzing files' },
+    title: { es: 'Analizar archivos', en: 'Analyzing files', pt: 'Analisar arquivos' },
     text: {
       es: 'Arrastrás código, imágenes o PDF a la terminal. El texto se anexa como contexto; imágenes y PDF van solo a los modelos que pueden abrirlos.',
       en: 'You drag code, images or PDFs onto the terminal. Text is appended as context; images and PDFs go only to the models that can open them.',
+      pt: 'Você arrasta código, imagens ou PDF para o terminal. O texto é anexado como contexto; imagens e PDF vão só para os modelos que conseguem abri-los.',
     },
   },
   {
     icon: <Layers size={20} aria-hidden="true" />,
-    title: { es: 'Documentos largos', en: 'Long documents' },
+    title: { es: 'Documentos largos', en: 'Long documents', pt: 'Documentos longos' },
     text: {
       es: 'Para contexto largo mira métricas específicas (razonamiento sobre contexto largo y consultas largas de Arena), no el promedio general.',
       en: 'For long context it looks at specific metrics (long-context reasoning and Arena long queries), not the overall average.',
+      pt: 'Para contexto longo ele olha métricas específicas (raciocínio sobre contexto longo e consultas longas do Arena), não a média geral.',
     },
   },
   {
     icon: <Plug size={20} aria-hidden="true" />,
-    title: { es: 'Conectar tus apps (Gmail, Calendar…)', en: 'Connecting your apps (Gmail, Calendar…)' },
+    title: { es: 'Conectar tus apps (Gmail, Calendar…)', en: 'Connecting your apps (Gmail, Calendar…)', pt: 'Conectar seus apps (Gmail, Calendar…)' },
     text: {
       es: 'Registrás servidores MCP una vez y cualquier modelo los usa: resumir los mails del día, agendar un bloque en el calendario, consultar tu CRM.',
       en: 'You register MCP servers once and any model uses them: summarize today’s emails, book a block on your calendar, query your CRM.',
+      pt: 'Você registra servidores MCP uma vez e qualquer modelo os usa: resumir os e-mails do dia, agendar um bloco no calendário, consultar seu CRM.',
     },
   },
   {
     icon: <Terminal size={20} aria-hidden="true" />,
-    title: { es: 'Scripts y pipes', en: 'Scripts and pipes' },
+    title: { es: 'Scripts y pipes', en: 'Scripts and pipes', pt: 'Scripts e pipes' },
     text: {
       es: 'cat error.log | ia-router ask "¿qué falla?" --json: entrada por pipe y una salida JSON con el modelo, los tokens y el costo estimado, lista para shell, cron o CI.',
       en: 'cat error.log | ia-router ask "what is wrong?" --json: piped input and a JSON result with the model, tokens and estimated cost, ready for shell, cron or CI.',
+      pt: 'cat error.log | ia-router ask "o que está errado?" --json: entrada via pipe e uma saída JSON com o modelo, os tokens e o custo estimado, pronta para shell, cron ou CI.',
     },
   },
   {
     icon: <SplitSquareHorizontal size={20} aria-hidden="true" />,
-    title: { es: 'Comparar dos modelos', en: 'Comparing two models' },
+    title: { es: 'Comparar dos modelos', en: 'Comparing two models', pt: 'Comparar dois modelos' },
     text: {
       es: 'ask --compare corre la misma tarea en dos modelos y muestra ambas respuestas con tiempo y costo. Siempre explícito, porque gasta cuota en cada uno.',
       en: 'ask --compare runs the same task on two models and shows both answers with time and cost. Always explicit, because it spends quota on each.',
+      pt: 'ask --compare executa a mesma tarefa em dois modelos e mostra ambas as respostas com tempo e custo. Sempre explícito, porque gasta cota em cada um.',
     },
   },
   {
     icon: <Gauge size={20} aria-hidden="true" />,
-    title: { es: 'Medir tu cuota', en: 'Watching your quota' },
+    title: { es: 'Medir tu cuota', en: 'Watching your quota', pt: 'Medir sua cota' },
     text: {
       es: 'ia-router usage muestra tokens y costo estimado por modelo y qué tan cerca estás del límite que ya alcanzaste. No inventa límites: los aprende de tu propio historial.',
       en: 'ia-router usage shows tokens and estimated cost per model and how close you are to the limit you already hit. It invents no limits: it learns them from your own history.',
+      pt: 'ia-router usage mostra tokens e custo estimado por modelo e o quão perto você está do limite que já alcançou. Não inventa limites: ele os aprende do seu próprio histórico.',
     },
   },
   {
     icon: <History size={20} aria-hidden="true" />,
-    title: { es: 'Retomar conversaciones', en: 'Resuming conversations' },
+    title: { es: 'Retomar conversaciones', en: 'Resuming conversations', pt: 'Retomar conversas' },
     text: {
       es: 'ia-router --continue retoma la última conversación. Se guardan solo en tu máquina y podés apagarlo o borrarlas.',
       en: 'ia-router --continue resumes the last conversation. They are stored only on your machine and you can turn it off or delete them.',
+      pt: 'ia-router --continue retoma a última conversa. Elas são guardadas somente na sua máquina e você pode desativar isso ou excluí-las.',
     },
   },
   {
     icon: <PlugZap size={20} aria-hidden="true" />,
-    title: { es: 'Delegar desde Claude Code', en: 'Delegating from Claude Code' },
+    title: { es: 'Delegar desde Claude Code', en: 'Delegating from Claude Code', pt: 'Delegar a partir do Claude Code' },
     text: {
       es: 'Se registra como servidor MCP: Claude Code puede pedirle al router que mande una subtarea al modelo que mejor encaja.',
       en: 'It registers as an MCP server: Claude Code can ask the router to send a subtask to the model that fits best.',
+      pt: 'Ele se registra como servidor MCP: o Claude Code pode pedir ao router que envie uma subtarefa ao modelo que encaixa melhor.',
     },
   },
   {
     icon: <Scale size={20} aria-hidden="true" />,
-    title: { es: 'Equipos que evalúan modelos', en: 'Teams evaluating models' },
+    title: { es: 'Equipos que evalúan modelos', en: 'Teams evaluating models', pt: 'Equipes que avaliam modelos' },
     text: {
       es: 'Un criterio objetivo, reproducible y con fuentes citadas para decidir qué modelo usar, en lugar de opiniones.',
       en: 'An objective, reproducible criterion with cited sources to decide which model to use, instead of opinions.',
+      pt: 'Um critério objetivo, reprodutível e com fontes citadas para decidir qual modelo usar, em vez de opiniões.',
     },
   },
 ];
 
 const TRUST: [Pair, Pair][] = [
   [
-    { es: 'Tus CLIs oficiales, tu login', en: 'Your official CLIs, your login' },
-    { es: 'No toca tokens OAuth: cada CLI usa su propia sesión y su propia suscripción.', en: 'It never touches OAuth tokens: each CLI uses its own session and its own subscription.' },
+    { es: 'Tus CLIs oficiales, tu login', en: 'Your official CLIs, your login', pt: 'Seus CLIs oficiais, seu login' },
+    { es: 'No toca tokens OAuth: cada CLI usa su propia sesión y su propia suscripción.', en: 'It never touches OAuth tokens: each CLI uses its own session and its own subscription.', pt: 'Não toca em tokens OAuth: cada CLI usa sua própria sessão e sua própria assinatura.' },
   ],
   [
-    { es: 'Sin «permitir todo»', en: 'No “allow everything”' },
-    { es: 'Nunca activa flags que desactiven los permisos de los CLIs.', en: 'It never turns on flags that disable the CLIs’ permissions.' },
+    { es: 'Sin «permitir todo»', en: 'No “allow everything”', pt: 'Sem "permitir tudo"' },
+    { es: 'Nunca activa flags que desactiven los permisos de los CLIs.', en: 'It never turns on flags that disable the CLIs’ permissions.', pt: 'Nunca ativa flags que desativem as permissões dos CLIs.' },
   ],
   [
-    { es: 'Datos con fuente', en: 'Data with sources' },
-    { es: 'Arena (CC BY 4.0) y Artificial Analysis, con atribución y fecha en cada pantalla.', en: 'Arena (CC BY 4.0) and Artificial Analysis, with attribution and date on every screen.' },
+    { es: 'Datos con fuente', en: 'Data with sources', pt: 'Dados com fonte' },
+    { es: 'Arena (CC BY 4.0) y Artificial Analysis, con atribución y fecha en cada pantalla.', en: 'Arena (CC BY 4.0) and Artificial Analysis, with attribution and date on every screen.', pt: 'Arena (CC BY 4.0) e Artificial Analysis, com atribuição e data em cada tela.' },
   ],
   [
-    { es: 'Sin dependencias', en: 'No dependencies' },
-    { es: 'Solo la librería estándar de Python (3.9 o superior). Instalación liviana.', en: 'Only the Python standard library (3.9 or higher). A lightweight install.' },
+    { es: 'Sin dependencias', en: 'No dependencies', pt: 'Sem dependências' },
+    { es: 'Solo la librería estándar de Python (3.9 o superior). Instalación liviana.', en: 'Only the Python standard library (3.9 or higher). A lightweight install.', pt: 'Apenas a biblioteca padrão do Python (3.9 ou superior). Instalação leve.' },
   ],
   [
-    { es: 'Funciona sin red', en: 'Works offline' },
-    { es: 'Trae la última foto de Arena incluida; actualizar es opcional y visible.', en: 'It ships with the latest Arena snapshot; updating is optional and visible.' },
+    { es: 'Funciona sin red', en: 'Works offline', pt: 'Funciona sem rede' },
+    { es: 'Trae la última foto de Arena incluida; actualizar es opcional y visible.', en: 'It ships with the latest Arena snapshot; updating is optional and visible.', pt: 'Já vem com a última foto do Arena incluída; atualizar é opcional e visível.' },
   ],
   [
-    { es: 'Open source', en: 'Open source' },
-    { es: 'Código público en GitHub bajo Apache-2.0: lo usás y lo modificás, conservando la atribución al autor.', en: 'Public code on GitHub under Apache-2.0: use it and modify it, keeping the attribution to the author.' },
+    { es: 'Open source', en: 'Open source', pt: 'Código aberto' },
+    { es: 'Código público en GitHub bajo Apache-2.0: lo usás y lo modificás, conservando la atribución al autor.', en: 'Public code on GitHub under Apache-2.0: use it and modify it, keeping the attribution to the author.', pt: 'Código público no GitHub sob Apache-2.0: você o usa e modifica, mantendo a atribuição ao autor.' },
   ],
 ];
 

@@ -9,6 +9,7 @@ import JsonLd from '@/components/shared/JsonLd';
 import ContextBackLink from '@/components/shared/ContextBackLink';
 import { buildLocalizedMetadata, absoluteUrl } from '@/lib/localizedMetadata';
 import { CATEGORIES, STATUSES, getAllEntries, getAllSlugs, getEntryBySlug } from '@/lib/wikiIa';
+import { WikiHeaderText, WikiContent, RelatedLabel } from '@/components/wiki-ia/WikiEntryBody';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -27,8 +28,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return buildLocalizedMetadata({
     path: `/experto-ia/${slug}/`,
     locale: 'es',
-    title: `${entry.title} | Experto en IA`,
-    description: entry.summary,
+    title: `${entry.title.es} | Experto en IA`,
+    description: entry.summary.es,
   });
 }
 
@@ -44,8 +45,8 @@ export default async function WikiEntryPage({ params }: PageProps) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
-    name: entry.title,
-    description: entry.summary,
+    name: entry.title.es,
+    description: entry.summary.es,
     url: absoluteUrl(`/experto-ia/${slug}/`),
     inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Experto en IA — EducacionIT', url: absoluteUrl('/experto-ia/') },
   };
@@ -68,8 +69,7 @@ export default async function WikiEntryPage({ params }: PageProps) {
               {STATUSES[entry.status]}
             </span>
           </div>
-          <h1 className="signal-article-title text-3xl sm:text-4xl font-black text-gray-100 leading-tight mb-4">{entry.title}</h1>
-          <p className="text-gray-400 text-lg leading-relaxed mb-6">{entry.summary}</p>
+          <WikiHeaderText title={entry.title} summary={entry.summary} />
           <p className="flex items-center gap-1.5 text-sm text-gray-500 pb-6 border-b border-white/10">
             <Calendar size={14} />
             Última revisión: {formatDate(entry.updated)}
@@ -84,15 +84,7 @@ export default async function WikiEntryPage({ params }: PageProps) {
             <Link href="/experto-ia/">Ver todas las tecnologías ↗</Link>
           </aside>
           <div>
-            <div
-              className="prose prose-invert prose-sky max-w-none
-              prose-headings:text-gray-100 prose-headings:font-bold
-              prose-p:text-gray-300 prose-p:leading-relaxed
-              prose-a:text-sky-400 prose-a:no-underline hover:prose-a:underline
-              prose-code:text-sky-300 prose-code:bg-sky-500/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
-              prose-strong:text-gray-100 prose-li:text-gray-300"
-              dangerouslySetInnerHTML={{ __html: entry.contentHtml }}
-            />
+            <WikiContent contentHtml={entry.contentHtml} />
 
             <section className="mt-12 pt-8 border-t border-white/10" aria-labelledby="fuentes">
               <h2 id="fuentes" className="text-xl font-bold text-gray-100 mb-4">Fuentes</h2>
@@ -114,7 +106,7 @@ export default async function WikiEntryPage({ params }: PageProps) {
                 <div className="flex flex-wrap gap-2">
                   {entry.related.map((related) => (
                     <Link key={related} href={`/experto-ia/${related}/`} className="text-sm px-3 py-1.5 border border-white/15 rounded-full text-gray-300 hover:text-sky-300 hover:border-sky-500/40">
-                      {titles.get(related)}
+                      <RelatedLabel titles={titles} slug={related} />
                     </Link>
                   ))}
                 </div>

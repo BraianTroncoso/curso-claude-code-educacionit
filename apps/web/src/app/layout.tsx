@@ -26,25 +26,24 @@ import "./studio-pages.css";
 import "./studio-assistant.css";
 import "./studio-projects.css";
 import "./studio-mobile.css";
-import { getCareerExperienceYears } from "@/lib/experience";
+import { SITE_URL } from "@/lib/site";
 
 const GA_ID = "G-DG0SLT5RY3";
-const SITE_URL = "https://www.educacionit.com";
 
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "EducacionIT",
+  name: "EducacionIT Claude Academy",
   url: SITE_URL,
   sameAs: ["https://www.linkedin.com/company/educacionit"],
   logo: `${SITE_URL}/images/favicon-192.png`,
-  description: `Estudio de tecnología aplicada: agentes de IA, automatización, software y datos. Más de ${getCareerExperienceYears()} años de experiencia en Data & Analytics.`,
+  description: "Curso de Automatización con Claude y Claude Code — EducacionIT. Sitio del curso, proyectos de alumnos y wiki de IA.",
   "@id": `${SITE_URL}/#organization`,
-  email: "hola@educacionit.com",
+  email: "troncosobraianaxel@gmail.com",
   contactPoint: {
     "@type": "ContactPoint",
-    contactType: "sales",
-    email: "hola@educacionit.com",
+    contactType: "customer support",
+    email: "troncosobraianaxel@gmail.com",
     availableLanguage: ["es", "en"],
     areaServed: ["AR", "LATAM"],
   },
@@ -66,65 +65,65 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "EducacionIT",
+  name: "EducacionIT Claude Academy",
   url: SITE_URL,
   description:
-    "Agentes de IA, automatización, software y datos. Proyectos, ideas y herramientas abiertas.",
+    "Sitio del curso de Automatización con Claude y Claude Code de EducacionIT: proyectos de alumnos, blog técnico y wiki de IA.",
   publisher: {
     "@type": "Organization",
-    name: "EducacionIT",
+    name: "EducacionIT Claude Academy",
   },
   inLanguage: ["es", "en"],
 };
 
 export const metadata: Metadata = {
-  applicationName: "EducacionIT",
+  applicationName: "Claude Academy",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "EducacionIT",
+    title: "Claude Academy",
   },
   title: {
-    default: "EducacionIT | Agentes de IA, automatización y software",
-    template: "%s | EducacionIT",
+    default: "EducacionIT Claude Academy | Automatización con Claude y Claude Code",
+    template: "%s | EducacionIT Claude Academy",
   },
-  description: `Agentes de IA, automatizaciones, software y datos para tu negocio. Proyectos, ideas y herramientas abiertas con más de ${getCareerExperienceYears()} años de experiencia en Data & Analytics.`,
+  description: "Curso de Automatización con Claude y Claude Code — EducacionIT. Proyectos de alumnos, blog técnico y wiki de IA.",
   keywords: [
-    "data analytics",
-    "consultoría tecnológica",
-    "automatización",
-    "business intelligence",
-    "python",
-    "machine learning",
-    "data engineer",
+    "claude code",
+    "claude academy",
+    "automatización con ia",
+    "curso claude",
+    "educacionit",
+    "agentes de ia",
+    "mcp",
     "buenos aires",
   ],
-  authors: [{ name: "EducacionIT", url: SITE_URL }],
-  creator: "EducacionIT",
+  authors: [{ name: "Braian Troncoso", url: SITE_URL }],
+  creator: "Braian Troncoso",
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
     type: "website",
     locale: "es_AR",
-    url: "https://www.educacionit.com",
-    siteName: "EducacionIT",
-    title: "EducacionIT | Agentes de IA, automatización y software",
+    url: SITE_URL,
+    siteName: "EducacionIT Claude Academy",
+    title: "EducacionIT Claude Academy | Automatización con Claude y Claude Code",
     description:
-      "Agentes de IA, automatización, software y datos. Proyectos, ideas y herramientas abiertas.",
+      "Curso de Automatización con Claude y Claude Code — EducacionIT. Proyectos de alumnos, blog técnico y wiki de IA.",
     images: [
       {
-        url: "https://www.educacionit.com/og.png",
+        url: `${SITE_URL}/og.png`,
         width: 1200,
         height: 630,
-        alt: "EducacionIT — Menos tareas. Más posibilidades.",
+        alt: "EducacionIT Claude Academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["https://www.educacionit.com/og.png"],
+    images: [`${SITE_URL}/og.png`],
   },
   icons: {
     apple: "/images/favicon-192.png",

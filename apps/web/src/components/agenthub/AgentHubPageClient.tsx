@@ -20,6 +20,7 @@ import {
   AGENTHUB_STEPS_TITLE,
   AGENTHUB_URL,
 } from "@/lib/agenthubCopy";
+import { SITE_URL } from "@/lib/site";
 
 type WidgetState = "idle" | "loading" | "ready" | "error";
 
@@ -51,7 +52,7 @@ export default function AgentHubPageClient() {
       script.dataset.agent = AGENTHUB_AGENT_ID;
       script.dataset.brand = "EducacionIT AgentHub";
       script.dataset.brandUrl =
-        "https://www.educacionit.com/agenthub/?utm_source=widget&utm_medium=referral&utm_campaign=aaas_plugin";
+        `${SITE_URL}/agenthub/?utm_source=widget&utm_medium=referral&utm_campaign=aaas_plugin`;
       script.onerror = () => setState("error");
       document.body.appendChild(script);
     }

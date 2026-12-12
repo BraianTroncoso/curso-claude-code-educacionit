@@ -1,108 +1,67 @@
 /* TEAM */
-EducacionIT
-Team profile: https://www.educacionit.com/portfolio/
-Contact: hola [at] educacionit.com
+EducacionIT Claude Academy
+Instructor: Braian Troncoso
+Team profile: https://braiantroncoso.github.io/curso-claude-code-educacionit/portfolio/
+Contact: troncosobraianaxel [at] gmail.com
 LinkedIn: https://www.linkedin.com/company/educacionit
 Location: Buenos Aires, Argentina
 
 /* SITE */
-Primary site: https://www.educacionit.com
+Primary site: https://braiantroncoso.github.io/curso-claude-code-educacionit/
 Repository: https://github.com/BraianTroncoso/curso-claude-code-educacionit
-Professional email: hola@educacionit.com
+Contact email: troncosobraianaxel@gmail.com
 
 /* WHAT IS THIS */
-Monorepo containing the full digital presence of EducacionIT:
-- EducacionIT (consulting services + portfolio CV)
-- Neil Climatizadores client site
-- El Portugués S.A. client site
+Teaching monorepo for EducacionIT's "Automatización con Claude y Claude Code" course:
+- Course site: Claude Academy (blog, "Experto en IA" wiki, community, portfolio)
+- Neil Climatizadores client site (example)
+- El Portugués S.A. client site (example)
 
 /* TECHNOLOGIES — FRONTEND */
-Framework: Next.js 14 (App Router, Static Export)
+Framework: Next.js 16 (App Router, Static Export)
 Language: TypeScript
 Styles: Tailwind CSS + @tailwindcss/typography
-Animations: Framer Motion (parallax, scroll-driven, intro sequences)
+Animations: Framer Motion
 Icons: Lucide React
 Markdown: remark + remark-html + remark-gfm
 Analytics: Google Analytics 4 (G-DG0SLT5RY3)
-IDE: Cursor / Visual Studio Code
-Version Control: Git / GitHub
 
 /* TECHNOLOGIES — INFRASTRUCTURE */
-Primary Hosting: Cloudflare Pages
-Domain & DNS: Cloudflare Registrar
-Legacy Hosting: GitHub Pages (redirect only)
-CI/CD: GitHub Actions (parallel builds → assemble → deploy)
-Email: Cloudflare Email Routing + Brevo SMTP
-Web Analytics: Cloudflare Web Analytics (cookieless)
-Search Console: Google Search Console (verified via DNS TXT)
+Hosting: GitHub Pages (via GitHub Actions, gh-pages branch); Cloudflare Pages build also available
+CI/CD: GitHub Actions (parallel per-app builds → assemble → deploy)
 
 /* TECHNOLOGIES — BACKEND & DATA */
 Database: SQLite, compiled at build time (better-sqlite3)
-Content: Markdown files (blog posts) + SQLite (dynamic content)
+Content: Markdown files (blog, wiki) + SQLite (structured content)
 Source of truth: infra/sqlite/schema.sql + seed.sql (plain text, no server)
 
-/* TECHNOLOGIES — AUTOMATION */
-Automation Engine: n8n (self-hosted)
-LLM Provider: OpenRouter (Claude, GPT models)
-Email Delivery: Brevo (formerly Sendinblue)
-Direct Contact: WhatsApp (wa.me) + email (mailto) via in-page contact form
-Data Storage: Google Sheets (leads/subscriptions backup)
-Webhook Integration: n8n webhooks for all contact forms
-
-/* AUTOMATIONS */
-01 - AI Blog Creator: Hacker News trends → OpenRouter → dev.to + GitHub + Supabase
-02 - Webhook Contact Form: neil-site & elportugues-site lead capture
-03 - Newsletter Subscription: "The Data Digest" weekly signup + Google Sheets
-04 - Free Automation Lead: consulting form → CRM pipeline
-05 - Daily Content Digest: tech news summary via email
-
 /* CLIENT SITES */
-Neil Climatizadores: https://www.educacionit.com/neil-site/
-El Portugués S.A.: https://www.educacionit.com/elportugues-site/
+Neil Climatizadores: https://braiantroncoso.github.io/curso-claude-code-educacionit/neil-site/
+El Portugués S.A.: https://braiantroncoso.github.io/curso-claude-code-educacionit/elportugues-site/
 
 /* SITE STRUCTURE */
-/                   → EducacionIT (home)
-/portfolio/         → Interactive CV & Portfolio
-/blog/              → "Data Engineering en las Trincheras" technical blog
-/recursos/          → Argentine financial tools (Ganancias, Dólar, Indicadores)
-/neil-site/         → Neil Climatizadores (client)
-/elportugues-site/  → El Portugués S.A. (client)
+/                   → Claude Academy (home)
+/portfolio/         → Instructor profile
+/blog/              → Technical blog
+/experto-ia/        → "Experto en IA" wiki (incl. Mundo Claude)
+/comunidad/         → Collaborators & student projects
+/agenthub/          → AI agent demo
+/recursos/          → Argentine financial tools
+/neil-site/         → Neil Climatizadores (client example)
+/elportugues-site/  → El Portugués S.A. (client example)
 
 /* THANKS */
-Fonts: Inter by Rasmus Andersson (https://rsms.me/inter/)
+Fonts: Geist, IBM Plex Mono (Google Fonts)
 Icons: Lucide (https://lucide.dev/)
-Hosting: Cloudflare Pages (free tier)
-CDN: Google Fonts
-Automation: n8n
+Hosting: GitHub Pages (free)
 
 /* STATS */
-Initial Release: 2024
-Migration to Next.js: 2026-01
-Migration to Cloudflare Pages: 2026-02
-Custom Domain: educacionit.com (acquired 2026-02)
 Sites in monorepo: 3
-Pages (main site): 4 (Consulting, Portfolio, Blog, Recursos)
-Blog posts: 23+
 Supported languages (main site): Spanish, English
-Supported languages (neil-site): Spanish, English, Italian, French, Portuguese, German
-N8n automations: 5
-Mobile Responsive: Yes
-Performance Score: 95+ (Lighthouse)
-SEO: Google Search Console verified, sitemap submitted
 
-/* LAST UPDATE */
-Last update: 2026/02/27
-Language: Spanish / English
-Doctype: HTML5
-
-/* CONTACT FOR BUSINESS */
-Services: Process Automation, Business Intelligence, AI Implementation,
-          Tech Mentoring, Team Courses, Tech Recruiting, Digital Transformation
-Consulting: https://www.educacionit.com
-Email: hola@educacionit.com
-WhatsApp: https://wa.me/5491100000000
-PayPal: https://paypal.me/educacionit
-Response Time: Within 24 hours
+/* CONTACT */
+Questions about the course or contributing to this repo:
+Email: troncosobraianaxel@gmail.com
 
 
                               .-.

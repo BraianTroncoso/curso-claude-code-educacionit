@@ -6,8 +6,9 @@ import JsonLd from '@/components/shared/JsonLd';
 import FloatingCTA from '@/components/shared/FloatingCTA';
 import ReqQuestContent from './ReqQuestContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
+import { SITE_URL } from '@/lib/site';
 
-const PAGE_URL = 'https://www.educacionit.com/blog/special/reqquest-3d/';
+const PAGE_URL = `${SITE_URL}/blog/special/reqquest-3d/`;
 
 export const metadata: Metadata = {
   title: 'ReqQuest 3D — Gamification: The Future of Learning | EducacionIT',
@@ -58,7 +59,7 @@ const articleSchema = {
   author: {
     '@type': 'Person',
     name: 'EducacionIT',
-    url: 'https://www.educacionit.com',
+    url: SITE_URL,
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
   inLanguage: ['es', 'en'],

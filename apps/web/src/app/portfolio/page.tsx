@@ -5,28 +5,25 @@ import ScrollTracker from '@/components/shared/ScrollTracker';
 import Hero from '@/components/cv/Hero';
 import About from '@/components/cv/About';
 import FilteredPortfolioSections from '@/components/cv/FilteredPortfolioSections';
-import PortfolioConsultingCTA from '@/components/cv/PortfolioConsultingCTA';
 import Contact from '@/components/cv/Contact';
 import Terminal from '@/components/cv/Terminal';
-import { getCareerExperienceYears } from '@/lib/experience';
 import JsonLd from '@/components/shared/JsonLd';
+import { SITE_URL } from '@/lib/site';
 
-const SITE_URL = 'https://www.educacionit.com';
 const PAGE_URL = `${SITE_URL}/portfolio/`;
 
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "EducacionIT",
+  name: "EducacionIT Claude Academy",
   description:
-    `Instituto de formación en tecnología con más de ${getCareerExperienceYears()} años de experiencia aplicada en Data & Analytics, Automatización e IA. Experto en BigQuery, Python, Machine Learning, IA y Business Intelligence. Consultoría de automatización para PyMEs en Argentina.`,
+    "Curso de Automatización con Claude y Claude Code, dictado por Braian Troncoso en EducacionIT. BigQuery, Python, agentes de IA y Business Intelligence.",
   url: SITE_URL,
   image: `${SITE_URL}/images/brand-mark.png`,
-  email: "info@educacionit.com",
+  email: "troncosobraianaxel@gmail.com",
   sameAs: [
     "https://www.linkedin.com/company/educacionit",
     "https://github.com/BraianTroncoso",
-    "https://twitter.com/educacionit",
   ],
   knowsAbout: [
     "Data Engineering",
@@ -54,16 +51,16 @@ const personSchema = {
 };
 
 export const metadata: Metadata = {
-  title: { absolute: 'Portfolio & CV | EducacionIT - Data & Analytics Leader' },
+  title: { absolute: 'Portfolio & CV | EducacionIT Claude Academy' },
   description:
-    `Portfolio profesional de EducacionIT. ${getCareerExperienceYears()}+ años de experiencia aplicada en Data & Analytics, Automatización e IA. Expertos en BigQuery, Python, ML, IA y Business Intelligence.`,
+    'Perfil del instructor de Automatización con Claude y Claude Code en EducacionIT. Experiencia aplicada en agentes de IA, BigQuery, Python y Business Intelligence.',
   alternates: {
     canonical: PAGE_URL,
   },
   openGraph: {
-    title: 'Portfolio & CV | EducacionIT',
+    title: 'Portfolio & CV | EducacionIT Claude Academy',
     description:
-      `${getCareerExperienceYears()}+ años de experiencia aplicada en Data & Analytics, Automatización e IA. Expertos en BigQuery, Python, ML e IA.`,
+      'Experiencia aplicada en agentes de IA, BigQuery, Python y Business Intelligence.',
     url: PAGE_URL,
   },
 };
@@ -78,7 +75,6 @@ export default function PortfolioPage() {
       <Terminal />
       <About />
       <FilteredPortfolioSections />
-      <PortfolioConsultingCTA />
       <Contact />
       <Footer />
     </main>

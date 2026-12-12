@@ -4,6 +4,7 @@ import Footer from '@/components/shared/Footer';
 import AgentHubPageClient from '@/components/agenthub/AgentHubPageClient';
 import JsonLd from '@/components/shared/JsonLd';
 import { buildLocalizedMetadata } from '@/lib/localizedMetadata';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = buildLocalizedMetadata({
   path: '/agenthub/',
@@ -20,8 +21,8 @@ const softwareSchema = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   description: 'Agent-as-a-Service platform to create, connect to data and embed AI agents in a website.',
-  url: 'https://www.educacionit.com/en/agenthub/',
-  publisher: { '@type': 'Organization', name: 'EducacionIT', url: 'https://www.educacionit.com' },
+  url: `${SITE_URL}/en/agenthub/`,
+  publisher: { '@type': 'Organization', name: 'EducacionIT', url: SITE_URL },
 };
 
 export default function AgentHubPageEn() {

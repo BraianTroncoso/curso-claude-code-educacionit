@@ -124,10 +124,6 @@ export default function ClientPortfolio() {
                   <span>{project.kicker}</span>
                 </div>
                 <span className="mga-work-card__name">{project.name}</span>
-                <div className="mga-work-card__floating">
-                  <span className="mga-work-card__floating-dot" aria-hidden="true" />
-                  {es ? "Proyecto open source" : "Open source project"}
-                </div>
               </div>
               <div className="mga-work-card__caption">
                 <div>

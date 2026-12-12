@@ -4,7 +4,6 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useSiteData } from '@/contexts/SiteDataContext';
 import { ChevronDown, TerminalSquare } from 'lucide-react';
-import { getCareerExperienceYears } from '@/lib/experience';
 import { events } from '@/lib/gtag';
 
 const KNOWN_TERMINAL_COMMANDS = new Set([
@@ -34,7 +33,7 @@ const BOOT_LINES = [
   '[  OK  ] kernel: Memory: 36GB LPDDR5',
   '[  OK  ] kernel: Loading EducacionIT Automation Module...',
   '[  OK  ] systemd: Started Network Stack (IPv6 + IPv4)',
-  `[  OK  ] systemd: Mounting /automation (${getCareerExperienceYears()}+ years of applied AI & automation experience)`,
+  '[  OK  ] systemd: Mounting /automation (Claude Code & AI automation workflows)',
   '[  OK  ] systemd: Mounting /skills (Python, SQL, Cloud, GenAI)',
   '[  OK  ] edu-init: Starting Data Engineering Daemon...',
   '[  OK  ] edu-init: Loading ML/AI Accelerators...',
@@ -166,7 +165,7 @@ export default function Terminal() {
   gui            - Switch to GUI mode`;
 
       case 'about':
-        return cvAbout ? (lang === 'es' ? cvAbout.textEs : cvAbout.textEn) : '';
+        return cvAbout ? { es: cvAbout.textEs, en: cvAbout.textEn, pt: cvAbout.textPt }[lang] : '';
 
       case 'projects': {
         const tagFlag = parts.indexOf('--tag');
@@ -185,7 +184,7 @@ export default function Terminal() {
 
       case 'contact':
         return cvMeta
-          ? `Email: ${cvMeta.email}\nPhone: ${cvMeta.phone}\nLocation: ${cvMeta.location}\nLinkedIn: ${cvMeta.linkedin}\nGitHub: ${cvMeta.github}`
+          ? `Email: ${cvMeta.email}\nLocation: ${cvMeta.location}\nLinkedIn: ${cvMeta.linkedin}\nGitHub: ${cvMeta.github}`
           : 'Loading contact info...';
 
       case 'neofetch': {
@@ -196,7 +195,6 @@ export default function Terminal() {
           `Focus:    Automatización, IA & Datos`,
           `Type:     Technology training institute`,
           `Shell:    Python / SQL / n8n`,
-          `Uptime:   ${getCareerExperienceYears()}+ years of experience`,
           ``,
           `Skills:`,
           ` - Python, Java, Go, Cloud`,

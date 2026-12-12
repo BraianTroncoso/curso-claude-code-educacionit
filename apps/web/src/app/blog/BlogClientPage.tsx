@@ -10,12 +10,12 @@ import SpecialReportsSection from '@/components/blog/SpecialReportsSection';
 import type { PostMeta } from '@/lib/blog';
 import { events } from '@/lib/gtag';
 
-const CATEGORY_LABELS: Record<string, { es: string; en: string }> = {
-  'data-engineering': { es: 'Data engineering', en: 'Data engineering' },
-  python: { es: 'Python', en: 'Python' },
-  automation: { es: 'Automatización', en: 'Automation' },
-  'business-intelligence': { es: 'Business intelligence', en: 'Business intelligence' },
-  General: { es: 'General', en: 'General' },
+const CATEGORY_LABELS: Record<string, { es: string; en: string; pt: string }> = {
+  'data-engineering': { es: 'Data engineering', en: 'Data engineering', pt: 'Data engineering' },
+  python: { es: 'Python', en: 'Python', pt: 'Python' },
+  automation: { es: 'Automatización', en: 'Automation', pt: 'Automação' },
+  'business-intelligence': { es: 'Business intelligence', en: 'Business intelligence', pt: 'Business intelligence' },
+  General: { es: 'General', en: 'General', pt: 'Geral' },
 };
 
 export default function BlogClientPage({ posts, categories }: { posts: PostMeta[]; categories: string[] }) {

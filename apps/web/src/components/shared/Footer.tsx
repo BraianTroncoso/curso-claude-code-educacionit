@@ -14,7 +14,7 @@ export default function Footer() {
   const es = lang === "es";
   const home = localizePath("/", lang);
   const portfolio = pathname.startsWith("/portfolio");
-  const email = portfolio ? "info@educacionit.com" : "hola@educacionit.com";
+  const email = "troncosobraianaxel@gmail.com";
   const linkedin = portfolio
     ? "https://www.linkedin.com/company/educacionit/"
     : "https://www.linkedin.com/company/educacionit";

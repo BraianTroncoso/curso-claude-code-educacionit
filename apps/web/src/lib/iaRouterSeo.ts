@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import type { Language } from '@/contexts/LanguageContext';
 import { getIarFaq } from '@/components/recursos/IaRouterPage';
 import { absoluteUrl, buildLocalizedMetadata } from '@/lib/localizedMetadata';
+import { SITE_URL } from '@/lib/site';
 
 const PATH = '/recursos/ia-router/';
-const IMAGE = 'https://www.educacionit.com/images/ia-router/ia-router-header.png';
+const IMAGE = `${SITE_URL}/images/ia-router/ia-router-header.png`;
 
 const COPY = {
   es: {
@@ -45,6 +46,25 @@ const COPY = {
       'MCP connectors gmail calendar',
     ],
   },
+  pt: {
+    title: 'ia-router | Roteie suas assinaturas de IA com métricas objetivas',
+    description:
+      'ia-router distribui cada tarefa entre Claude, Codex e Gemini usando métricas objetivas do Arena e Artificial Analysis. Open source, sem dependências, sobre seus próprios CLIs e assinaturas.',
+    ogTitle: 'ia-router — suas assinaturas de IA, roteadas com dados',
+    ogDescription: 'Cada tarefa vai para o modelo que performa melhor, com base em métricas objetivas. Open source.',
+    imageAlt: 'O cabeçalho do ia-router no terminal',
+    schemaDescription: 'Router que distribui tarefas entre os CLIs oficiais de IA (Claude, Codex, Antigravity) usando métricas objetivas do Arena e Artificial Analysis, e conecta seus apps (Gmail, Calendar…) via MCP.',
+    keywords: [
+      'ia-router',
+      'roteador de modelos de IA',
+      'claude codex gemini cli',
+      'métricas arena artificial analysis',
+      'escolher modelo de IA por tarefa',
+      'cli de inteligência artificial',
+      'economizar cota de assinatura de IA',
+      'conectores MCP gmail calendar',
+    ],
+  },
 } as const;
 
 /** Metadata for the Spanish (`es`) or English (`en`) route of the ia-router page. */
@@ -74,7 +94,7 @@ export function iaRouterSchemas(lang: Language) {
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       codeRepository: 'https://github.com/BraianTroncoso/ia-suscription-router',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      author: { '@type': 'Organization', name: 'EducacionIT', url: 'https://www.educacionit.com' },
+      author: { '@type': 'Organization', name: 'EducacionIT', url: SITE_URL },
       description: c.schemaDescription,
       image: IMAGE,
     },

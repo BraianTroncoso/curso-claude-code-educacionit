@@ -15,6 +15,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  experimental: {
+    agentUpgrade: 'security',
+  },
   // next/image's `src` isn't auto-prefixed with basePath when unoptimized
   // (required for static export), unlike compiled CSS/JS chunk URLs. Expose
   // it so components can prefix a manual `/public`-rooted src themselves.

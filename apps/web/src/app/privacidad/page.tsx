@@ -30,7 +30,7 @@ export default function PrivacyPage() {
         </section>
         <section>
           <span>03</span><h2>Formularios y asistente</h2>
-          <p>Nombre, email y mensajes se usan únicamente para responder la consulta y dar seguimiento comercial. No se envían como dimensiones ni parámetros a Google Analytics.</p>
+          <p>Nombre, email y mensajes se usan únicamente para responder la consulta. No se envían como dimensiones ni parámetros a Google Analytics.</p>
         </section>
         <section>
           <span>04</span><h2>Tu elección</h2>
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
       </div>
 
       <p className="signal-privacy__contact">
-        Consultas sobre privacidad: <a href="mailto:hola@educacionit.com">hola@educacionit.com</a>
+        Consultas sobre privacidad: <a href="mailto:troncosobraianaxel@gmail.com">troncosobraianaxel@gmail.com</a>
       </p>
       <Link href="/" className="signal-privacy__back">← Volver al inicio</Link>
     </main>

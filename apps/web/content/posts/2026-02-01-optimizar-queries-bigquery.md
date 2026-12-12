@@ -1,5 +1,5 @@
 ---
-slug: optimizar-queries-mercadolibre
+slug: optimizar-queries-bigquery
 date: 2026-02-01
 ---
 

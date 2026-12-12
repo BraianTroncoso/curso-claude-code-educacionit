@@ -6,8 +6,9 @@ import JsonLd from '@/components/shared/JsonLd';
 import FloatingCTA from '@/components/shared/FloatingCTA';
 import ReportContent from './ReportContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
+import { SITE_URL } from '@/lib/site';
 
-const REPORT_URL = 'https://www.educacionit.com/blog/special/agentificacion/';
+const REPORT_URL = `${SITE_URL}/blog/special/agentificacion/`;
 
 export const metadata: Metadata = {
   title: 'Agentificación: Cómo Preparar tu Código para Agentes de IA | EducacionIT',
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     authors: ['EducacionIT'],
     images: [
       {
-        url: 'https://www.educacionit.com/images/logo.png',
+        url: `${SITE_URL}/images/logo.png`,
         width: 1200,
         height: 630,
         alt: 'Agentificación — Informe especial data-driven',
@@ -78,12 +79,12 @@ const articleSchema = {
   author: {
     '@type': 'Person',
     name: 'EducacionIT',
-    url: 'https://www.educacionit.com',
+    url: SITE_URL,
   },
   publisher: {
     '@type': 'Person',
     name: 'EducacionIT',
-    url: 'https://www.educacionit.com',
+    url: SITE_URL,
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': REPORT_URL },
   inLanguage: ['es', 'en'],

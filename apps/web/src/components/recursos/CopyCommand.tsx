@@ -2,11 +2,12 @@
 
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import type { Language } from '@/contexts/LanguageContext';
 
 /** Terminal command with a copy button. The button labels follow the page language. */
-export default function CopyCommand({ command, label, lang = 'es' }: { command: string; label?: string; lang?: 'es' | 'en' }) {
-  const copyLabel = lang === 'es' ? 'Copiar' : 'Copy';
-  const copiedLabel = lang === 'es' ? 'Copiado' : 'Copied';
+export default function CopyCommand({ command, label, lang = 'es' }: { command: string; label?: string; lang?: Language }) {
+  const copyLabel = lang === 'en' ? 'Copy' : 'Copiar';
+  const copiedLabel = lang === 'en' ? 'Copied' : 'Copiado';
   const [copied, setCopied] = useState(false);
 
   async function copy() {

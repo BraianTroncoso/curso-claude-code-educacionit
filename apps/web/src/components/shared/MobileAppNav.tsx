@@ -8,11 +8,11 @@ import { localizePath, splitLocale } from '@/lib/i18n-routes';
 import { events } from '@/lib/gtag';
 
 const ITEMS = [
-  { href: '/', icon: Blocks, es: 'Soluciones', en: 'Solutions', match: (path: string) => path === '/' },
-  { href: '/servicios/', icon: ShoppingBag, es: 'Servicios', en: 'Services', match: (path: string) => path.startsWith('/servicios') },
-  { href: '/blog/', icon: Newspaper, es: 'Blog', en: 'Blog', match: (path: string) => path.startsWith('/blog') },
-  { href: '/recursos/', icon: Wrench, es: 'Herramientas', en: 'Tools', match: (path: string) => path.startsWith('/recursos') },
-  { href: '/agenthub/', icon: Bot, es: 'AgentHub', en: 'AgentHub', match: (path: string) => path.startsWith('/agenthub') },
+  { href: '/', icon: Blocks, es: 'Soluciones', en: 'Solutions', pt: 'Soluções', match: (path: string) => path === '/' },
+  { href: '/servicios/', icon: ShoppingBag, es: 'Servicios', en: 'Services', pt: 'Serviços', match: (path: string) => path.startsWith('/servicios') },
+  { href: '/blog/', icon: Newspaper, es: 'Blog', en: 'Blog', pt: 'Blog', match: (path: string) => path.startsWith('/blog') },
+  { href: '/recursos/', icon: Wrench, es: 'Herramientas', en: 'Tools', pt: 'Ferramentas', match: (path: string) => path.startsWith('/recursos') },
+  { href: '/agenthub/', icon: Bot, es: 'AgentHub', en: 'AgentHub', pt: 'AgentHub', match: (path: string) => path.startsWith('/agenthub') },
 ] as const;
 
 export default function MobileAppNav() {

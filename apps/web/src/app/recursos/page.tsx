@@ -4,8 +4,9 @@ import Footer from "@/components/shared/Footer";
 import ScrollTracker from "@/components/shared/ScrollTracker";
 import RecursosClient from "./RecursosClient";
 import JsonLd from "@/components/shared/JsonLd";
+import { SITE_URL } from "@/lib/site";
 
-const PAGE_URL = "https://www.educacionit.com/recursos/";
+const PAGE_URL = `${SITE_URL}/recursos/`;
 
 export const metadata: Metadata = {
   title: "Recursos Tech & Financieros | Arquitectura IA y Calculadoras",

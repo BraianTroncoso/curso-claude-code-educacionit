@@ -8,8 +8,8 @@ import { events } from '@/lib/gtag';
 
 type Indicator = {
   id: string;
-  label: { es: string; en: string };
-  description: { es: string; en: string };
+  label: { es: string; en: string; pt: string };
+  description: { es: string; en: string; pt: string };
   color: string;
   source: string;
   historyApi?: string;
@@ -17,23 +17,23 @@ type Indicator = {
 };
 
 const INDICATORS: Indicator[] = [
-  { id: 'inflation-monthly', label: { es: 'Inflación Mensual', en: 'Monthly Inflation' }, description: { es: 'IPC variación mensual (INDEC)', en: 'CPI monthly variation (INDEC)' }, color: 'text-red-400', source: 'INDEC', historyApi: 'inflacion', staticFallback: '~2.4%' },
-  { id: 'inflation-yearly', label: { es: 'Inflación Interanual', en: 'Annual Inflation' }, description: { es: 'IPC acumulado 12 meses', en: 'CPI accumulated 12 months' }, color: 'text-orange-400', source: 'INDEC', historyApi: 'inflacionInteranual', staticFallback: '~32%' },
-  { id: 'country-risk', label: { es: 'Riesgo País', en: 'Country Risk' }, description: { es: 'Spread EMBI+ vs Bonos EE.UU.', en: 'EMBI+ spread vs US Bonds' }, color: 'text-yellow-400', source: 'BCRA', historyApi: 'riesgo-pais', staticFallback: '~650 pb' },
-  { id: 'plazo-fijo', label: { es: 'Plazos Fijos', en: 'Fixed Term Deposits' }, description: { es: 'TNA promedio bancos privados', en: 'Average TNA private banks' }, color: 'text-green-400', source: 'BCRA', staticFallback: '~33% TNA' },
-  { id: 'fci', label: { es: 'FCI Money Market', en: 'FCI Money Market' }, description: { es: 'Rendimiento fondos de dinero', en: 'Money market fund returns' }, color: 'text-sky-400', source: 'CNV', staticFallback: '~32% TNA' },
-  { id: 'uva', label: { es: 'Índice UVA', en: 'UVA Index' }, description: { es: 'Unidad de Valor Adquisitivo', en: 'Purchasing Value Unit' }, color: 'text-purple-400', source: 'BCRA', historyApi: 'uva', staticFallback: '~2.850 ARS' },
+  { id: 'inflation-monthly', label: { es: 'Inflación Mensual', en: 'Monthly Inflation', pt: 'Inflação Mensal' }, description: { es: 'IPC variación mensual (INDEC)', en: 'CPI monthly variation (INDEC)', pt: 'Variação mensal do IPC (INDEC)' }, color: 'text-red-400', source: 'INDEC', historyApi: 'inflacion', staticFallback: '~2.4%' },
+  { id: 'inflation-yearly', label: { es: 'Inflación Interanual', en: 'Annual Inflation', pt: 'Inflação Interanual' }, description: { es: 'IPC acumulado 12 meses', en: 'CPI accumulated 12 months', pt: 'IPC acumulado em 12 meses' }, color: 'text-orange-400', source: 'INDEC', historyApi: 'inflacionInteranual', staticFallback: '~32%' },
+  { id: 'country-risk', label: { es: 'Riesgo País', en: 'Country Risk', pt: 'Risco País' }, description: { es: 'Spread EMBI+ vs Bonos EE.UU.', en: 'EMBI+ spread vs US Bonds', pt: 'Spread EMBI+ vs títulos dos EUA' }, color: 'text-yellow-400', source: 'BCRA', historyApi: 'riesgo-pais', staticFallback: '~650 pb' },
+  { id: 'plazo-fijo', label: { es: 'Plazos Fijos', en: 'Fixed Term Deposits', pt: 'Depósitos a Prazo' }, description: { es: 'TNA promedio bancos privados', en: 'Average TNA private banks', pt: 'TNA média de bancos privados' }, color: 'text-green-400', source: 'BCRA', staticFallback: '~33% TNA' },
+  { id: 'fci', label: { es: 'FCI Money Market', en: 'FCI Money Market', pt: 'FCI Money Market' }, description: { es: 'Rendimiento fondos de dinero', en: 'Money market fund returns', pt: 'Rendimento de fundos de money market' }, color: 'text-sky-400', source: 'CNV', staticFallback: '~32% TNA' },
+  { id: 'uva', label: { es: 'Índice UVA', en: 'UVA Index', pt: 'Índice UVA' }, description: { es: 'Unidad de Valor Adquisitivo', en: 'Purchasing Value Unit', pt: 'Unidade de Valor Aquisitivo' }, color: 'text-purple-400', source: 'BCRA', historyApi: 'uva', staticFallback: '~2.850 ARS' },
 ];
 
 type HistoryEntry = { fecha: string; valor: number };
 
 type HistoryRange = '6m' | '1y' | '5y' | 'max';
 
-const HISTORY_RANGES: Array<{ value: HistoryRange; label: { es: string; en: string } }> = [
-  { value: '6m', label: { es: '6 meses', en: '6 months' } },
-  { value: '1y', label: { es: '1 año', en: '1 year' } },
-  { value: '5y', label: { es: '5 años', en: '5 years' } },
-  { value: 'max', label: { es: 'Máximo', en: 'All time' } },
+const HISTORY_RANGES: Array<{ value: HistoryRange; label: { es: string; en: string; pt: string } }> = [
+  { value: '6m', label: { es: '6 meses', en: '6 months', pt: '6 meses' } },
+  { value: '1y', label: { es: '1 año', en: '1 year', pt: '1 ano' } },
+  { value: '5y', label: { es: '5 años', en: '5 years', pt: '5 anos' } },
+  { value: 'max', label: { es: 'Máximo', en: 'All time', pt: 'Máximo' } },
 ];
 
 function normalizeHistory(data: unknown): HistoryEntry[] {

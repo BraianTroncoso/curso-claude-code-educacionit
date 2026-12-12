@@ -7,7 +7,6 @@ export interface CvMeta {
   titleEs: string;
   titleEn: string;
   email: string;
-  phone: string;
   location: string;
   linkedin: string;
   github: string;
@@ -18,8 +17,10 @@ export interface CvMeta {
 export interface CvAbout {
   titleEs: string;
   titleEn: string;
+  titlePt: string;
   textEs: string;
   textEn: string;
+  textPt: string;
 }
 
 export type TechStack = Record<string, string[]>;
@@ -32,8 +33,8 @@ export async function fetchProjects(): Promise<ProjectItem[]> {
 
   return rows.map((r) => ({
     id: r.id,
-    title: { es: r.title_es, en: r.title_en },
-    description: { es: r.description_es, en: r.description_en },
+    title: { es: r.title_es, en: r.title_en, pt: r.title_pt },
+    description: { es: r.description_es, en: r.description_en, pt: r.description_pt },
     link: r.link,
     tags: (tagMap.get(r.id) ?? []).map((t) => t.tag),
   }));
@@ -46,7 +47,6 @@ export async function fetchCvMeta(): Promise<CvMeta> {
     titleEs: data.title_es,
     titleEn: data.title_en,
     email: data.email,
-    phone: data.phone,
     location: data.location,
     linkedin: data.linkedin,
     github: data.github,
@@ -60,8 +60,10 @@ export async function fetchCvAbout(): Promise<CvAbout> {
   return {
     titleEs: data.title_es,
     titleEn: data.title_en,
+    titlePt: data.title_pt,
     textEs: data.text_es,
     textEn: data.text_en,
+    textPt: data.text_pt,
   };
 }
 

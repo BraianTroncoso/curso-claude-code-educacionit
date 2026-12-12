@@ -16,11 +16,11 @@ const KNOWN_REDIRECTS = [
   { pattern: /\/cv\b/i, target: "/portfolio/" },
 ];
 const PAGES = [
-  { href: "/", es: "Inicio", en: "Home" },
-  { href: "/experto-ia/", es: "Experto en IA", en: "AI Expert" },
-  { href: "/comunidad/", es: "Comunidad", en: "Community" },
-  { href: "/blog/", es: "Ideas y artículos", en: "Ideas & articles" },
-  { href: "/recursos/", es: "Herramientas abiertas", en: "Open tools" },
+  { href: "/", es: "Inicio", en: "Home", pt: "Início" },
+  { href: "/experto-ia/", es: "Experto en IA", en: "AI Expert", pt: "Especialista em IA" },
+  { href: "/comunidad/", es: "Comunidad", en: "Community", pt: "Comunidade" },
+  { href: "/blog/", es: "Ideas y artículos", en: "Ideas & articles", pt: "Ideias e artigos" },
+  { href: "/recursos/", es: "Herramientas abiertas", en: "Open tools", pt: "Ferramentas abertas" },
 ];
 export default function NotFound() {
   const { lang } = useLanguage();
@@ -37,18 +37,22 @@ export default function NotFound() {
       <main id="main-content" className="mga-container mga-error-page">
         <span className="mga-kicker">EducacionIT / 404</span>
         <h1>
-          {lang === "es"
-            ? "Esta idea todavía no tiene página."
-            : "This idea does not have a page yet."}
+          {{
+            es: "Esta idea todavía no tiene página.",
+            en: "This idea does not have a page yet.",
+            pt: "Esta ideia ainda não tem página.",
+          }[lang]}
         </h1>
         <p>
-          {lang === "es"
-            ? "La dirección que buscás no existe o cambió de lugar. Podés seguir explorando desde acá."
-            : "The address you are looking for does not exist or has moved. Keep exploring from here."}
+          {{
+            es: "La dirección que buscás no existe o cambió de lugar. Podés seguir explorando desde acá.",
+            en: "The address you are looking for does not exist or has moved. Keep exploring from here.",
+            pt: "O endereço que você procura não existe ou mudou de lugar. Continue explorando a partir daqui.",
+          }[lang]}
         </p>
         <nav
           className="mga-error-links"
-          aria-label={lang === "es" ? "Seguir explorando" : "Keep exploring"}
+          aria-label={{ es: "Seguir explorando", en: "Keep exploring", pt: "Continuar explorando" }[lang]}
         >
           {PAGES.map((page) => (
             <Link key={page.href} href={localizePath(page.href, lang)}>
@@ -59,9 +63,11 @@ export default function NotFound() {
         </nav>
         <button className="mga-text-link" onClick={() => window.history.back()}>
           <ArrowLeft size={16} />
-          {lang === "es"
-            ? "Volver a la página anterior"
-            : "Back to the previous page"}
+          {{
+            es: "Volver a la página anterior",
+            en: "Back to the previous page",
+            pt: "Voltar à página anterior",
+          }[lang]}
         </button>
       </main>
       <Footer />

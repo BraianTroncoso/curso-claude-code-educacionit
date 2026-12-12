@@ -323,14 +323,14 @@ export default function TokenCalculator() {
         {activeInfoTab === 'tips' && (
           <div className="space-y-3">
             {[
-              { es: '🎯 Sé específico en tus prompts', en: '🎯 Be specific in your prompts', desc: { es: 'Prompts cortos y precisos ahorran tokens de input significativamente.', en: 'Short, precise prompts save significant input tokens.' } },
-              { es: '🔄 Reutiliza contexto con caching', en: '🔄 Reuse context with caching', desc: { es: 'GPT y Claude ofrecen prompt caching para contextos repetidos, reduciendo costos hasta 90%.', en: 'GPT and Claude offer prompt caching for repeated contexts, reducing costs by up to 90%.' } },
-              { es: '📦 Elige el modelo correcto', en: '📦 Choose the right model', desc: { es: 'Para trabajo complejo, compara los tiers frontier actuales: GPT-5.6, Claude 5, Gemini 3.1 Pro y Grok 4.5.', en: 'For complex work, compare today\'s frontier tiers: GPT-5.6, Claude 5, Gemini 3.1 Pro and Grok 4.5.' } },
-              { es: '📋 Limita el output con instrucciones', en: '📋 Limit output with instructions', desc: { es: 'Especifica un límite de palabras o formato conciso en tu prompt.', en: 'Specify a word limit or concise format in your prompt.' } },
+              { es: '🎯 Sé específico en tus prompts', en: '🎯 Be specific in your prompts', pt: '🎯 Seja específico nos seus prompts', desc: { es: 'Prompts cortos y precisos ahorran tokens de input significativamente.', en: 'Short, precise prompts save significant input tokens.', pt: 'Prompts curtos e precisos economizam tokens de input significativamente.' } },
+              { es: '🔄 Reutiliza contexto con caching', en: '🔄 Reuse context with caching', pt: '🔄 Reutilize contexto com caching', desc: { es: 'GPT y Claude ofrecen prompt caching para contextos repetidos, reduciendo costos hasta 90%.', en: 'GPT and Claude offer prompt caching for repeated contexts, reducing costs by up to 90%.', pt: 'GPT e Claude oferecem prompt caching para contextos repetidos, reduzindo custos em até 90%.' } },
+              { es: '📦 Elige el modelo correcto', en: '📦 Choose the right model', pt: '📦 Escolha o modelo certo', desc: { es: 'Para trabajo complejo, compara los tiers frontier actuales: GPT-5.6, Claude 5, Gemini 3.1 Pro y Grok 4.5.', en: 'For complex work, compare today\'s frontier tiers: GPT-5.6, Claude 5, Gemini 3.1 Pro and Grok 4.5.', pt: 'Para trabalhos complexos, compare os tiers frontier atuais: GPT-5.6, Claude 5, Gemini 3.1 Pro e Grok 4.5.' } },
+              { es: '📋 Limita el output con instrucciones', en: '📋 Limit output with instructions', pt: '📋 Limite o output com instruções', desc: { es: 'Especifica un límite de palabras o formato conciso en tu prompt.', en: 'Specify a word limit or concise format in your prompt.', pt: 'Especifique um limite de palavras ou formato conciso no seu prompt.' } },
             ].map((tip) => (
               <div key={tip.es} className="flex items-start gap-3 p-3 bg-white/5 rounded-xl">
                 <div>
-                  <p className="text-sm font-semibold text-gray-200">{tip[lang === 'es' ? 'es' : 'en']}</p>
+                  <p className="text-sm font-semibold text-gray-200">{tip[lang]}</p>
                   <p className="text-xs text-gray-400 mt-0.5">{tip.desc[lang]}</p>
                 </div>
               </div>

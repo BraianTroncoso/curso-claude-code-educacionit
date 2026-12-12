@@ -19,6 +19,13 @@ const COPY = {
     ogDescription: 'Daily downloads and trends for ia-router and the other EducacionIT Python packages. Open data, refreshed daily.',
     keywords: ['pypi downloads', 'pypi statistics', 'ia-router downloads', 'open source python packages', 'pypistats'],
   },
+  pt: {
+    title: 'Pacotes PyPI da EducacionIT em números | Downloads e evolução',
+    description: 'Downloads diários, versão e atividade no GitHub dos pacotes Python que a EducacionIT publica no PyPI, com dados abertos do pypistats.org e uma nota honesta sobre o que os números significam.',
+    ogTitle: 'Pacotes PyPI da EducacionIT, em números',
+    ogDescription: 'Downloads diários e evolução do ia-router e dos outros pacotes Python da EducacionIT. Dados abertos, atualizados diariamente.',
+    keywords: ['downloads pypi', 'estatísticas pypi', 'downloads ia-router', 'pacotes python open source', 'pypistats'],
+  },
 } as const;
 
 export function pypiStatsMetadata(lang: Language): Metadata {

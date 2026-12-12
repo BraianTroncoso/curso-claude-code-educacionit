@@ -39,102 +39,102 @@ type CategoryId = "finance" | "tech" | "general";
 interface TabItem {
   id: TabId;
   icon: React.ReactNode;
-  label: { es: string; en: string };
+  label: { es: string; en: string; pt: string };
   wide?: boolean;
 }
 
 interface TabCategory {
   id: CategoryId;
-  label: { es: string; en: string };
+  label: { es: string; en: string; pt: string };
   tabs: TabItem[];
 }
 
 const TAB_CATEGORIES: TabCategory[] = [
   {
     id: "finance",
-    label: { es: "Financieros", en: "Finance" },
+    label: { es: "Financieros", en: "Finance", pt: "Financeiros" },
     tabs: [
       {
         id: "calculator",
         icon: <Calculator size={16} />,
-        label: { es: "Ganancias", en: "Income Tax" },
+        label: { es: "Ganancias", en: "Income Tax", pt: "Imposto de Renda" },
         wide: true,
       },
       {
         id: "mortgages",
         icon: <Home size={16} />,
-        label: { es: "Hipotecarios UVA", en: "UVA Mortgages" },
+        label: { es: "Hipotecarios UVA", en: "UVA Mortgages", pt: "Hipotecas UVA" },
         wide: true,
       },
       {
         id: "investments",
         icon: <BarChart2 size={16} />,
-        label: { es: "Inversiones", en: "Investment Dashboard" },
+        label: { es: "Inversiones", en: "Investment Dashboard", pt: "Painel de Investimentos" },
         wide: true,
       },
       {
         id: "rates",
         icon: <TrendingUp size={16} />,
-        label: { es: "Cotizaciones", en: "Exchange Rates" },
+        label: { es: "Cotizaciones", en: "Exchange Rates", pt: "Cotações" },
         wide: true,
       },
       {
         id: "indicators",
         icon: <Activity size={16} />,
-        label: { es: "Indicadores", en: "Economic Indicators" },
+        label: { es: "Indicadores", en: "Economic Indicators", pt: "Indicadores Econômicos" },
         wide: true,
       },
       {
         id: "argentina-en-datos",
         icon: <Globe2 size={16} />,
-        label: { es: "Argentina en datos", en: "Argentina in data" },
+        label: { es: "Argentina en datos", en: "Argentina in data", pt: "Argentina em dados" },
         wide: true,
       },
     ],
   },
   {
     id: "tech",
-    label: { es: "Tech & Automatización", en: "Tech & Automation" },
+    label: { es: "Tech & Automatización", en: "Tech & Automation", pt: "Tech & Automação" },
     tabs: [
       {
         id: "arch",
         icon: <Share2 size={16} />,
-        label: { es: "Visualizador Ark", en: "Arch Visualizer" },
+        label: { es: "Visualizador Ark", en: "Arch Visualizer", pt: "Visualizador Ark" },
         wide: true,
       },
       {
         id: "roi",
         icon: <TrendingUp size={16} />,
-        label: { es: "ROI Automatización", en: "Automation ROI" },
+        label: { es: "ROI Automatización", en: "Automation ROI", pt: "ROI de Automação" },
         wide: true,
       },
       {
         id: "agent-dash",
         icon: <BarChart2 size={16} />,
-        label: { es: "Transparency BI", en: "Agent Dashboard" },
+        label: { es: "Transparency BI", en: "Agent Dashboard", pt: "Agent Dashboard" },
         wide: true,
       },
       {
         id: "tokens",
         icon: <Bot size={16} />,
-        label: { es: "Tokens GenAI", en: "GenAI Tokens" },
+        label: { es: "Tokens GenAI", en: "GenAI Tokens", pt: "Tokens de GenAI" },
         wide: true,
       },
     ],
   },
   {
     id: "general",
-    label: { es: "Generales", en: "General" },
+    label: { es: "Generales", en: "General", pt: "Gerais" },
     tabs: [
       {
         id: "holidays",
         icon: <Calendar size={16} />,
-        label: { es: "Feriados", en: "Holidays" },
+        label: { es: "Feriados", en: "Holidays", pt: "Feriados" },
       },
       {
         id: "faq",
         icon: <HelpCircle size={16} />,
-        label: { es: "FAQ", en: "FAQ" },
+        label: { es: "FAQ", en: "FAQ", pt: "FAQ" },
       },
     ],
   },

@@ -16,8 +16,8 @@ const MATTER_OPTIONS = {
 export interface PostMeta {
   slug: string;
   file: string;
-  title: { es: string; en: string };
-  excerpt: { es: string; en: string };
+  title: { es: string; en: string; pt: string };
+  excerpt: { es: string; en: string; pt: string };
   date: string;
   category: string;
   tags: string[];
@@ -27,8 +27,16 @@ export interface PostMeta {
 }
 
 export interface PostWithContent extends PostMeta {
-  contentHtml: string;
+  contentHtml: { es: string; en: string; pt: string };
   rawContent: string;
+}
+
+/** Suffix convention for translated siblings of a post: `slug.md` (es, default) → `slug.en.md`, `slug.pt.md`. */
+const LOCALE_SUFFIX_RE = /\.(en|pt)\.md$/;
+
+async function renderMarkdown(content: string): Promise<string> {
+  const processed = await remark().use(remarkGfm).use(html, { sanitize: true }).process(content);
+  return processed.toString();
 }
 
 function calculateReadTime(content: string): string {
@@ -73,11 +81,26 @@ async function getPostMetaFromFile(fileName: string): Promise<PostMeta | null> {
     excerpt = paragraphs.length > 0 ? paragraphs[0].slice(0, 160) + '...' : '';
   }
 
+  const titleByLocale: { es: string; en: string; pt: string } =
+    typeof title === 'object' ? { pt: title.es, ...title } : { es: title, en: title, pt: title };
+  const excerptByLocale: { es: string; en: string; pt: string } =
+    typeof excerpt === 'object' ? { pt: excerpt.es, ...excerpt } : { es: excerpt, en: excerpt, pt: excerpt };
+
+  // A translated sibling (`slug.en.md`/`slug.pt.md`) may declare its own
+  // `title`/`excerpt` in frontmatter; pick those up without rendering its body.
+  for (const locale of ['en', 'pt'] as const) {
+    const localizedPath = path.join(POSTS_DIR, fileName.replace(/\.md$/, `.${locale}.md`));
+    if (!fs.existsSync(localizedPath)) continue;
+    const { data: localizedData } = matter(fs.readFileSync(localizedPath, 'utf8'), MATTER_OPTIONS);
+    if (typeof localizedData.title === 'string' && localizedData.title.trim()) titleByLocale[locale] = localizedData.title;
+    if (typeof localizedData.excerpt === 'string' && localizedData.excerpt.trim()) excerptByLocale[locale] = localizedData.excerpt;
+  }
+
   return {
     slug: data.slug || defaultSlug,
     file: fileName,
-    title: typeof title === 'object' ? title : { es: title, en: title },
-    excerpt: typeof excerpt === 'object' ? excerpt : { es: excerpt, en: excerpt },
+    title: titleByLocale,
+    excerpt: excerptByLocale,
     date: data.date ? new Date(data.date).toISOString().split('T')[0] : defaultDate,
     category: data.category || inferCategory(String(title), content, data.tags || []),
     tags: data.tags || [],
@@ -89,8 +112,9 @@ async function getPostMetaFromFile(fileName: string): Promise<PostMeta | null> {
 
 export async function getAllPostsMeta(): Promise<PostMeta[]> {
   if (!fs.existsSync(POSTS_DIR)) return [];
-  
-  const files = fs.readdirSync(POSTS_DIR);
+
+  // `slug.en.md` / `slug.pt.md` are translated siblings of `slug.md`, not posts of their own.
+  const files = fs.readdirSync(POSTS_DIR).filter((file) => !LOCALE_SUFFIX_RE.test(file));
   const postsPromises = files.map(file => getPostMetaFromFile(file));
   const posts = (await Promise.all(postsPromises)).filter((p): p is PostMeta => p !== null);
   
@@ -116,15 +140,25 @@ export async function getPostBySlug(slug: string): Promise<PostWithContent | nul
 
   const filePath = path.join(POSTS_DIR, meta.file);
   const fileContents = fs.readFileSync(filePath, 'utf8');
-  const { content } = matter(fileContents, MATTER_OPTIONS);
+  const { content: esContent } = matter(fileContents, MATTER_OPTIONS);
+  const esHtml = await renderMarkdown(esContent);
 
-  const processedContent = await remark()
-    .use(remarkGfm)
-    .use(html, { sanitize: true })
-    .process(content);
-  const contentHtml = processedContent.toString();
+  const title = { ...meta.title };
+  const excerpt = { ...meta.excerpt };
+  const contentHtml = { es: esHtml, en: esHtml, pt: esHtml };
 
-  return { ...meta, contentHtml, rawContent: content };
+  for (const locale of ['en', 'pt'] as const) {
+    const localizedFile = meta.file.replace(/\.md$/, `.${locale}.md`);
+    const localizedPath = path.join(POSTS_DIR, localizedFile);
+    if (!fs.existsSync(localizedPath)) continue;
+
+    const { data, content } = matter(fs.readFileSync(localizedPath, 'utf8'), MATTER_OPTIONS);
+    contentHtml[locale] = await renderMarkdown(content);
+    if (typeof data.title === 'string' && data.title.trim()) title[locale] = data.title;
+    if (typeof data.excerpt === 'string' && data.excerpt.trim()) excerpt[locale] = data.excerpt;
+  }
+
+  return { ...meta, title, excerpt, contentHtml, rawContent: esContent };
 }
 
 export async function getAllSlugs(): Promise<string[]> {

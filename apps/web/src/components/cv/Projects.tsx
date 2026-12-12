@@ -21,12 +21,12 @@ const DETAIL_PAGES: Record<string, string> = {
 };
 
 const FILTERS = [
-  { id: 'all', es: 'Todos', en: 'All', terms: [] },
-  { id: 'ai', es: 'IA', en: 'AI', terms: ['ai', 'llm', 'rag', 'machine learning', 'openai', 'genai'] },
-  { id: 'automation', es: 'Automatización', en: 'Automation', terms: ['n8n', 'automation', 'automatización', 'workflow'] },
-  { id: 'data', es: 'Data', en: 'Data', terms: ['python', 'pandas', 'sql', 'sqlite', 'data', 'bi', 'etl'] },
-  { id: 'products', es: 'Productos', en: 'Products', terms: ['javascript', 'typescript', 'next', 'react', 'html', 'css', 'product'] },
-  { id: 'education', es: 'Educación', en: 'Education', terms: ['education', 'educación', 'learning', 'masterclass', 'course'] },
+  { id: 'all', es: 'Todos', en: 'All', pt: 'Todos', terms: [] },
+  { id: 'ai', es: 'IA', en: 'AI', pt: 'IA', terms: ['ai', 'llm', 'rag', 'machine learning', 'openai', 'genai'] },
+  { id: 'automation', es: 'Automatización', en: 'Automation', pt: 'Automação', terms: ['n8n', 'automation', 'automatización', 'workflow'] },
+  { id: 'data', es: 'Data', en: 'Data', pt: 'Dados', terms: ['python', 'pandas', 'sql', 'sqlite', 'data', 'bi', 'etl'] },
+  { id: 'products', es: 'Productos', en: 'Products', pt: 'Produtos', terms: ['javascript', 'typescript', 'next', 'react', 'html', 'css', 'product'] },
+  { id: 'education', es: 'Educación', en: 'Education', pt: 'Educação', terms: ['education', 'educación', 'learning', 'masterclass', 'course'] },
 ];
 
 function matchesCategory(project: { tags: string[]; title: { es: string; en: string }; description: { es: string; en: string } }, category: string) {
@@ -65,9 +65,9 @@ export default function Projects() {
         transition={{ duration: 0.6 }}
       >
         <div className="signal-chapter-heading">
-          <span className="signal-eyebrow">03 / {lang === 'es' ? 'Trabajo' : 'Work'}</span>
-          <h2>{lang === 'es' ? 'Productos, sistemas y experimentos.' : 'Products, systems and experiments.'}</h2>
-          <p>{lang === 'es' ? 'Casos seleccionados donde la tecnología se traduce en una capacidad concreta.' : 'Selected work where technology becomes a concrete capability.'}</p>
+          <span className="signal-eyebrow">03 / {{ es: 'Trabajo', en: 'Work', pt: 'Trabalho' }[lang]}</span>
+          <h2>{{ es: 'Productos, sistemas y experimentos.', en: 'Products, systems and experiments.', pt: 'Produtos, sistemas e experimentos.' }[lang]}</h2>
+          <p>{{ es: 'Casos seleccionados donde la tecnología se traduce en una capacidad concreta.', en: 'Selected work where technology becomes a concrete capability.', pt: 'Casos selecionados onde a tecnologia se traduz em uma capacidade concreta.' }[lang]}</p>
         </div>
 
         {loading && (
@@ -86,20 +86,20 @@ export default function Projects() {
         {globalTag !== 'all' && (
           <div className="flex items-center gap-2 mb-4 p-3 bg-sky-500/10 border border-sky-500/20 rounded-xl">
             <span className="text-xs text-sky-400">
-              🔍 {lang === 'es' ? 'Filtro activo desde Skills:' : 'Filter active from Skills:'}{' '}
+              🔍 {{ es: 'Filtro activo desde Skills:', en: 'Filter active from Skills:', pt: 'Filtro ativo a partir de Skills:' }[lang]}{' '}
               <strong className="text-sky-300">{globalTag}</strong>
             </span>
             <button
               onClick={() => { setGlobalTag('all'); setActiveTag('all'); setShowAll(false); }}
               className="ml-auto text-xs text-gray-400 hover:text-white glass px-2 py-0.5 rounded-full"
             >
-              ✕ {lang === 'es' ? 'Limpiar' : 'Clear'}
+              ✕ {{ es: 'Limpiar', en: 'Clear', pt: 'Limpar' }[lang]}
             </button>
           </div>
         )}
 
         {/* Tag filters */}
-        <div className="signal-project-filters" aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}>
+        <div className="signal-project-filters" aria-label={{ es: 'Filtrar proyectos', en: 'Filter projects', pt: 'Filtrar projetos' }[lang]}>
           {FILTERS.map((filter) => (
             <button
               key={filter.id}
@@ -127,8 +127,8 @@ export default function Projects() {
               className={`signal-project-card group ${i < 2 && effectiveTag === 'all' ? `signal-project-card--featured ${i === 1 ? 'signal-project-card--reverse' : ''}` : ''}`}
             >
               <div className="signal-project-card__rail">
-                <div className="signal-project-card__index">{String(i + 1).padStart(2, '0')} / {i < 2 && effectiveTag === 'all' ? (lang === 'es' ? 'Destacado' : 'Featured') : 'Lab'}</div>
-                <span>{lang === 'es' ? 'Caso seleccionado' : 'Selected case'}</span>
+                <div className="signal-project-card__index">{String(i + 1).padStart(2, '0')} / {i < 2 && effectiveTag === 'all' ? { es: 'Destacado', en: 'Featured', pt: 'Destaque' }[lang] : 'Lab'}</div>
+                <span>{{ es: 'Caso seleccionado', en: 'Selected case', pt: 'Caso selecionado' }[lang]}</span>
               </div>
               <div className="signal-project-card__main">
                 <div className="signal-project-card__tags">
@@ -142,7 +142,7 @@ export default function Projects() {
                 <div className="signal-project-card__links">
                   {DETAIL_PAGES[project.link] && (
                     <Link href={localizePath(DETAIL_PAGES[project.link], lang)} className="signal-project-card__link signal-project-card__link--primary" data-analytics="project_detail_page" onClick={() => events.projectView(project.title[lang])}>
-                      {lang === 'es' ? 'Ver detalle y cómo instalarlo' : 'See details and how to install'}<ArrowUpRight size={14} />
+                      {{ es: 'Ver detalle y cómo instalarlo', en: 'See details and how to install', pt: 'Ver detalhes e como instalar' }[lang]}<ArrowUpRight size={14} />
                     </Link>
                   )}
                   <a href={project.link} target="_blank" rel="noopener noreferrer" onClick={() => events.projectView(project.title[lang])} className="signal-project-card__link">

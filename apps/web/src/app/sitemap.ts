@@ -27,21 +27,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1,
-      alternates: { languages: { es: SITE_URL, en: `${SITE_URL}/en/` } },
+      alternates: { languages: { es: SITE_URL, en: `${SITE_URL}/en/`, pt: `${SITE_URL}/pt/` } },
     },
     {
       url: `${SITE_URL}/agenthub/`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
-      alternates: { languages: { es: `${SITE_URL}/agenthub/`, en: `${SITE_URL}/en/agenthub/` } },
+      alternates: { languages: { es: `${SITE_URL}/agenthub/`, en: `${SITE_URL}/en/agenthub/`, pt: `${SITE_URL}/pt/agenthub/` } },
     },
     {
       url: `${SITE_URL}/en/agenthub/`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.6,
-      alternates: { languages: { es: `${SITE_URL}/agenthub/`, en: `${SITE_URL}/en/agenthub/` } },
+      alternates: { languages: { es: `${SITE_URL}/agenthub/`, en: `${SITE_URL}/en/agenthub/`, pt: `${SITE_URL}/pt/agenthub/` } },
+    },
+    {
+      url: `${SITE_URL}/pt/agenthub/`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      alternates: { languages: { es: `${SITE_URL}/agenthub/`, en: `${SITE_URL}/en/agenthub/`, pt: `${SITE_URL}/pt/agenthub/` } },
     },
     // English home: same consulting landing with English metadata and JSON-LD.
     {
@@ -49,7 +56,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.95,
-      alternates: { languages: { es: SITE_URL, en: `${SITE_URL}/en/` } },
+      alternates: { languages: { es: SITE_URL, en: `${SITE_URL}/en/`, pt: `${SITE_URL}/pt/` } },
+    },
+    // Portuguese home: same landing with Portuguese metadata and JSON-LD.
+    {
+      url: `${SITE_URL}/pt/`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.95,
+      alternates: { languages: { es: SITE_URL, en: `${SITE_URL}/en/`, pt: `${SITE_URL}/pt/` } },
     },
     // English counterpart of the ia-router page.
     {
@@ -57,14 +72,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date('2026-10-07'),
       changeFrequency: 'monthly',
       priority: 0.7,
-      alternates: { languages: { es: `${SITE_URL}/recursos/ia-router/`, en: `${SITE_URL}/en/recursos/ia-router/` } },
+      alternates: { languages: { es: `${SITE_URL}/recursos/ia-router/`, en: `${SITE_URL}/en/recursos/ia-router/`, pt: `${SITE_URL}/pt/recursos/ia-router/` } },
+    },
+    // Portuguese counterpart of the ia-router page.
+    {
+      url: `${SITE_URL}/pt/recursos/ia-router/`,
+      lastModified: new Date('2026-10-07'),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: { languages: { es: `${SITE_URL}/recursos/ia-router/`, en: `${SITE_URL}/en/recursos/ia-router/`, pt: `${SITE_URL}/pt/recursos/ia-router/` } },
     },
     {
       url: `${SITE_URL}/en/recursos/pypi-stats/`,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.5,
-      alternates: { languages: { es: `${SITE_URL}/recursos/pypi-stats/`, en: `${SITE_URL}/en/recursos/pypi-stats/` } },
+      alternates: { languages: { es: `${SITE_URL}/recursos/pypi-stats/`, en: `${SITE_URL}/en/recursos/pypi-stats/`, pt: `${SITE_URL}/pt/recursos/pypi-stats/` } },
+    },
+    {
+      url: `${SITE_URL}/pt/recursos/pypi-stats/`,
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.5,
+      alternates: { languages: { es: `${SITE_URL}/recursos/pypi-stats/`, en: `${SITE_URL}/en/recursos/pypi-stats/`, pt: `${SITE_URL}/pt/recursos/pypi-stats/` } },
     },
     {
       url: `${SITE_URL}/portfolio/`,

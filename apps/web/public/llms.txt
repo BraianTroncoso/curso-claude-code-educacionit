@@ -17,13 +17,13 @@ EducacionIT Claude Academy is the teaching repository for EducacionIT's course o
 
 ## The course
 
-- [Automatización con Claude y Claude Code](https://www.educacionit.com/curso-de-claude-ai-y-claude-code): EducacionIT's live course this repo is built for.
+- [Automatización con Claude y Claude Code](https://braiantroncoso.github.io/curso-claude-code-educacionit/curso-de-claude-ai-y-claude-code): EducacionIT's live course this repo is built for.
 - [GitHub repo](https://github.com/BraianTroncoso/curso-claude-code-educacionit): fork it, open a PR with your own feature.
-- [Community](https://www.educacionit.com/comunidad/): collaborators and student-built projects.
+- [Community](https://braiantroncoso.github.io/curso-claude-code-educacionit/comunidad/): collaborators and student-built projects.
 
 ## Financial Tools (Argentina)
 
-- [Recursos Financieros](https://www.educacionit.com/recursos/): Free financial calculators and tools for Argentina
+- [Recursos Financieros](https://braiantroncoso.github.io/curso-claude-code-educacionit/recursos/): Free financial calculators and tools for Argentina
   - Income Tax Calculator (Impuesto Ganancias 2026)
   - Net/Gross Salary Simulator
   - Real-time USD Exchange Rates (official, blue, MEP, CCL)
@@ -32,8 +32,8 @@ EducacionIT Claude Academy is the teaching repository for EducacionIT's course o
 
 ## Open Source Tools
 
-- [PyPI packages in numbers](https://www.educacionit.com/en/recursos/pypi-stats/) ([Spanish](https://www.educacionit.com/recursos/pypi-stats/)): daily downloads, version and GitHub activity of the Python packages published on PyPI (ia-router, n8n-flow-manager, kaggle-downloader-package, argendolar, missing-mga). Open data from pypistats.org, refreshed daily.
-- [ia-router](https://www.educacionit.com/en/recursos/ia-router/) ([Spanish](https://www.educacionit.com/recursos/ia-router/)): free, Apache-2.0 command-line router that splits tasks across the official AI CLIs (claude, codex, agy) using objective metrics from Arena and Artificial Analysis. Python 3.9+, no dependencies; available for macOS, Linux and Windows (with WSL 2).
+- [PyPI packages in numbers](https://braiantroncoso.github.io/curso-claude-code-educacionit/en/recursos/pypi-stats/) ([Spanish](https://braiantroncoso.github.io/curso-claude-code-educacionit/recursos/pypi-stats/)): daily downloads, version and GitHub activity of the Python packages published on PyPI (ia-router, n8n-flow-manager, kaggle-downloader-package, argendolar, missing-mga). Open data from pypistats.org, refreshed daily.
+- [ia-router](https://braiantroncoso.github.io/curso-claude-code-educacionit/en/recursos/ia-router/) ([Spanish](https://braiantroncoso.github.io/curso-claude-code-educacionit/recursos/ia-router/)): free, Apache-2.0 command-line router that splits tasks across the official AI CLIs (claude, codex, agy) using objective metrics from Arena and Artificial Analysis. Python 3.9+, no dependencies; available for macOS, Linux and Windows (with WSL 2).
   - Install with Homebrew: `brew install BraianTroncoso/tap/ia-router` ([tap](https://github.com/BraianTroncoso/homebrew-tap))
   - Install with pip/pipx: `pipx install ia-router` ([PyPI](https://pypi.org/project/ia-router/))
   - Browser UI: `ia-router ui` opens a local tab (127.0.0.1 only) with the same identity as the CLI and everything the CLI does: chat with streaming, attachments, compare, routing preview, scores, priorities, metrics, usage, logins, a connector manager (templates, free commands with confirmation, URLs) and saved conversations
@@ -45,11 +45,11 @@ EducacionIT Claude Academy is the teaching repository for EducacionIT's course o
 
 ## AI Expert Wiki
 
-- [Experto en IA](https://www.educacionit.com/experto-ia/) (Spanish): short wiki of emerging AI technologies (MCP, A2A, Agent Skills, agents, subagents, computer use, RAG, embeddings, context windows and prompt caching, reasoning models, open-weight models, prompt injection), each with category, adoption status, last review date and official sources.
+- [Experto en IA](https://braiantroncoso.github.io/curso-claude-code-educacionit/experto-ia/) (Spanish): short wiki of emerging AI technologies (MCP, A2A, Agent Skills, agents, subagents, computer use, RAG, embeddings, context windows and prompt caching, reasoning models, open-weight models, prompt injection, and the "Mundo Claude" section on Claude Code, Claude in Chrome, Claude Desktop and Claude Meetings), each with category, adoption status, last review date and official sources.
 
 ## Technical Blog
 
-- [Blog](https://www.educacionit.com/blog/): Technical articles on Data Engineering, Python, GenAI, BigQuery, LLMs — practical, real-world experience.
+- [Blog](https://braiantroncoso.github.io/curso-claude-code-educacionit/blog/): Technical articles on Data Engineering, Python, GenAI, BigQuery, LLMs — practical, real-world experience.
 
 ### Recent Articles
 
@@ -77,13 +77,13 @@ EducacionIT Claude Academy is the teaching repository for EducacionIT's course o
 
 ## Contact & Social
 
-- Website: https://www.educacionit.com
+- Website: https://braiantroncoso.github.io/curso-claude-code-educacionit/
 - LinkedIn: https://www.linkedin.com/company/educacionit
 - GitHub: https://github.com/BraianTroncoso
-- Email: hola@educacionit.com
+- Email: troncosobraianaxel@gmail.com
 - Location: Buenos Aires, Argentina
-- Direct contact (WhatsApp or email): Contact form available on every page via the floating CTA
+- Direct contact: Contact form available on every page via the floating CTA
 
 ## Technical Sitemap
 
-Full sitemap: https://www.educacionit.com/sitemap.xml
+Full sitemap: https://braiantroncoso.github.io/curso-claude-code-educacionit/sitemap.xml

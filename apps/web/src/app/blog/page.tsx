@@ -5,18 +5,19 @@ import NewsletterBanner from '@/components/shared/NewsletterBanner';
 import ScrollTracker from '@/components/shared/ScrollTracker';
 import BlogClientPage from './BlogClientPage';
 import { getAllPostsMeta, getCategories } from '@/lib/blog';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Blog Técnico | Data Engineering en las Trincheras',
   description:
     'Artículos técnicos sobre Data Engineering, Python, Automatización con IA y Business Intelligence. Experiencias reales de implementación en empresas.',
   alternates: {
-    canonical: 'https://www.educacionit.com/blog/',
+    canonical: `${SITE_URL}/blog/`,
   },
   openGraph: {
     title: 'Blog Técnico - EducacionIT',
     description: 'Data Engineering en las Trincheras: artículos técnicos sobre IA, Python y datos.',
-    url: 'https://www.educacionit.com/blog/',
+    url: `${SITE_URL}/blog/`,
   },
 };
 

@@ -2,40 +2,28 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  X,
-  Send,
-  ArrowUpRight,
-  MessageSquareText,
-  Mic,
-  MicOff,
-} from "lucide-react";
+import { X, Send, ArrowUpRight, Mic, MicOff } from "lucide-react";
 import { useAIAssistant } from "@/hooks/useAIAssistant";
 import { events } from "@/lib/gtag";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { openContactModal } from "@/components/shared/ContactModal";
-import Link from "next/link";
 import Brand from "@/components/shared/Brand";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+/**
+ * next/image doesn't prefix a manual `/public`-rooted src with basePath
+ * when `images.unoptimized` is set (required for static export) — see
+ * apps/web/next.config.js. Same pattern as ComunidadClient.tsx.
+ */
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const CLAUDE_ICON_SRC = `${BASE_PATH}/images/colaboradores/claude-icon.png`;
+
 export function AIAssistant() {
-  const {
-    messages,
-    isLoading,
-    isOpen,
-    error,
-    user,
-    sendMessage,
-    identifyUser,
-    setIsOpen,
-  } = useAIAssistant();
+  const { messages, isLoading, isOpen, sendMessage, setIsOpen } =
+    useAIAssistant();
   const { lang } = useLanguage();
   const [inputValue, setInputValue] = useState("");
-  const [formData, setFormData] = useState({ name: "", email: "" });
-  const [formError, setFormError] = useState("");
-  const [isIdentifying, setIsIdentifying] = useState(false);
-  const [identityFormStarted, setIdentityFormStarted] = useState(false);
   const messagesViewportRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -110,22 +98,10 @@ export function AIAssistant() {
   };
 
   useEffect(() => {
-    if (isOpen && user) {
+    if (isOpen) {
       scrollToBottom();
     }
-  }, [messages, isOpen, user]);
-
-  useEffect(() => {
-    if (!isOpen || user) return;
-    events.aiAssistantFormView();
-    events.formView("ai_assistant_identity", "cv");
-  }, [isOpen, user]);
-
-  const markIdentityFormStarted = () => {
-    if (identityFormStarted) return;
-    setIdentityFormStarted(true);
-    events.formStart("ai_assistant_identity", "cv");
-  };
+  }, [messages, isOpen]);
 
   const openAssistant = useCallback(() => {
     if (isOpen) return;
@@ -221,60 +197,6 @@ export function AIAssistant() {
     }
   };
 
-  const handleIdentify = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormError("");
-
-    if (!formData.name.trim() || !formData.email.trim()) {
-      events.formValidationError(
-        "ai_assistant_identity",
-        "required_fields",
-        "required",
-        "cv"
-      );
-      setFormError(
-        lang === "en"
-          ? "Please fill all fields"
-          : "Por favor, completa todos los campos"
-      );
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      events.formValidationError(
-        "ai_assistant_identity",
-        "email",
-        "invalid",
-        "cv"
-      );
-      setFormError(
-        lang === "en"
-          ? "Please enter a valid email"
-          : "Por favor, ingresa un email válido"
-      );
-      return;
-    }
-
-    events.formSubmitAttempt("ai_assistant_identity", "cv");
-    setIsIdentifying(true);
-    try {
-      await identifyUser({
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-      });
-    } catch {
-      events.leadDelivery("error", "ai_assistant", "ai_assistant_identity");
-      setFormError(
-        lang === "en"
-          ? "We couldn't register your details. Please try again."
-          : "No pudimos registrar tus datos. Por favor, intentá nuevamente."
-      );
-    } finally {
-      setIsIdentifying(false);
-    }
-  };
-
   const handleOpenContact = () => {
     events.aiAssistantContactClick();
     openContactModal("ai_assistant");
@@ -294,10 +216,8 @@ export function AIAssistant() {
         </div>
         {hasContact && (
           <button onClick={handleOpenContact} className="mga-chat__contact">
-            <MessageSquareText size={16} />
-            <span>
-              {lang === "en" ? "Contact our team" : "Contactar al equipo"}
-            </span>
+            <ArrowUpRight size={16} />
+            <span>{lang === "en" ? "Get in touch" : "Escribime"}</span>
           </button>
         )}
       </div>
@@ -347,12 +267,10 @@ export function AIAssistant() {
               <header className="mga-chat__header">
                 <div className="mga-chat__heading">
                   <Brand compact />
-                  <span>
-                    {lang === "en" ? "AI assistant" : "Asistente de IA"}
-                  </span>
+                  <span>{lang === "en" ? "Ask Claude" : "Preguntale a Claude"}</span>
                 </div>
                 <h2 id="mga-chat-title" className="sr-only">
-                  {lang === "en" ? "EducacionIT assistant" : "Asistente de EducacionIT"}
+                  {lang === "en" ? "Claude Academy assistant" : "Asistente de Claude Academy"}
                 </h2>
                 <button
                   className="mga-chat__icon-button"
@@ -366,231 +284,95 @@ export function AIAssistant() {
                 </button>
               </header>
 
-              <div
-                ref={messagesViewportRef}
-                className={`mga-chat__body${!user ? " mga-chat__body--intro" : ""}`}
-              >
-                {!user ? (
-                  <div className="mga-chat__intro">
-                    <span className="mga-kicker">
-                      01 /{" "}
-                      {lang === "en"
-                        ? "Let's start here"
-                        : "Antes de conversar"}
+              <div ref={messagesViewportRef} className="mga-chat__body">
+                {messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`mga-chat__message${message.role === "user" ? " mga-chat__message--user" : ""}`}
+                  >
+                    <span className="mga-chat__message-label">
+                      {message.role === "user"
+                        ? lang === "en"
+                          ? "You"
+                          : "Vos"
+                        : "Claude"}
                     </span>
-                    <h3>
-                      {lang === "en"
-                        ? "Let's find your next step."
-                        : "Pensemos tu próximo paso."}
-                    </h3>
-                    <p>
-                      {lang === "en"
-                        ? "Questions about services, projects or technology? Tell us who you are so we can follow up on your inquiry."
-                        : "¿Tenés una consulta sobre servicios, proyectos o tecnología? Contanos quién sos para darle seguimiento."}
-                    </p>
-                    <form
-                      className="mga-chat__identity-form"
-                      onSubmit={handleIdentify}
-                      onInvalid={(event) => {
-                        const field =
-                          (event.target as HTMLInputElement).name || "unknown";
-                        events.formValidationError(
-                          "ai_assistant_identity",
-                          field,
-                          "invalid",
-                          "cv"
-                        );
-                      }}
-                    >
-                      <div>
-                        <label htmlFor="mga-chat-name">
-                          {lang === "en" ? "Your name" : "Tu nombre"}
-                        </label>
-                        <input
-                          id="mga-chat-name"
-                          name="name"
-                          type="text"
-                          autoComplete="name"
-                          required
-                          maxLength={120}
-                          disabled={isIdentifying}
-                          onFocus={markIdentityFormStarted}
-                          value={formData.name}
-                          onChange={(event) =>
-                            setFormData((previous) => ({
-                              ...previous,
-                              name: event.target.value,
-                            }))
-                          }
-                          placeholder={
-                            lang === "en"
-                              ? "First and last name"
-                              : "Nombre y apellido"
-                          }
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="mga-chat-email">
-                          {lang === "en" ? "Your email" : "Tu email"}
-                        </label>
-                        <input
-                          id="mga-chat-email"
-                          name="email"
-                          type="email"
-                          autoComplete="email"
-                          required
-                          maxLength={254}
-                          disabled={isIdentifying}
-                          onFocus={markIdentityFormStarted}
-                          value={formData.email}
-                          onChange={(event) =>
-                            setFormData((previous) => ({
-                              ...previous,
-                              email: event.target.value,
-                            }))
-                          }
-                          placeholder={
-                            lang === "en"
-                              ? "name@company.com"
-                              : "nombre@empresa.com"
-                          }
-                        />
-                      </div>
-                      {formError && (
-                        <p className="mga-chat__error" role="alert">
-                          {formError}
-                        </p>
+                    <div className="mga-chat__message-body">
+                      {message.role === "user" ? (
+                        <p>{message.content}</p>
+                      ) : (
+                        renderMessageContent(message.content)
                       )}
-                      <button
-                        type="submit"
-                        className="mga-chat__primary"
-                        disabled={isIdentifying}
-                      >
-                        {isIdentifying
-                          ? lang === "en"
-                            ? "Starting…"
-                            : "Iniciando…"
-                          : lang === "en"
-                            ? "Start a conversation"
-                            : "Empezar a conversar"}
-                        <ArrowUpRight size={18} />
-                      </button>
-                      <p className="mga-chat__privacy">
-                        {lang === "en"
-                          ? "Your details are used to register and follow up on this inquiry."
-                          : "Usamos tus datos para registrar y dar seguimiento a esta consulta."}{" "}
-                        <Link href="/privacidad/">
-                          {lang === "en" ? "Privacy" : "Privacidad"} ↗
-                        </Link>
-                      </p>
-                    </form>
+                    </div>
                   </div>
-                ) : (
-                  <>
-                    {messages.map((message) => (
-                      <div
-                        key={message.id}
-                        className={`mga-chat__message${message.role === "user" ? " mga-chat__message--user" : ""}`}
-                      >
-                        <span className="mga-chat__message-label">
-                          {message.role === "user"
-                            ? lang === "en"
-                              ? "You"
-                              : "Vos"
-                            : "EducacionIT"}
-                        </span>
-                        <div className="mga-chat__message-body">
-                          {message.role === "user" ? (
-                            <p>{message.content}</p>
-                          ) : (
-                            renderMessageContent(message.content)
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                    {isLoading && (
-                      <div className="mga-chat__loading" role="status">
-                        <span />
-                        <span />
-                        <span />
-                        <span className="sr-only">
-                          {lang === "en"
-                            ? "Preparing a reply"
-                            : "Preparando una respuesta"}
-                        </span>
-                      </div>
-                    )}
-                    {error && (
-                      <p className="mga-chat__error" role="alert">
-                        {error}
-                      </p>
-                    )}
-                  </>
+                ))}
+                {isLoading && (
+                  <div className="mga-chat__loading" role="status">
+                    <span />
+                    <span />
+                    <span />
+                    <span className="sr-only">
+                      {lang === "en"
+                        ? "Preparing a reply"
+                        : "Preparando una respuesta"}
+                    </span>
+                  </div>
                 )}
               </div>
 
-              {user ? (
-                <div className="mga-chat__composer">
-                  <form onSubmit={handleSubmit}>
-                    {isListening ? (
-                      <div className="mga-chat__listening" role="status">
-                        {lang === "en" ? "Listening…" : "Escuchando…"}
-                        <span className="voice-wave">
-                          <span className="voice-bar" />
-                          <span className="voice-bar" />
-                          <span className="voice-bar" />
-                        </span>
-                      </div>
-                    ) : (
-                      <input
-                        type="text"
-                        maxLength={4000}
-                        value={inputValue}
-                        onChange={(event) => setInputValue(event.target.value)}
-                        aria-label={
-                          lang === "en" ? "Your message" : "Tu mensaje"
-                        }
-                        placeholder={
-                          lang === "en"
-                            ? "Write your question…"
-                            : "Escribí tu consulta…"
-                        }
-                        disabled={isLoading}
-                      />
-                    )}
-                    {hasSpeechSupport && (
-                      <button
-                        type="button"
-                        onClick={toggleListening}
-                        className={`mga-chat__icon-button${isListening ? " is-listening" : ""}`}
-                        aria-label={
-                          lang === "en" ? "Voice input" : "Entrada de voz"
-                        }
-                        aria-pressed={isListening}
-                      >
-                        {isListening ? <MicOff size={18} /> : <Mic size={18} />}
-                      </button>
-                    )}
-                    <button
-                      type="submit"
-                      className="mga-chat__send"
-                      disabled={!inputValue.trim() || isLoading}
+              <div className="mga-chat__composer">
+                <form onSubmit={handleSubmit}>
+                  {isListening ? (
+                    <div className="mga-chat__listening" role="status">
+                      {lang === "en" ? "Listening…" : "Escuchando…"}
+                      <span className="voice-wave">
+                        <span className="voice-bar" />
+                        <span className="voice-bar" />
+                        <span className="voice-bar" />
+                      </span>
+                    </div>
+                  ) : (
+                    <input
+                      type="text"
+                      maxLength={4000}
+                      value={inputValue}
+                      onChange={(event) => setInputValue(event.target.value)}
                       aria-label={
-                        lang === "en" ? "Send message" : "Enviar mensaje"
+                        lang === "en" ? "Your message" : "Tu mensaje"
                       }
+                      placeholder={
+                        lang === "en"
+                          ? "Write your question…"
+                          : "Escribí tu consulta…"
+                      }
+                      disabled={isLoading}
+                    />
+                  )}
+                  {hasSpeechSupport && (
+                    <button
+                      type="button"
+                      onClick={toggleListening}
+                      className={`mga-chat__icon-button${isListening ? " is-listening" : ""}`}
+                      aria-label={
+                        lang === "en" ? "Voice input" : "Entrada de voz"
+                      }
+                      aria-pressed={isListening}
                     >
-                      <Send size={18} />
+                      {isListening ? <MicOff size={18} /> : <Mic size={18} />}
                     </button>
-                  </form>
-                </div>
-              ) : (
-                <div className="mga-chat__footer-note">
-                  EducacionIT /{" "}
-                  {lang === "en"
-                    ? "Applied technology studio"
-                    : "Estudio de tecnología aplicada"}
-                </div>
-              )}
+                  )}
+                  <button
+                    type="submit"
+                    className="mga-chat__send"
+                    disabled={!inputValue.trim() || isLoading}
+                    aria-label={
+                      lang === "en" ? "Send message" : "Enviar mensaje"
+                    }
+                  >
+                    <Send size={18} />
+                  </button>
+                </form>
+              </div>
             </motion.div>
           </motion.div>
         )}
@@ -605,17 +387,24 @@ export function AIAssistant() {
         aria-label={
           isOpen
             ? lang === "en"
-              ? "Close EducacionIT assistant"
-              : "Cerrar asistente EducacionIT"
+              ? "Close Claude assistant"
+              : "Cerrar asistente de Claude"
             : lang === "en"
-              ? "Open EducacionIT assistant"
-              : "Abrir asistente EducacionIT"
+              ? "Ask Claude"
+              : "Preguntale a Claude"
         }
       >
-        <span className="signal-assistant-trigger__icon">
-          {isOpen ? <X size={17} /> : <MessageSquareText size={17} />}
+        <span
+          className={`signal-assistant-trigger__icon${isOpen ? "" : " signal-assistant-trigger__icon--claude"}`}
+        >
+          {isOpen ? (
+            <X size={17} />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={CLAUDE_ICON_SRC} alt="" width={30} height={30} />
+          )}
         </span>
-        <span>{lang === "en" ? "Ask EducacionIT" : "Preguntá a EducacionIT"}</span>
+        <span>{lang === "en" ? "Ask Claude" : "Preguntale a Claude"}</span>
       </button>
     </>
   );

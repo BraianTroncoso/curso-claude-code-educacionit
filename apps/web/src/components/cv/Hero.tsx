@@ -10,7 +10,6 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 import { localizePath } from "@/lib/i18n-routes";
 import { events } from "@/lib/gtag";
-import { getCareerExperienceLabel } from "@/lib/experience";
 
 export default function Hero() {
   const { lang } = useLanguage();
@@ -69,16 +68,12 @@ export default function Hero() {
               <Github size={16} />
               GitHub
             </a>
-            <a href="mailto:info@educacionit.com">
+            <a href="mailto:troncosobraianaxel@gmail.com">
               <Mail size={16} />
               Email
             </a>
           </div>
           <dl className="mga-founder-facts">
-            <div>
-              <dt>{es ? "Experiencia" : "Experience"}</dt>
-              <dd>{getCareerExperienceLabel(lang)} · Data &amp; Analytics</dd>
-            </div>
             <div>
               <dt>{es ? "Foco" : "Focus"}</dt>
               <dd>{es ? "Datos, IA y producto" : "Data, AI & product"}</dd>

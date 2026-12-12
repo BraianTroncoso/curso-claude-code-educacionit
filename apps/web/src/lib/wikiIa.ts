@@ -24,6 +24,7 @@ export const CATEGORIES = {
   herramientas: 'Herramientas',
   'datos-rag': 'Datos y RAG',
   seguridad: 'Seguridad',
+  'mundo-claude': 'Mundo Claude',
 } as const;
 
 export const STATUSES = {
@@ -40,10 +41,12 @@ export interface WikiSource {
   url: string;
 }
 
+type Localized = { es: string; en: string; pt: string };
+
 export interface WikiEntryMeta {
   slug: string;
-  title: string;
-  summary: string;
+  title: Localized;
+  summary: Localized;
   category: WikiCategory;
   status: WikiStatus;
   updated: string;
@@ -52,8 +55,11 @@ export interface WikiEntryMeta {
 }
 
 export interface WikiEntry extends WikiEntryMeta {
-  contentHtml: string;
+  contentHtml: Localized;
 }
+
+/** Suffix convention for translated siblings of an entry: `slug.md` (es, default) → `slug.en.md`, `slug.pt.md`. */
+const LOCALE_SUFFIX_RE = /\.(en|pt)\.md$/;
 
 function fail(file: string, message: string): never {
   throw new Error(`[wiki-ia] ${file}: ${message}`);
@@ -97,11 +103,26 @@ function readEntryFile(fileName: string): { meta: WikiEntryMeta; content: string
     fail(fileName, '"related" debe ser una lista de slugs');
   }
 
+  const title = requireString(data, 'title', fileName);
+  const summary = requireString(data, 'summary', fileName);
+  const titleByLocale: Localized = { es: title, en: title, pt: title };
+  const summaryByLocale: Localized = { es: summary, en: summary, pt: summary };
+
+  // A translated sibling (`slug.en.md`/`slug.pt.md`) may declare its own
+  // `title`/`summary` in frontmatter; pick those up without rendering its body.
+  for (const locale of ['en', 'pt'] as const) {
+    const localizedPath = path.join(WIKI_DIR, fileName.replace(/\.md$/, `.${locale}.md`));
+    if (!fs.existsSync(localizedPath)) continue;
+    const { data: localizedData } = matter(fs.readFileSync(localizedPath, 'utf8'), MATTER_OPTIONS);
+    if (typeof localizedData.title === 'string' && localizedData.title.trim()) titleByLocale[locale] = localizedData.title;
+    if (typeof localizedData.summary === 'string' && localizedData.summary.trim()) summaryByLocale[locale] = localizedData.summary;
+  }
+
   return {
     meta: {
       slug,
-      title: requireString(data, 'title', fileName),
-      summary: requireString(data, 'summary', fileName),
+      title: titleByLocale,
+      summary: summaryByLocale,
       category: category as WikiCategory,
       status: status as WikiStatus,
       updated: parseUpdated(data.updated, fileName),
@@ -116,7 +137,7 @@ function wikiFiles(): string[] {
   if (!fs.existsSync(WIKI_DIR)) return [];
   return fs
     .readdirSync(WIKI_DIR)
-    .filter((file) => file.endsWith('.md') && file.toLowerCase() !== 'readme.md')
+    .filter((file) => file.endsWith('.md') && file.toLowerCase() !== 'readme.md' && !LOCALE_SUFFIX_RE.test(file))
     .sort();
 }
 
@@ -129,7 +150,7 @@ export function getAllEntries(): WikiEntryMeta[] {
       if (!slugs.has(target)) fail(`${entry.slug}.md`, `"related" apunta a "${target}", que no existe`);
     }
   }
-  return entries.sort((a, b) => a.title.localeCompare(b.title, 'es'));
+  return entries.sort((a, b) => a.title.es.localeCompare(b.title.es, 'es'));
 }
 
 export function getAllSlugs(): string[] {
@@ -139,7 +160,16 @@ export function getAllSlugs(): string[] {
 export async function getEntryBySlug(slug: string): Promise<WikiEntry | null> {
   const meta = getAllEntries().find((entry) => entry.slug === slug);
   if (!meta) return null;
-  const { content } = readEntryFile(`${slug}.md`);
-  const processed = await remark().use(remarkGfm).use(html, { sanitize: true }).process(content);
-  return { ...meta, contentHtml: processed.toString() };
+  const { content: esContent } = readEntryFile(`${slug}.md`);
+  const esHtml = (await remark().use(remarkGfm).use(html, { sanitize: true }).process(esContent)).toString();
+  const contentHtml: Localized = { es: esHtml, en: esHtml, pt: esHtml };
+
+  for (const locale of ['en', 'pt'] as const) {
+    const localizedPath = path.join(WIKI_DIR, `${slug}.${locale}.md`);
+    if (!fs.existsSync(localizedPath)) continue;
+    const { content } = matter(fs.readFileSync(localizedPath, 'utf8'), MATTER_OPTIONS);
+    contentHtml[locale] = (await remark().use(remarkGfm).use(html, { sanitize: true }).process(content)).toString();
+  }
+
+  return { ...meta, contentHtml };
 }

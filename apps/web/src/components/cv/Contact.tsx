@@ -2,11 +2,11 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Mail, Phone, MapPin, Linkedin, Github, MessageSquare, Send, Loader2 } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Github, Send, Loader2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { events } from '@/lib/gtag';
 
-const WEBHOOK_URL = 'https://educacionit.app.n8n.cloud/webhook/contacto-webhook';
+const CONTACT_EMAIL = 'troncosobraianaxel@gmail.com';
 
 export default function Contact() {
   const { t, lang } = useLanguage();
@@ -16,7 +16,6 @@ export default function Contact() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [started, setStarted] = useState(false);
-  const [error, setError] = useState(false);
 
   useEffect(() => {
     if (isInView) events.formView('contact_portfolio', 'cv');
@@ -29,38 +28,24 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (loading) return;
     events.formSubmitAttempt('contact_portfolio', 'cv');
-    setError(false);
     setLoading(true);
-    try {
-      const response = await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          message: form.message,
-          source: 'cv-portfolio-contact',
-          form_type: 'contact_portfolio',
-          page: typeof window !== 'undefined' ? window.location.pathname : '/',
-          timestamp: new Date().toISOString(),
-          language: typeof document !== 'undefined' ? document.documentElement.lang : 'es',
-        }),
-        signal: AbortSignal.timeout(10000),
-      });
-      if (!response.ok) throw new Error(`Webhook returned ${response.status}`);
-      events.leadDelivery('success', 'cv', 'contact_portfolio');
-      events.leadFormSent('cv', 'contact_portfolio');
-      setSent(true);
-    } catch {
-      events.leadDelivery('error', 'cv', 'contact_portfolio');
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
+    const subject = encodeURIComponent(
+      lang === 'es' ? 'Contacto desde Claude Academy' : 'Contact from Claude Academy'
+    );
+    const bodyLines = [
+      form.name.trim() ? `${lang === 'es' ? 'Nombre' : 'Name'}: ${form.name.trim()}` : null,
+      form.email.trim() ? `Email: ${form.email.trim()}` : null,
+      '',
+      form.message.trim(),
+    ].filter(Boolean);
+    const body = encodeURIComponent(bodyLines.join('\n'));
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setSent(true);
+    setLoading(false);
   };
 
   return (
@@ -81,8 +66,7 @@ export default function Contact() {
           {/* Contact info */}
           <div className="signal-contact-v2__channels">
             {[
-              { icon: <Mail size={18} />, label: 'info@educacionit.com', href: 'mailto:info@educacionit.com' },
-              { icon: <Phone size={18} />, label: '+54 11 0000-0000', href: 'tel:+541100000000' },
+              { icon: <Mail size={18} />, label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
               { icon: <MapPin size={18} />, label: 'Buenos Aires, Argentina', href: null },
               { icon: <Linkedin size={18} />, label: 'linkedin.com/company/educacionit', href: 'https://www.linkedin.com/company/educacionit/' },
               { icon: <Github size={18} />, label: 'github.com/BraianTroncoso', href: 'https://github.com/BraianTroncoso' },
@@ -109,23 +93,6 @@ export default function Contact() {
                 )}
               </motion.div>
             ))}
-
-            <motion.div
-              initial={false}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ delay: 0.4 }}
-            >
-              <a
-                href="https://wa.me/5491100000000?text=Hola%20EducacionIT%2C%20te%20escribo%20desde%20educacionit.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => events.whatsappClick('cv')}
-                className="signal-contact-channel signal-contact-channel--whatsapp"
-              >
-                <MessageSquare size={18} />
-                WhatsApp directo →
-              </a>
-            </motion.div>
           </div>
 
           {/* Contact form */}
@@ -139,7 +106,9 @@ export default function Contact() {
               <div className="flex flex-col items-center justify-center h-full gap-4 py-8">
                 <div className="text-4xl">✅</div>
                 <p className="text-gray-200 font-medium text-center">
-                  ¡Gracias! Te respondemos en menos de 24hs.
+                  {lang === 'es'
+                    ? 'Se abrió tu cliente de email. Completá el envío ahí.'
+                    : 'Your email client opened. Finish sending it from there.'}
                 </p>
               </div>
             ) : (
@@ -204,13 +173,6 @@ export default function Contact() {
                   {loading ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
                   {t('contact_send')}
                 </button>
-                {error && (
-                  <p role="alert" className="text-sm text-red-300">
-                    {lang === 'es'
-                      ? 'No pudimos enviar el mensaje. Revisá tu conexión e intentá nuevamente.'
-                      : 'We could not send your message. Check your connection and try again.'}
-                  </p>
-                )}
               </form>
             )}
           </motion.div>

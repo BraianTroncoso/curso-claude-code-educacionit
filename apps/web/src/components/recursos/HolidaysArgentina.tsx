@@ -6,37 +6,38 @@ import { useLanguage } from '@/contexts/LanguageContext';
 
 type Holiday = {
   date: string;
-  name: { es: string; en: string };
+  name: { es: string; en: string; pt: string };
   type: 'nacional' | 'trasladable' | 'puente';
 };
 
 const HOLIDAYS_2026: Holiday[] = [
-  { date: '2026-01-01', name: { es: 'Año Nuevo', en: "New Year's Day" }, type: 'nacional' },
-  { date: '2026-02-16', name: { es: 'Carnaval', en: 'Carnival' }, type: 'trasladable' },
-  { date: '2026-02-17', name: { es: 'Carnaval', en: 'Carnival' }, type: 'trasladable' },
-  { date: '2026-03-24', name: { es: 'Día Nacional de la Memoria', en: 'National Day of Remembrance' }, type: 'nacional' },
-  { date: '2026-04-02', name: { es: 'Día del Veterano y de los Caídos en Malvinas', en: 'Veterans and Fallen Day' }, type: 'nacional' },
-  { date: '2026-04-03', name: { es: 'Viernes Santo', en: 'Good Friday' }, type: 'nacional' },
-  { date: '2026-05-01', name: { es: 'Día del Trabajador', en: "Workers' Day" }, type: 'nacional' },
-  { date: '2026-05-25', name: { es: 'Día de la Revolución de Mayo', en: 'May Revolution Day' }, type: 'nacional' },
-  { date: '2026-06-15', name: { es: 'Paso a la Inmortalidad del Gral. Belgrano', en: "General Belgrano's Death Anniversary" }, type: 'trasladable' },
-  { date: '2026-07-09', name: { es: 'Día de la Independencia', en: 'Independence Day' }, type: 'nacional' },
-  { date: '2026-08-17', name: { es: 'Paso a la Inmortalidad del Gral. San Martín', en: "General San Martín's Death Anniversary" }, type: 'trasladable' },
-  { date: '2026-10-12', name: { es: 'Día del Respeto a la Diversidad Cultural', en: 'Cultural Diversity Day' }, type: 'trasladable' },
-  { date: '2026-11-20', name: { es: 'Día de la Soberanía Nacional', en: 'National Sovereignty Day' }, type: 'trasladable' },
-  { date: '2026-12-08', name: { es: 'Inmaculada Concepción de María', en: 'Immaculate Conception' }, type: 'nacional' },
-  { date: '2026-12-25', name: { es: 'Navidad', en: 'Christmas Day' }, type: 'nacional' },
+  { date: '2026-01-01', name: { es: 'Año Nuevo', en: "New Year's Day", pt: 'Ano Novo' }, type: 'nacional' },
+  { date: '2026-02-16', name: { es: 'Carnaval', en: 'Carnival', pt: 'Carnaval' }, type: 'trasladable' },
+  { date: '2026-02-17', name: { es: 'Carnaval', en: 'Carnival', pt: 'Carnaval' }, type: 'trasladable' },
+  { date: '2026-03-24', name: { es: 'Día Nacional de la Memoria', en: 'National Day of Remembrance', pt: 'Dia Nacional da Memória' }, type: 'nacional' },
+  { date: '2026-04-02', name: { es: 'Día del Veterano y de los Caídos en Malvinas', en: 'Veterans and Fallen Day', pt: 'Dia do Veterano e dos Caídos em Malvinas' }, type: 'nacional' },
+  { date: '2026-04-03', name: { es: 'Viernes Santo', en: 'Good Friday', pt: 'Sexta-feira Santa' }, type: 'nacional' },
+  { date: '2026-05-01', name: { es: 'Día del Trabajador', en: "Workers' Day", pt: 'Dia do Trabalhador' }, type: 'nacional' },
+  { date: '2026-05-25', name: { es: 'Día de la Revolución de Mayo', en: 'May Revolution Day', pt: 'Dia da Revolução de Maio' }, type: 'nacional' },
+  { date: '2026-06-15', name: { es: 'Paso a la Inmortalidad del Gral. Belgrano', en: "General Belgrano's Death Anniversary", pt: 'Passagem à Imortalidade do Gen. Belgrano' }, type: 'trasladable' },
+  { date: '2026-07-09', name: { es: 'Día de la Independencia', en: 'Independence Day', pt: 'Dia da Independência' }, type: 'nacional' },
+  { date: '2026-08-17', name: { es: 'Paso a la Inmortalidad del Gral. San Martín', en: "General San Martín's Death Anniversary", pt: 'Passagem à Imortalidade do Gen. San Martín' }, type: 'trasladable' },
+  { date: '2026-10-12', name: { es: 'Día del Respeto a la Diversidad Cultural', en: 'Cultural Diversity Day', pt: 'Dia do Respeito à Diversidade Cultural' }, type: 'trasladable' },
+  { date: '2026-11-20', name: { es: 'Día de la Soberanía Nacional', en: 'National Sovereignty Day', pt: 'Dia da Soberania Nacional' }, type: 'trasladable' },
+  { date: '2026-12-08', name: { es: 'Inmaculada Concepción de María', en: 'Immaculate Conception', pt: 'Imaculada Conceição de Maria' }, type: 'nacional' },
+  { date: '2026-12-25', name: { es: 'Navidad', en: 'Christmas Day', pt: 'Natal' }, type: 'nacional' },
 ];
 
-const TYPE_LABELS: Record<string, { es: string; en: string; color: string }> = {
-  nacional: { es: 'Nacional', en: 'National', color: 'text-sky-400 bg-sky-400/10' },
-  trasladable: { es: 'Trasladable', en: 'Transferable', color: 'text-purple-400 bg-purple-400/10' },
-  puente: { es: 'Puente', en: 'Bridge', color: 'text-green-400 bg-green-400/10' },
+const TYPE_LABELS: Record<string, { es: string; en: string; pt: string; color: string }> = {
+  nacional: { es: 'Nacional', en: 'National', pt: 'Nacional', color: 'text-sky-400 bg-sky-400/10' },
+  trasladable: { es: 'Trasladable', en: 'Transferable', pt: 'Transferível', color: 'text-purple-400 bg-purple-400/10' },
+  puente: { es: 'Puente', en: 'Bridge', pt: 'Feriado-ponte', color: 'text-green-400 bg-green-400/10' },
 };
 
 function formatDate(dateStr: string, lang: string) {
   const d = new Date(dateStr + 'T12:00:00');
-  return d.toLocaleDateString(lang === 'es' ? 'es-AR' : 'en-US', {
+  const locale = lang === 'es' ? 'es-AR' : lang === 'pt' ? 'pt-BR' : 'en-US';
+  return d.toLocaleDateString(locale, {
     weekday: 'short',
     day: 'numeric',
     month: 'long',
@@ -106,9 +107,9 @@ export default function HolidaysArgentina() {
                 <div className="text-right">
                   {isNext ? (
                     <span className="text-xs text-sky-400 font-semibold">
-                      {daysUntil === 0 ? (lang === 'es' ? '¡Hoy!' : 'Today!') :
-                       daysUntil === 1 ? (lang === 'es' ? 'Mañana' : 'Tomorrow') :
-                       `${daysUntil} ${lang === 'es' ? 'días' : 'days'}`}
+                      {daysUntil === 0 ? { es: '¡Hoy!', en: 'Today!', pt: 'Hoje!' }[lang] :
+                       daysUntil === 1 ? { es: 'Mañana', en: 'Tomorrow', pt: 'Amanhã' }[lang] :
+                       `${daysUntil} ${{ es: 'días', en: 'days', pt: 'dias' }[lang]}`}
                     </span>
                   ) : (
                     <span className="text-xs text-gray-500">
@@ -125,12 +126,12 @@ export default function HolidaysArgentina() {
       {/* Legend */}
       <div className="glass rounded-xl p-4">
         <h4 className="text-sm font-semibold text-gray-300 mb-3">
-          {lang === 'es' ? 'Tipos de feriado' : 'Holiday types'}
+          {{ es: 'Tipos de feriado', en: 'Holiday types', pt: 'Tipos de feriado' }[lang]}
         </h4>
         <div className="flex flex-wrap gap-3">
           {Object.entries(TYPE_LABELS).map(([key, val]) => (
             <span key={key} className={`text-xs px-3 py-1 rounded-full font-medium ${val.color}`}>
-              {val[lang as 'es' | 'en']}
+              {val[lang]}
             </span>
           ))}
         </div>

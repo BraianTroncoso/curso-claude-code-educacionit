@@ -23,19 +23,19 @@ type Period = '7d' | '30d' | '90d' | '1y';
 
 const RATE_CONFIG: {
   casa: string;
-  label: { es: string; en: string };
+  label: { es: string; en: string; pt: string };
   color: string;
   icon: string;
   hasHistory: boolean;
 }[] = [
-  { casa: 'oficial',        label: { es: 'Oficial',              en: 'Official'       }, color: 'text-sky-400',    icon: '🏛️', hasHistory: true  },
-  { casa: 'blue',           label: { es: 'Blue (Paralelo)',      en: 'Blue (Parallel)' }, color: 'text-green-400',  icon: '💵', hasHistory: true  },
-  { casa: 'bolsa',          label: { es: 'MEP (Bolsa)',          en: 'MEP (Stock)'    }, color: 'text-yellow-400', icon: '📈', hasHistory: true  },
-  { casa: 'contadoconliqui',label: { es: 'Contado c/Liqui',     en: 'Cash w/ Liqui'  }, color: 'text-purple-400', icon: '💹', hasHistory: true  },
-  { casa: 'mayorista',      label: { es: 'Mayorista',           en: 'Wholesale'      }, color: 'text-teal-400',   icon: '🏢', hasHistory: true  },
-  { casa: 'solidario',      label: { es: 'Solidario (+55%)',     en: 'Solidarity (+55%)' }, color: 'text-orange-400', icon: '🤝', hasHistory: false },
-  { casa: 'tarjeta',        label: { es: 'Tarjeta / Turista',   en: 'Card / Tourist' }, color: 'text-pink-400',   icon: '💳', hasHistory: false },
-  { casa: 'cripto',         label: { es: 'Cripto (USDT)',        en: 'Crypto (USDT)'  }, color: 'text-indigo-400', icon: '₿',  hasHistory: false },
+  { casa: 'oficial',        label: { es: 'Oficial',              en: 'Official',       pt: 'Oficial' }, color: 'text-sky-400',    icon: '🏛️', hasHistory: true  },
+  { casa: 'blue',           label: { es: 'Blue (Paralelo)',      en: 'Blue (Parallel)', pt: 'Blue (Paralelo)' }, color: 'text-green-400',  icon: '💵', hasHistory: true  },
+  { casa: 'bolsa',          label: { es: 'MEP (Bolsa)',          en: 'MEP (Stock)',     pt: 'MEP (Bolsa)' }, color: 'text-yellow-400', icon: '📈', hasHistory: true  },
+  { casa: 'contadoconliqui',label: { es: 'Contado c/Liqui',     en: 'Cash w/ Liqui',   pt: 'Contado c/Liqui' }, color: 'text-purple-400', icon: '💹', hasHistory: true  },
+  { casa: 'mayorista',      label: { es: 'Mayorista',           en: 'Wholesale',       pt: 'Atacado' }, color: 'text-teal-400',   icon: '🏢', hasHistory: true  },
+  { casa: 'solidario',      label: { es: 'Solidario (+55%)',     en: 'Solidarity (+55%)', pt: 'Solidário (+55%)' }, color: 'text-orange-400', icon: '🤝', hasHistory: false },
+  { casa: 'tarjeta',        label: { es: 'Tarjeta / Turista',   en: 'Card / Tourist', pt: 'Cartão / Turista' }, color: 'text-pink-400',   icon: '💳', hasHistory: false },
+  { casa: 'cripto',         label: { es: 'Cripto (USDT)',        en: 'Crypto (USDT)', pt: 'Cripto (USDT)' }, color: 'text-indigo-400', icon: '₿',  hasHistory: false },
 ];
 
 const PERIODS: { id: Period; label: string }[] = [

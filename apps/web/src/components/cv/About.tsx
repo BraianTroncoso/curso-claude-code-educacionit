@@ -7,18 +7,18 @@ import { useLanguage } from '@/contexts/LanguageContext';
 export default function About() {
   const { lang } = useLanguage();
   const profileSummary = lang === 'es'
-    ? 'Líder técnico de Data & Analytics en Mercado Libre, con más de 7 años convirtiendo problemas complejos de negocio en sistemas escalables y productos medibles.'
-    : 'Data & Analytics technical leader at Mercado Libre, with 7+ years turning complex business problems into scalable systems and measurable products.';
+    ? 'Forward Deployed Engineer y Full Stack Developer con más de 5 años construyendo productos web end-to-end, hoy enfocado en sistemas de IA agéntica: orquestación multi-agente, servidores MCP propios, context engineering y evals. Construyó agentes con Claude en producción que redujeron el costo de generación de contenido un 70% ($10 → $2-3 por guía). Instructor de Automatización con Claude y Claude Code en EducacionIT.'
+    : 'Forward Deployed Engineer & Full Stack Developer with 5+ years building web products end-to-end, now focused on agentic AI systems — multi-agent orchestration, custom MCP servers, context engineering and evals. Built AI agents with Claude in production that cut content-generation cost by 70% ($10 → $2–3 per guide). Claude & Claude Code Automation Instructor at EducacionIT.';
   const principles = lang === 'es'
     ? [
-        ['01', 'Pensamiento sistémico', 'Conecto arquitectura, producto, operación y personas antes de elegir una tecnología.'],
-        ['02', 'Impacto observable', 'Defino métricas y señales de adopción para que el valor no quede en una presentación.'],
-        ['03', 'Equipos autónomos', 'Construyo contexto, estándares y herramientas para que las decisiones escalen.'],
+        ['01', 'Ingeniería agéntica', 'Orquestación multi-agente, servidores MCP, tool calling, RAG, evals y human-in-the-loop.'],
+        ['02', 'Full-stack end-to-end', 'Desde el modelado de datos y la arquitectura de APIs hasta frontends en Vue/React y despliegues con Docker.'],
+        ['03', 'Calidad como hábito', 'TDD, tests automatizados, code reviews y CI/CD en cada entrega.'],
       ]
     : [
-        ['01', 'Systems thinking', 'I connect architecture, product, operations and people before choosing a technology.'],
-        ['02', 'Observable impact', 'I define metrics and adoption signals so value does not remain in a presentation.'],
-        ['03', 'Autonomous teams', 'I build context, standards and tools so decision-making can scale.'],
+        ['01', 'Agentic engineering', 'Multi-agent orchestration, MCP servers, tool calling, RAG, evals and human-in-the-loop.'],
+        ['02', 'Full-stack ownership', 'From data modeling and API architecture to Vue/React frontends and Dockerized deployments.'],
+        ['03', 'Quality as a habit', 'TDD, test automation, code reviews and CI/CD on every delivery.'],
       ];
 
   return (

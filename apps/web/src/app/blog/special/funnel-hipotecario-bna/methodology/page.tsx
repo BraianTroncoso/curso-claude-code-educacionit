@@ -6,9 +6,9 @@ import JsonLd from '@/components/shared/JsonLd';
 import FloatingCTA from '@/components/shared/FloatingCTA';
 import MethodologyContent from './MethodologyContent';
 import ContentEngagementTracker from '@/components/shared/ContentEngagementTracker';
+import { SITE_URL } from '@/lib/site';
 
-const PAGE_URL =
-  'https://www.educacionit.com/blog/special/funnel-hipotecario-bna/methodology/';
+const PAGE_URL = `${SITE_URL}/blog/special/funnel-hipotecario-bna/methodology/`;
 
 export const metadata: Metadata = {
   title:
@@ -59,7 +59,7 @@ const schema = {
   author: {
     '@type': 'Person',
     name: 'EducacionIT',
-    url: 'https://www.educacionit.com',
+    url: SITE_URL,
   },
   mainEntityOfPage: { '@type': 'WebPage', '@id': PAGE_URL },
   inLanguage: ['es', 'en'],
